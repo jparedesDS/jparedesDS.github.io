@@ -27,8 +27,8 @@ Idiomas: español nativo · inglés B2
 
 Todos mis repositorios y modelos están en la página **[Repositorios](/repositories/)**.
 
-- 33+ repositorios públicos en [GitHub](https://github.com/jparedesDS) y 268+ seguidores.
-- 10+ modelos de visión artificial en [Hugging Face](https://huggingface.co/jparedesDS) (YOLO v9–v12).
+- {{< gh-stat repos >}} repositorios públicos en [GitHub](https://github.com/jparedesDS) y {{< gh-stat followers >}} seguidores.
+- {{< gh-stat models >}} modelos de visión artificial en [Hugging Face](https://huggingface.co/jparedesDS) (YOLO v9–v12).
 - Kaggle: medalla de bronce en clasificación multilabel de imágenes (ResNet152).
 
 ## Stack

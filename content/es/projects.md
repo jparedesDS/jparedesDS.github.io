@@ -7,9 +7,20 @@ showMetadata = false
 wide = true
 +++
 
-Proyectos públicos y privados, ordenados por fecha de creación del repositorio: del más reciente al más antiguo. La fecha aparece en cada tarjeta.
+Primero, mi trabajo principal: visión artificial para control de calidad industrial. Después, el resto de proyectos públicos y privados, del más reciente al más antiguo según la fecha de creación del repositorio.
 
 <div class="projectGallery">
+
+<section class="projectRow projectFeatured" id="industrial-vision">
+<img src="/images/vision-welding-thumb.jpg" alt="Predicción real del detector de soldadura: la pieza, el cordón y un defecto marcados con sus cajas y confianzas." width="320" height="180" loading="lazy">
+<div class="projectBody">
+<p class="projectDate">2024-11 · Trabajo principal</p>
+<h2>Visión artificial industrial</h2>
+<p>Detectores YOLO11 para indicaciones de penetrantes y defectos de soldadura, publicados como 10+ modelos en Hugging Face y utilizados en inspección real.</p>
+<ul class="projectChips"><li>YOLO11</li><li>Hugging Face</li><li>Producción</li></ul>
+<p class="projectLinks"><a href="/en/blog/2026/11/23/welding-defects-detection/">Artículo: soldadura</a><a href="/en/blog/2026/11/25/fluorescent-penetrant-inspection/">Artículo: penetrantes</a><a href="https://huggingface.co/jparedesDS" target="_blank" rel="noopener noreferrer">Modelos en Hugging Face</a><a href="https://github.com/jparedesDS/object-detection-models" target="_blank" rel="noopener noreferrer">Código</a></p>
+</div>
+</section>
 
 <section class="projectRow">
 <img src="/images/case-subany.png" alt="Página de inicio de subany.video con el campo para pegar un enlace y verlo subtitulado." width="320" height="180" loading="lazy">
@@ -51,7 +62,7 @@ Proyectos públicos y privados, ordenados por fecha de creación del repositorio
 <h2>Pro POV CS2</h2>
 <p>Pipeline autónomo de contenido de esports para Counter-Strike 2: clips, resúmenes y publicación en redes. El motor es privado.</p>
 <ul class="projectChips"><li>CS2</li><li>Esports</li><li>Automatización</li><li>Privado</li></ul>
-<p class="projectLinks"><a href="https://propovcs2.com/" target="_blank" rel="noopener noreferrer">Abrir Pro POV</a><a href="https://www.tiktok.com/@propov_cs2" target="_blank" rel="noopener noreferrer">TikTok</a></p>
+<p class="projectLinks"><a href="https://propovcs2.com/" target="_blank" rel="noopener noreferrer">Abrir Pro POV</a><a href="https://www.youtube.com/@Pro.POV.CS2" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://www.tiktok.com/@propov_cs2" target="_blank" rel="noopener noreferrer">TikTok</a></p>
 </div>
 </section>
 
@@ -89,17 +100,6 @@ Proyectos públicos y privados, ordenados por fecha de creación del repositorio
 </section>
 
 <section class="projectRow">
-<img src="/images/polymarket.png" alt="Panel de Telegram del bot de apuestas automatizadas en Polymarket." width="320" height="180" loading="lazy">
-<div class="projectBody">
-<p class="projectDate">2026-02</p>
-<h2>Polymarket Auto-Betting Bot</h2>
-<p>Bot de trading automatizado en mercados de predicción de BTC, con órdenes límite y control desde Telegram.</p>
-<ul class="projectChips"><li>Python</li><li>Trading</li><li>Telegram</li></ul>
-<p class="projectLinks"><a href="https://github.com/jparedesDS/polymarket-autobetting" target="_blank" rel="noopener noreferrer">Código en GitHub</a></p>
-</div>
-</section>
-
-<section class="projectRow">
 <img src="/images/cs2-weapons.svg" alt="Ilustración del detector de armas de CS2: un rifle y una pistola dentro de sus cajas de detección." width="320" height="180" loading="lazy">
 <div class="projectBody">
 <p class="projectDate">2025-04</p>
@@ -107,17 +107,6 @@ Proyectos públicos y privados, ordenados por fecha de creación del repositorio
 <p>Detector de 19 clases de armas en Counter-Strike 2 con YOLO12m y modelo publicado en Hugging Face.</p>
 <ul class="projectChips"><li>YOLO12m</li><li>CS2</li><li>Hugging Face</li></ul>
 <p class="projectLinks"><a href="https://github.com/jparedesDS/cs2-yolo12m-weapon-detection" target="_blank" rel="noopener noreferrer">Código en GitHub</a><a href="https://huggingface.co/jparedesDS/cs2-yolo12m-weapon-detection" target="_blank" rel="noopener noreferrer">Modelo en Hugging Face</a></p>
-</div>
-</section>
-
-<section class="projectRow">
-<img src="/images/vision-welding-thumb.jpg" alt="Predicción real del detector de soldadura: la pieza, el cordón y un defecto marcados con sus cajas y confianzas." width="320" height="180" loading="lazy">
-<div class="projectBody">
-<p class="projectDate">2024-11</p>
-<h2>Visión artificial industrial</h2>
-<p>Detectores YOLO11 para indicaciones de penetrantes y defectos de soldadura, publicados como 10+ modelos en Hugging Face y utilizados en inspección real.</p>
-<ul class="projectChips"><li>YOLO11</li><li>Hugging Face</li><li>Producción</li></ul>
-<p class="projectLinks"><a href="https://huggingface.co/jparedesDS/fluorescent-penetrant-inspection" target="_blank" rel="noopener noreferrer">Modelo de penetrantes</a><a href="https://huggingface.co/jparedesDS" target="_blank" rel="noopener noreferrer">Más modelos</a><a href="https://github.com/jparedesDS/welding-defects-detection" target="_blank" rel="noopener noreferrer">Detector de soldadura</a></p>
 </div>
 </section>
 

@@ -6,6 +6,8 @@
 {{- $task := replace (default "" $model.task) "-" " " -}}
 {{- $base := default "" $model.base -}}
 {{- $tags := default (slice) $model.tags -}}
+{{- /* Never show the tags in params.hiddenModelTags (e.g. "aimbot"). */ -}}
+{{- $tags = complement (site.Params.hiddenModelTags | default slice) $tags -}}
 
 {{- $langLabel := $family -}}
 {{- if not $langLabel }}{{ $langLabel = $task }}{{ end -}}

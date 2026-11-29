@@ -1,0 +1,17 @@
+{{- /* Live profile totals from data/repositories.json, which
+       scripts/update_repositories.py refreshes on every deploy, so the
+       About and CV pages never show stale hand-written counts.
+
+       Usage: {{< gh-stat repos >}} · {{< gh-stat followers >}} ·
+              {{< gh-stat models >}} */ -}}
+{{- $d := hugo.Data.repositories -}}
+{{- $key := .Get 0 -}}
+{{- if eq $key "repos" -}}
+  {{- $d.public_repos | default (len $d.repos) -}}
+{{- else if eq $key "followers" -}}
+  {{- with $d.followers }}{{ . }}{{ else }}{{ errorf "gh-stat: data/repositories.json has no followers (%s)" $.Position }}{{ end -}}
+{{- else if eq $key "models" -}}
+  {{- len $d.models -}}
+{{- else -}}
+  {{- errorf "gh-stat: unknown key %q (%s)" $key .Position -}}
+{{- end -}}

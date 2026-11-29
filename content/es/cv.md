@@ -122,9 +122,9 @@ showMetadata = false
 
 <ul>
   <li><strong>Plataformas:</strong> <a href="https://github.com/jparedesDS">GitHub</a>, <a href="https://huggingface.co/jparedesDS">Hugging Face</a>, <a href="https://www.kaggle.com/joseparedesc">Kaggle</a> y Tableau Public.</li>
-  <li><strong>Código abierto:</strong> 33+ repositorios públicos y 268+ seguidores en GitHub, con logros Pull Shark y Starstruck.</li>
-  <li><strong>Visión artificial:</strong> 10+ modelos YOLO (v9–v12) para detección de objetos en tiempo real, desplegados en Hugging Face.</li>
-  <li><strong>Repositorios destacados:</strong> DocFlow, object-detection-models, CleanYourPhone, CleanYourMail, detectores de soldadura y penetrantes, scraper de HLTV y bot de Polymarket.</li>
+  <li><strong>Código abierto:</strong> {{< gh-stat repos >}} repositorios públicos y {{< gh-stat followers >}} seguidores en GitHub, con logros Pull Shark y Starstruck.</li>
+  <li><strong>Visión artificial:</strong> {{< gh-stat models >}} modelos YOLO (v9–v12) para detección de objetos en tiempo real, desplegados en Hugging Face.</li>
+  <li><strong>Repositorios destacados:</strong> DocFlow, object-detection-models, CleanYourPhone, CleanYourMail, detectores de soldadura y penetrantes y scraper de HLTV.</li>
 </ul>
 <p>Lista completa con enlaces y métricas: <a href="/repositories/">Repositorios</a>.</p>
 </div>

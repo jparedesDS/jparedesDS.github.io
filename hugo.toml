@@ -89,6 +89,11 @@ showTags = true
 showAuthors = false
 showCategories = false
 sitedescription = "Ingeniero de Computer Vision y ML en Madrid. Control de calidad industrial y productos de IA local-first."
+# Public on GitHub, but kept off the Repositories page (client-internal).
+hiddenRepos = ["ERP_EIPSA"]
+# Hugging Face tags never shown on the model cards (also skipped by
+# scripts/update_repositories.py when it picks each card's tags).
+hiddenModelTags = ["aimbot", "triggerbot", "wallhack", "cheat", "cheats"]
 
 [params.author]
   name = "Jose Paredes"

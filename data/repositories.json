@@ -1,6 +1,44 @@
 {
   "github_user": "jparedesDS",
+  "followers": 290,
+  "public_repos": 36,
   "repos": [
+    {
+      "name": "object-detection-models",
+      "full_name": "jparedesDS/object-detection-models",
+      "url": "https://github.com/jparedesDS/object-detection-models",
+      "description": "📦 A curated model zoo of 14 YOLO-based object detectors for industrial inspection, esports and real-time computer vision. Weights, metrics and training notebooks, with models published on Hugging Face.",
+      "language": "Jupyter Notebook",
+      "stars": 9,
+      "forks": 0,
+      "archived": false,
+      "fork": false,
+      "updated": "2026-11-23"
+    },
+    {
+      "name": "cleanyourphone",
+      "full_name": "jparedesDS/cleanyourphone",
+      "url": "https://github.com/jparedesDS/cleanyourphone",
+      "description": "📱 [ SKILL ] Open-source, reversible Android debloat skill for coding agents. No root, no ROM, 156 profiles.",
+      "language": "Python",
+      "stars": 8,
+      "forks": 1,
+      "archived": false,
+      "fork": false,
+      "updated": "2026-11-11"
+    },
+    {
+      "name": "cleanyourmail",
+      "full_name": "jparedesDS/cleanyourmail",
+      "url": "https://github.com/jparedesDS/cleanyourmail",
+      "description": "📧 [ SKILL ] Open-source, agent-native skill for reversible IMAP inbox cleanup. Headers only, plan first, protected mail, no permanent deletion.",
+      "language": "Python",
+      "stars": 2,
+      "forks": 1,
+      "archived": false,
+      "fork": false,
+      "updated": "2026-11-11"
+    },
     {
       "name": "jparedesDS.github.io",
       "full_name": "jparedesDS/jparedesDS.github.io",
@@ -11,7 +49,7 @@
       "forks": 0,
       "archived": false,
       "fork": true,
-      "updated": "2026-11-23"
+      "updated": "2026-11-25"
     },
     {
       "name": "tensorflow-twitter-sentiment-analysis",
@@ -47,7 +85,7 @@
       "forks": 0,
       "archived": false,
       "fork": false,
-      "updated": "2026-11-22"
+      "updated": "2026-11-28"
     },
     {
       "name": "omniparse",
@@ -143,7 +181,7 @@
       "forks": 0,
       "archived": false,
       "fork": false,
-      "updated": "2026-11-19"
+      "updated": "2026-11-25"
     },
     {
       "name": "data-wrangling-titanic",
@@ -194,18 +232,6 @@
       "updated": "2026-11-11"
     },
     {
-      "name": "cleanyourphone",
-      "full_name": "jparedesDS/cleanyourphone",
-      "url": "https://github.com/jparedesDS/cleanyourphone",
-      "description": "📱 [ SKILL ] Open-source, reversible Android debloat skill for coding agents. No root, no ROM, 156 profiles.",
-      "language": "Python",
-      "stars": 7,
-      "forks": 1,
-      "archived": false,
-      "fork": false,
-      "updated": "2026-11-11"
-    },
-    {
       "name": "cleanyourmail-web",
       "full_name": "jparedesDS/cleanyourmail-web",
       "url": "https://github.com/jparedesDS/cleanyourmail-web",
@@ -225,18 +251,6 @@
       "language": "Python",
       "stars": 0,
       "forks": 0,
-      "archived": false,
-      "fork": false,
-      "updated": "2026-11-11"
-    },
-    {
-      "name": "cleanyourmail",
-      "full_name": "jparedesDS/cleanyourmail",
-      "url": "https://github.com/jparedesDS/cleanyourmail",
-      "description": "📧 [ SKILL ] Open-source, agent-native skill for reversible IMAP inbox cleanup. Headers only, plan first, protected mail, no permanent deletion.",
-      "language": "Python",
-      "stars": 1,
-      "forks": 1,
       "archived": false,
       "fork": false,
       "updated": "2026-11-11"
@@ -374,18 +388,6 @@
       "updated": "2026-11-23"
     },
     {
-      "name": "object-detection-models",
-      "full_name": "jparedesDS/object-detection-models",
-      "url": "https://github.com/jparedesDS/object-detection-models",
-      "description": "📦 A curated model zoo of 14 YOLO-based object detectors for industrial inspection, esports and real-time computer vision. Weights, metrics and training notebooks, with models published on Hugging Face.",
-      "language": "Jupyter Notebook",
-      "stars": 8,
-      "forks": 0,
-      "archived": false,
-      "fork": false,
-      "updated": "2026-11-23"
-    },
-    {
       "name": "jparedesDS",
       "full_name": "jparedesDS/jparedesDS",
       "url": "https://github.com/jparedesDS/jparedesDS",
@@ -436,21 +438,6 @@
   ],
   "models": [
     {
-      "id": "jparedesDS/fortnite-yolo11m",
-      "url": "https://huggingface.co/jparedesDS/fortnite-yolo11m",
-      "task": "object-detection",
-      "base": "",
-      "family": "YOLO 11",
-      "tags": [
-        "tensorboard",
-        "fortnite",
-        "object"
-      ],
-      "downloads": 0,
-      "likes": 75,
-      "updated": "2026-11-23"
-    },
-    {
       "id": "jparedesDS/cs2-yolov10m",
       "url": "https://huggingface.co/jparedesDS/cs2-yolov10m",
       "task": "object-detection",
@@ -462,7 +449,7 @@
         "object-detection"
       ],
       "downloads": 0,
-      "likes": 9,
+      "likes": 10,
       "updated": "2026-11-23"
     },
     {
@@ -476,7 +463,7 @@
         "cs2"
       ],
       "downloads": 0,
-      "likes": 2,
+      "likes": 3,
       "updated": "2026-11-23"
     },
     {
@@ -491,7 +478,7 @@
         "CS2"
       ],
       "downloads": 0,
-      "likes": 16,
+      "likes": 17,
       "updated": "2026-11-23"
     },
     {
@@ -501,6 +488,35 @@
       "base": "onnx-community/yolov10b",
       "family": "YOLO V10",
       "tags": [],
+      "downloads": 0,
+      "likes": 5,
+      "updated": "2026-11-23"
+    },
+    {
+      "id": "jparedesDS/deadlock-yolo11l",
+      "url": "https://huggingface.co/jparedesDS/deadlock-yolo11l",
+      "task": "",
+      "base": "jparedesDS/deadlock-yolo11l",
+      "family": "YOLO 11",
+      "tags": [
+        "tensorboard",
+        "yolo11",
+        "deadlock"
+      ],
+      "downloads": 0,
+      "likes": 9,
+      "updated": "2026-11-23"
+    },
+    {
+      "id": "jparedesDS/lol-map-tracking-object-detection",
+      "url": "https://huggingface.co/jparedesDS/lol-map-tracking-object-detection",
+      "task": "object-detection",
+      "base": "",
+      "family": "",
+      "tags": [
+        "tensorboard",
+        "object-detection"
+      ],
       "downloads": 0,
       "likes": 4,
       "updated": "2026-11-23"
@@ -514,7 +530,7 @@
       "tags": [
         "yolov10",
         "valorant",
-        "aimbot"
+        "object-detection"
       ],
       "downloads": 0,
       "likes": 18,
@@ -532,22 +548,7 @@
         "valorant"
       ],
       "downloads": 0,
-      "likes": 58,
-      "updated": "2026-11-23"
-    },
-    {
-      "id": "jparedesDS/deadlock-yolo11l",
-      "url": "https://huggingface.co/jparedesDS/deadlock-yolo11l",
-      "task": "",
-      "base": "jparedesDS/deadlock-yolo11l",
-      "family": "YOLO 11",
-      "tags": [
-        "tensorboard",
-        "yolo11",
-        "deadlock"
-      ],
-      "downloads": 0,
-      "likes": 8,
+      "likes": 59,
       "updated": "2026-11-23"
     },
     {
@@ -562,7 +563,7 @@
         "detection"
       ],
       "downloads": 0,
-      "likes": 21,
+      "likes": 22,
       "updated": "2026-11-23"
     },
     {
@@ -596,17 +597,18 @@
       "updated": "2026-11-23"
     },
     {
-      "id": "jparedesDS/lol-map-tracking-object-detection",
-      "url": "https://huggingface.co/jparedesDS/lol-map-tracking-object-detection",
+      "id": "jparedesDS/fortnite-yolo11m",
+      "url": "https://huggingface.co/jparedesDS/fortnite-yolo11m",
       "task": "object-detection",
       "base": "",
-      "family": "",
+      "family": "YOLO 11",
       "tags": [
         "tensorboard",
-        "object-detection"
+        "fortnite",
+        "object"
       ],
       "downloads": 0,
-      "likes": 3,
+      "likes": 78,
       "updated": "2026-11-23"
     },
     {

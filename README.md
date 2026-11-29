@@ -5,7 +5,7 @@ Personal portfolio of Jose Paredes, live at <https://jparedesds.com/>.
 A static [Hugo](https://gohugo.io/) site with the
 [Nightfall](https://github.com/LordMathis/hugo-theme-nightfall) theme vendored in
 `themes/nightfall`. Nightfall is dark-only; there is no light mode. The site
-includes the blog at `/blog/`, with tags, an archive and a FAQ.
+includes the blog at `/en/blog/`, with search, tags, an archive and a FAQ.
 
 ## Requirements
 
@@ -42,37 +42,50 @@ site (needs `pip install pymupdf` for the CV PDF checks).
 
 ```text
 content/
-  _index.md            Home
-  about.md             About, with #projects
-  blog/                Posts, tags and section index
-  archive.md           /blog/archives/
-  faq.md               /blog/faq/
+  es/                  Spanish site, served at the root (default language)
+    _index.md, about.md, projects.md, repositories.md, cv.md,
+    contact.md, privacy.md
+  en/                  English site under /en/, plus the blog
+    blog/              Bilingual posts ({{< lang-panel es|en >}} sections)
+    archive.md, faq.md, search.md, tags/   Blog pages under /en/blog/
+assets/css/site.css    Site styles (one fingerprinted file)
+data/repositories.json GitHub and Hugging Face data, refreshed on deploy
+i18n/                  UI strings (es.toml, en.toml)
 layouts/               Local overrides for Nightfall
+  _shortcodes/gh-stat.html   Live repo/follower/model totals from data/
+scripts/
+  check_site.py        Verification of the built site
+  update_repositories.py  Refreshes data/repositories.json
+  cv/                  CV templates and print.ps1 (static/resume*.pdf)
 themes/nightfall/      Vendored theme (MIT)
-static/                Legacy routes, redirects and assets served as-is
+static/                Assets, standalone pages and legacy redirects
   cs2pov/              Legal pages for the YouTube/TikTok integrations
-  propovcs2/           Pro POV CS2 landing page
+  propovcs2/           Redirect to propovcs2.com
   murdoku/             Murdoku app
-  images/              Shared images
-  resume.pdf, profile.jpg
-  work/, projects/, blog/*/   Redirect pages for retired URLs
-hugo.toml
+  images/              Images used by the pages
+  resume.pdf, resume-es.pdf, profile.jpg
+  work/, projects/*/, blog/*/, es/blog/   Redirect pages for retired URLs
+hugo.toml              Site config; params.hiddenRepos and
+                       params.hiddenModelTags filter the Repositories page
 ```
+
+Bilingual posts render Spanish first; `?lang=en` shows English, and links
+from the English site carry it.
 
 ## Legacy routes
 
-The old Astro `/work/` case studies are retired, but their URLs still resolve
-through small `noindex` HTML pages with a `meta refresh`, a canonical URL and a
-visible link:
+Retired URLs still resolve through small `noindex` HTML pages with a
+`meta refresh`, a canonical URL and a visible link:
 
-- `/work/` and `/projects/*` → `/about/#projects`
+- `/work/`, `/work/trtw-tv/` and `/projects/ai-vision/`, `/projects/data-automation/`,
+  `/projects/esports/`, `/projects/products/` → `/projects/`
 - `/work/subany-video/` → <https://subany.video/>
 - `/work/docflow-saas/` → <https://github.com/jparedesDS/docflow>
 - `/work/pro-pov-cs2/` → `/propovcs2/`
-- `/work/trtw-tv/` → <https://github.com/jparedesDS/trtw-tv>
 - `/work/cleanyourphone/` → <https://cleanyourphone.org/>
 - `/cleanyourmail/` → <https://cleanyourmail.org/>
-- `/blog/posts/`, `/blog/categories/` and `/blog/search/` → `/blog/`
+- `/blog/`, `/es/blog/`, `/blog/posts/` and `/blog/categories/` → `/en/blog/`
+- `/blog/2026/11/09/como-funciona-subany-video/` → the subany post (`?lang=es`)
 - `/blog/about/` → `/about/`
 
 The active legacy pages `/cs2pov/`, `/propovcs2/` and `/murdoku/` are copied to

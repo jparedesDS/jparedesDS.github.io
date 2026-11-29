@@ -8,12 +8,23 @@ If either API fails, the existing data file is left untouched.
 import json
 import os
 import sys
+import tomllib
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 USER = "jparedesDS"
 OUT = ROOT / "data" / "repositories.json"
+
+
+def hidden_model_tags():
+    """Hugging Face tags never shown on the site (params.hiddenModelTags)."""
+    try:
+        config = tomllib.loads((ROOT / "hugo.toml").read_text(encoding="utf-8"))
+    except (OSError, tomllib.TOMLDecodeError):
+        return set()
+    return {str(tag).lower()
+            for tag in config.get("params", {}).get("hiddenModelTags", [])}
 
 
 def fetch_json(url):
@@ -42,6 +53,22 @@ def main():
         print("update_repositories: empty API response; keeping existing data")
         return 0
 
+    # Profile totals shown on About and the CV page. If this call fails,
+    # keep the previous values rather than failing the deploy.
+    previous = {}
+    if OUT.is_file():
+        try:
+            previous = json.loads(OUT.read_text(encoding="utf-8"))
+        except ValueError:
+            previous = {}
+    try:
+        profile = fetch_json("https://api.github.com/users/%s" % USER)
+    except Exception:
+        profile = {}
+    followers = profile.get("followers", previous.get("followers", 0))
+    public_repos = profile.get("public_repos", previous.get("public_repos", 0))
+    hidden_tags = hidden_model_tags()
+
     enriched_models = []
     for model in models:
         model_id = model.get("id", "")
@@ -69,7 +96,7 @@ def main():
             tag = str(tag)
             if tag.startswith(("base_model", "region:", "en", "es")):
                 continue
-            if tag in ("yolo",) or ":" in tag:
+            if tag in ("yolo",) or ":" in tag or tag.lower() in hidden_tags:
                 continue
             labels.append(tag)
             if len(labels) == 3:
@@ -95,6 +122,8 @@ def main():
 
     data = {
         "github_user": USER,
+        "followers": followers,
+        "public_repos": public_repos,
         "repos": [{
             "name": r["name"],
             "full_name": r["full_name"],

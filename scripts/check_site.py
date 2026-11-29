@@ -14,6 +14,7 @@ already installed) for the Task 11 CV PDF checks.
 import json
 import re
 import sys
+import tomllib
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -47,6 +48,18 @@ ROUTES = [
 ]
 
 BASE_URL = "https://jparedesds.com"
+
+# Live GitHub/Hugging Face data (refreshed on every deploy) and the site
+# config: the About and CV pages render their totals from the former, and
+# the Repositories page hides params.hiddenRepos.
+REPO_DATA = json.loads((ROOT / "data" / "repositories.json")
+                       .read_text(encoding="utf-8"))
+SITE_PARAMS = tomllib.loads((ROOT / "hugo.toml")
+                            .read_text(encoding="utf-8")).get("params", {})
+HIDDEN_REPOS = set(SITE_PARAMS.get("hiddenRepos", []))
+HIDDEN_MODEL_TAGS = {t.lower() for t in SITE_PARAMS.get("hiddenModelTags", [])}
+LIVE_TOTALS = (str(REPO_DATA["public_repos"]), str(REPO_DATA["followers"]),
+               str(len(REPO_DATA["models"])))
 
 # Task 2: EN/ES page pairs. Slugs are identical in both languages; the
 # blog stays English-only and is deliberately absent from this list.
@@ -461,33 +474,37 @@ def check_hiring():
 
 # Task 4: visual projects gallery. One column of nine uniform cards,
 # each with a local image, alt text and live links, in both languages.
+# The main work (industrial vision) leads as a featured card; the rest
+# follow newest first. The Polymarket bot is no longer listed.
 PROJECT_IMAGES = {
     "/projects/": (
+        "vision-welding-thumb.jpg",
         "case-subany.png", "cleanyourphone-thumb.png", "cleanyourmail.png",
         "propov-cs2.png", "case-docflow-es.svg", "cs2-vrs.svg",
-        "cs2ai.svg", "polymarket.png", "cs2-weapons.svg",
-        "vision-welding-thumb.jpg", "myhltv.png", "mydxf.png",
+        "cs2ai.svg", "cs2-weapons.svg", "myhltv.png", "mydxf.png",
         "docucontrol.png",
     ),
     "/en/projects/": (
+        "vision-welding-thumb.jpg",
         "case-subany.png", "cleanyourphone-thumb.png", "cleanyourmail.png",
         "propov-cs2.png", "case-docflow.svg", "cs2-vrs.svg",
-        "cs2ai.svg", "polymarket.png", "cs2-weapons.svg",
-        "vision-welding-thumb.jpg", "myhltv.png", "mydxf.png",
+        "cs2ai.svg", "cs2-weapons.svg", "myhltv.png", "mydxf.png",
         "docucontrol.png",
     ),
 }
-# Repository creation dates, newest first, as shown on each card.
+PROJECT_FEATURED_LABEL = {"/projects/": "Trabajo principal",
+                          "/en/projects/": "Main work"}
+# Repository creation dates as shown on each card: the featured card
+# first, then newest first.
 PROJECT_DATES = (
-    "2026-11", "2026-10", "2026-10", "2026-09", "2026-05", "2026-04",
-    "2026-03", "2026-02", "2025-04", "2024-11", "2024-09", "2024-05",
+    "2024-11", "2026-11", "2026-10", "2026-10", "2026-09", "2026-05",
+    "2026-04", "2026-03", "2025-04", "2024-09", "2024-05",
 )
 # Cards past the dated ones (DocuControl) carry no date at all: an
 # "Unknown date" label read as an error on the page.
 PROJECT_URLS = (
-    "https://huggingface.co/jparedesDS/fluorescent-penetrant-inspection",
     "https://huggingface.co/jparedesDS",
-    "https://github.com/jparedesDS/welding-defects-detection",
+    "https://github.com/jparedesDS/object-detection-models",
     "https://github.com/jparedesDS/docflow",
     "https://subany.video/",
     "https://subany.site/",
@@ -496,19 +513,26 @@ PROJECT_URLS = (
     "https://www.cleanyourphone.org/",
     "https://www.cleanyourmail.org/",
     "https://propovcs2.com/",
+    "https://www.youtube.com/@Pro.POV.CS2",
     "https://www.tiktok.com/@propov_cs2",
     "https://github.com/jparedesDS/hltv-scraper",
     "https://github.com/jparedesDS/extract-data-dxf",
     "https://github.com/jparedesDS/cs2-yolo12m-weapon-detection",
 )
 HOW_IT_WORKS = "/en/blog/2026/11/09/how-subany-video-works/"
+# The featured card links the two industrial write-ups (English pages
+# add ?lang=en) instead of an archived repository.
+PROJECT_WRITEUPS = ("/en/blog/2026/11/23/welding-defects-detection/",
+                    "/en/blog/2026/11/25/fluorescent-penetrant-inspection/")
+PROJECT_GONE = ("https://github.com/jparedesDS/polymarket-autobetting",
+                "polymarket.png",
+                "https://github.com/jparedesDS/welding-defects-detection")
 PROJECT_LEGACY = ("caseList", "caseMedia", "caseChips", "class=case",
                   "class=\"case\"")
 DEAD_OCR_REPO = "https://github.com/jparedesDS/OCR-Identification-CS2-Weapons"
 LIVE_WEAPON_REPO = (
     "https://github.com/jparedesDS/cs2-yolo12m-weapon-detection")
-SHIPPED_CASE_IMAGES = ("case-vision.svg", "case-docflow.svg",
-                       "case-vision-es.svg", "case-docflow-es.svg",
+SHIPPED_CASE_IMAGES = ("case-docflow.svg", "case-docflow-es.svg",
                        "case-subany.png")
 
 
@@ -532,10 +556,14 @@ def check_projects():
         if _class_pos(text, "projectGallery") == -1:
             failures.append("no .projectGallery markup")
         rows = re.findall(
-            r'<section\b[^>]*\bclass=(?:"projectRow"|projectRow(?=[\s>]))'
+            r'<section\b[^>]*\bclass=(?:"projectRow[^"]*"|projectRow(?=[\s>]))'
             r'[\s\S]*?</section>', text)
-        if len(rows) != 13:
-            failures.append("expected 13 project rows, found %d" % len(rows))
+        if len(rows) != 12:
+            failures.append("expected 12 project rows, found %d" % len(rows))
+        if rows and "projectFeatured" not in rows[0].split(">", 1)[0]:
+            failures.append("the first card is not the featured one")
+        if sum("projectFeatured" in r.split(">", 1)[0] for r in rows) != 1:
+            failures.append("expected exactly one featured card")
         for index, row in enumerate(rows):
             tags = re.findall(r"<img\b[^>]*>", row)
             if len(tags) != 1:
@@ -574,6 +602,8 @@ def check_projects():
                 failures.append("row %d lacks a creation date" % (index + 1))
             else:
                 expected_date = PROJECT_DATES[index]
+                if index == 0:
+                    expected_date += " · " + PROJECT_FEATURED_LABEL[route]
                 if date_match.group(1).strip() != expected_date:
                     failures.append("row %d date %r, expected %r"
                                     % (index + 1, date_match.group(1).strip(),
@@ -581,12 +611,15 @@ def check_projects():
         private_label = "privado" if route == "/projects/" else "private"
         if len(re.findall(private_label, text, re.I)) < 6:
             failures.append("private/internal projects are not labelled")
-        for url in PROJECT_URLS:
-            # English pages send readers to the English article.
-            if route.startswith("/en/") and url == HOW_IT_WORKS:
+        for url in PROJECT_URLS + PROJECT_WRITEUPS:
+            # English pages send readers to the English articles.
+            if route.startswith("/en/") and url.startswith("/en/blog/"):
                 url += "?lang=en"
             if not _href_present(text, url):
                 failures.append("missing project link: " + url)
+        for gone in PROJECT_GONE:
+            if gone in text:
+                failures.append("no longer listed, but present: " + gone)
         if _href_present(text, DEAD_OCR_REPO):
             failures.append("dead OCR repository link present")
         if not _href_present(text, LIVE_WEAPON_REPO):
@@ -657,9 +690,9 @@ ABOUT_SCOPE_FACTS = {
             ("95%+", "al menos el 95%"),
         ],
         "Proyectos abiertos": [
-            ("33+",),
-            ("268+",),
-            ("10+",),
+            (LIVE_TOTALS[0] + " repositorios públicos",),
+            (LIVE_TOTALS[1] + " seguidores",),
+            (LIVE_TOTALS[2] + " modelos",),
             ("Kaggle",),
             ("medalla de bronce en clasificación multilabel de imágenes",),
             ("ResNet152",),
@@ -681,9 +714,9 @@ ABOUT_SCOPE_FACTS = {
             ("95%+",),
         ],
         "Open projects": [
-            ("33+",),
-            ("268+",),
-            ("10+",),
+            (LIVE_TOTALS[0] + " public repositories",),
+            (LIVE_TOTALS[1] + " followers",),
+            (LIVE_TOTALS[2] + " computer-vision models",),
             ("Kaggle",),
             ("bronze medal in multilabel image classification",),
             ("ResNet152",),
@@ -697,7 +730,9 @@ ABOUT_SECTIONS = {
                    "Education"),
 }
 ABOUT_BANNED = ("four years", "4 years", "cuatro años", "4 años",
-                "3rd place", "3er puesto", "tercer puesto")
+                "3rd place", "3er puesto", "tercer puesto",
+                # Old hand-written totals: the page renders live ones.
+                "33+", "268+")
 
 
 def _section_html(text, heading):
@@ -879,22 +914,14 @@ CONTACT_NETWORKS = (
     "https://huggingface.co/jparedesDS",
     "https://www.kaggle.com/joseparedesc",
 )
-CONTACT_PROJECTS = (
-    "https://subany.video/",
-    "https://subany.site/",
-    "https://www.cleanyourphone.org/",
-    "https://www.cleanyourmail.org/",
-    "https://propovcs2.com/",
-)
-CONTACT_PROPOV_SOCIALS = (
-    "https://propovcs2.com/",
-    "https://www.youtube.com/@Pro.POV.CS2",
-    "https://www.tiktok.com/@propov_cs2",
-    "https://www.instagram.com/propovcs2",
-    "https://x.com/ProPOVCS2",
-    "https://www.twitch.tv/propovcs2",
-    "https://kick.com/propovcs2",
-)
+# Contact no longer repeats the project cards shown on the home page and
+# on Projects (2026-11 review): it points to the CV, Projects and
+# Repositories instead.
+CONTACT_POINTERS = {
+    "/contact/": ("/cv/", "/resume-es.pdf", "/projects/", "/repositories/"),
+    "/en/contact/": ("/en/cv/", "/resume.pdf", "/en/projects/",
+                     "/en/repositories/"),
+}
 CONTACT_BANNED = (
     "salary", "salario", "remuneración", "remuneracion",
     "relocation", "relocate", "mudarse", "trasladarse",
@@ -993,12 +1020,11 @@ def check_contact():
         for url in CONTACT_NETWORKS:
             if not _href_present(text, url):
                 failures.append("network link missing: %s" % url)
-        for url in CONTACT_PROJECTS:
-            if not _href_present(text, url):
-                failures.append("project link missing: %s" % url)
-        for url in CONTACT_PROPOV_SOCIALS:
-            if not _href_present(text, url):
-                failures.append("Pro POV link missing: %s" % url)
+        for url in CONTACT_POINTERS[route]:
+            if not _href_present(main, url):
+                failures.append("no link to %s" % url)
+        if "contactProject" in main:
+            failures.append("project cards are back on the contact page")
         if not _href_present(text, "https://buymeacoffee.com/joseparedes"):
             failures.append("Buy me a coffee link missing")
 
@@ -2042,7 +2068,6 @@ CV_FACTS = {
         ("Computer Vision & ML Engineer",),
         ("Computer Vision",),
         ("Madrid",),
-        ("+34 616 744 808",),
         ("jparedescolmenarejo@gmail.com",),
         ("linkedin.com/in/jparedesDS",),
         ("github.com/jparedesDS",),
@@ -2080,7 +2105,7 @@ CV_FACTS = {
         ("Advanced Vocational Degree in Telecommunications",),
         ("Padre Piquer",), ("2010",), ("2012",),
         ("Spanish (native)",), ("English (B2)",),
-        ("33+",), ("268+",), ("10+",),
+        ("35+",), ("290+",), ("15+",),
         ("Hugging Face",), ("v9",), ("v12",),
         ("Kaggle",),
         ("bronze medal in multilabel image classification",),
@@ -2091,7 +2116,6 @@ CV_FACTS = {
         ("Ingeniero de Computer Vision y ML",),
         ("Visión artificial",),
         ("Madrid",),
-        ("+34 616 744 808",),
         ("jparedescolmenarejo@gmail.com",),
         ("linkedin.com/in/jparedesDS",),
         ("github.com/jparedesDS",),
@@ -2129,7 +2153,7 @@ CV_FACTS = {
         ("Grado Superior en Telecomunicaciones",),
         ("Padre Piquer",), ("2010",), ("2012",),
         ("Español (nativo)",), ("Inglés (B2)",),
-        ("33+",), ("268+",), ("10+",),
+        ("35+",), ("290+",), ("15+",),
         ("Hugging Face",), ("v9",), ("v12",),
         ("Kaggle",),
         ("medalla de bronce en clasificación multilabel de imágenes",),
@@ -2141,7 +2165,9 @@ CV_FACTS = {
 # is banned alongside the tenure phrases and podium places.
 CV_BANNED = ("four years", "4 years", "cuatro años", "4 años",
              "3rd place", "3er puesto", "tercer puesto",
-             "bilingual", "bilingüe")
+             "bilingual", "bilingüe",
+             # The public PDFs carry no phone number (2026-11 review).
+             "616 744 808", "+34")
 
 
 def _pdf_text(doc):
@@ -2249,8 +2275,10 @@ def check_repos():
     """Repositories page: every GitHub repo and Hugging Face model linked,
     al-folio-style dark pin cards, and the page reachable from the menu."""
     checks = []
-    data = json.loads((ROOT / "data/repositories.json").read_text(encoding="utf-8"))
-    repos, models = data["repos"], data["models"]
+    data = REPO_DATA
+    repos = [r for r in data["repos"] if r["name"] not in HIDDEN_REPOS]
+    hidden = [r for r in data["repos"] if r["name"] in HIDDEN_REPOS]
+    models = data["models"]
     for route, heading in (("/repositories/", "Repositorios"),
                            ("/en/repositories/", "Repositories")):
         text, _ = _parse(route)
@@ -2276,6 +2304,12 @@ def check_repos():
                    "?username=jparedesDS&amp;repo=" + repo["name"])
             if pin not in text:
                 failures.append("missing dark pin for " + repo["name"])
+        for repo in hidden:
+            if repo["name"] in text:
+                failures.append("hidden repo shown: " + repo["name"])
+        for tag in HIDDEN_MODEL_TAGS:
+            if re.search(r"\b%s\b" % re.escape(tag), text, re.I):
+                failures.append("hidden model tag shown: " + tag)
         for model in models:
             if not _href_present(text, model["url"]):
                 failures.append("missing model link: " + model["url"])
@@ -2365,11 +2399,11 @@ def check_ui():
             failures.append("gallery CSS missing: " + rule)
     if "left:50%;transform:translateX(-50%)" in re.sub(r"\s+", "", _site_css()):
         failures.append("old left:50%/translateX breakout is back")
-    for route in ("/projects/", "/en/projects/", "/contact/", "/en/contact/",
+    for route in ("/projects/", "/en/projects/",
                   "/repositories/", "/en/repositories/", "/cv/", "/en/cv/"):
         text, _ = _parse(route)
         if text is None or not re.search(
-                r'<main\b[^>]*class=(?:"main mainWide"|main\s)', text):
+                r'<main\b[^>]*class="main mainWide"', text):
             failures.append("%s does not use the wide container" % route)
     checks.append(("ui gallery layout", failures))
 
@@ -2477,25 +2511,12 @@ def check_ui():
         if text is None:
             failures.append("missing page")
         else:
-            cards = len(re.findall(r"class=contactProject(?=[\s>])", text))
-            if cards != 5:
-                failures.append("expected 5 project cards, found %d" % cards)
-            if "propovIcons" in text:
-                failures.append("old Pro POV icon row still present")
-            if len(re.findall(r'class="?contactLinks', text)) != 5:
-                failures.append("each project card needs icon links")
-            propov = re.search(r'<strong>Pro POV CS2</strong>.*?contactLinks>(.*?)</div>',
-                               text, re.S)
-            links = len(re.findall(r"<a\b", propov.group(1))) if propov else 0
-            if links != 6:
-                failures.append("expected 6 Pro POV links in the card, found %d"
-                                % links)
-            for src in re.findall(r'<img\b[^>]*src=([^ >]+)', text):
-                src = src.strip('"')
-                if src.startswith("/images/"):
-                    if not (ROOT / "dist" / src.lstrip("/")).is_file():
-                        failures.append("missing project image: " + src)
-        checks.append(("ui contact cards " + route, failures))
+            main = _main_html(text) or ""
+            if "contactProject" in main or "<img" in main:
+                failures.append("contact repeats project cards/images")
+            if re.search(r'<main\b[^>]*class="main mainWide"', text):
+                failures.append("contact should use the reading column")
+        checks.append(("ui contact without project cards " + route, failures))
 
     for route, pdf in (("/cv/", "/resume-es.pdf"), ("/en/cv/", "/resume.pdf")):
         text, _ = _parse(route)

@@ -33,12 +33,14 @@
           {{- /* Active repositories first (by stars), archived ones last:
                  the archived repos mostly say "Moved to
                  object-detection-models" and should not lead the page. */}}
+          {{- /* params.hiddenRepos stay public on GitHub but off this page. */}}
           {{- $data := hugo.Data.repositories }}
-          {{- $repos := sort (where $data.repos "archived" false) "stars" "desc" }}
-          {{- $repos = $repos | append (sort (where $data.repos "archived" true) "stars" "desc") }}
+          {{- $shown := where $data.repos "name" "not in" (site.Params.hiddenRepos | default slice) }}
+          {{- $repos := sort (where $shown "archived" false) "stars" "desc" }}
+          {{- $repos = $repos | append (sort (where $shown "archived" true) "stars" "desc") }}
           <section class="reposSection">
             <h2>{{ i18n "repos_github" }}</h2>
-            <p class="reposMeta">{{ len $data.repos }} {{ i18n "repos_count" }}</p>
+            <p class="reposMeta">{{ len $repos }} {{ i18n "repos_count" }}</p>
             <div class="repoGrid" id="repoGrid">
               {{- range $i, $repo := $repos }}
               <a class="repoCard{{ if ge $i 10 }} repoExtra{{ end }}" href="{{ $repo.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $repo.full_name }}">

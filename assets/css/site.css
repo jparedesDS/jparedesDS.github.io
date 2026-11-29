@@ -724,124 +724,19 @@ body {
   text-decoration: none;
 }
 
+/* The main work leads the page: accent frame and a larger image. */
+.projectRow.projectFeatured {
+  grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+  border-color: var(--accent);
+  background: #2f333a;
+}
+
 @media (max-width: 760px) {
-  .projectRow {
+  .projectRow,
+  .projectRow.projectFeatured {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.9rem;
   }
-}
-
-/* -------------------------------------------------------------- contact */
-
-/* Project cards with screenshots and a row of network icons. Each card
-   is a direct link to the live website. */
-.contactProjects {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem;
-  margin: 1rem 0 2rem;
-}
-
-.contactProject {
-  box-sizing: border-box;
-  flex: 1 1 13rem;
-  max-width: 20rem;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  transition: border-color 0.18s ease, transform 0.18s ease;
-}
-
-.contactProject:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-
-.contactProjectMain {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  color: inherit;
-  text-decoration: none;
-}
-
-.contactProjectMain:hover,
-.contactProjectMain:focus-visible {
-  text-decoration: none;
-}
-
-.contactProjectMain:focus-visible,
-.contactLinks a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: -2px;
-}
-
-.contactProject img {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 2 / 1;
-  padding: 0.75rem;
-  object-fit: contain;
-  object-position: center;
-  border-bottom: 1px solid var(--line);
-  background: var(--bg-deep);
-}
-
-.contactProjectBody {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding: 0.85rem 0.85rem 0.6rem;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-.contactProjectBody strong {
-  font-family: var(--font-ui);
-  font-size: 0.95rem;
-  color: var(--text);
-}
-
-.contactLinks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  padding: 0.5rem 0.6rem 0.65rem;
-  border-top: 1px solid var(--line);
-}
-
-.contactLinks a {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--bg);
-  color: var(--muted);
-  text-decoration: none;
-  transition: border-color 0.18s ease, color 0.18s ease;
-}
-
-.contactLinks a:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.contactLinks svg {
-  width: 0.95rem;
-  height: 0.95rem;
 }
 
 /* --------------------------------------------------------- repositories */
@@ -2064,7 +1959,6 @@ body {
   .profileSocial a:hover,
   .repoCard:hover,
   .modelCard:hover,
-  .contactProject:hover,
   .post-entry:active,
   .terms-tags a:active {
     transform: none;
