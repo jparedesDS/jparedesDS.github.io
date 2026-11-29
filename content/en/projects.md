@@ -23,13 +23,13 @@ First, my main work: computer vision for industrial quality control. Then the re
 </section>
 
 <section class="projectRow">
-<img src="/images/case-subany.png" alt="The subany.video home page with the field for pasting a stream link to watch it subtitled." width="320" height="180" loading="lazy">
+<img src="/images/case-subany.png" alt="The subany.site home page: the box for pasting a link or opening a file, the supported platforms, and a laptop subtitling a live stream next to a phone translating a book." width="320" height="180" loading="lazy">
 <div class="projectBody">
 <p class="projectDate">2026-11</p>
-<h2>subany.video — subtitles in the browser</h2>
-<p>Live subtitles processed locally with Whisper, Silero VAD and ONNX/WebGPU, with no servers. Fixed 15.3 s delay and a median subtitle offset of 0–40 ms.</p>
+<h2>subany.site — subtitles and translation in the browser</h2>
+<p>Paste a link or open a file: Twitch or Kick streams, videos, podcasts and books, subtitled or translated locally with Whisper, Silero VAD and ONNX/WebGPU, with no servers. Live streams run on a fixed 15.3 s delay with a median subtitle offset of 0–40 ms.</p>
 <ul class="projectChips"><li>Whisper</li><li>Silero VAD</li><li>WebGPU</li><li>Private</li></ul>
-<p class="projectLinks"><a href="https://subany.video/" target="_blank" rel="noopener noreferrer">Open subany.video</a><a href="https://subany.site/" target="_blank" rel="noopener noreferrer">subany.site</a><a href="/en/blog/2026/11/09/how-subany-video-works/?lang=en">How it works</a></p>
+<p class="projectLinks"><a href="https://subany.site/" target="_blank" rel="noopener noreferrer">Open subany.site</a><a href="/en/blog/2026/11/09/how-subany-video-works/?lang=en">How it works</a></p>
 </div>
 </section>
 

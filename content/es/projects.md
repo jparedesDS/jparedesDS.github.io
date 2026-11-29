@@ -23,13 +23,13 @@ Primero, mi trabajo principal: visión artificial para control de calidad indust
 </section>
 
 <section class="projectRow">
-<img src="/images/case-subany.png" alt="Página de inicio de subany.video con el campo para pegar un enlace y verlo subtitulado." width="320" height="180" loading="lazy">
+<img src="/images/case-subany.png" alt="Portada de subany.site: la caja para pegar un enlace o abrir un archivo, las plataformas compatibles y un portátil subtitulando un directo junto a un móvil traduciendo un libro." width="320" height="180" loading="lazy">
 <div class="projectBody">
 <p class="projectDate">2026-11</p>
-<h2>subany.video — subtítulos en el navegador</h2>
-<p>Subtítulos en directo procesados en local con Whisper, Silero VAD y ONNX/WebGPU, sin servidores. Retardo fijo de 15,3 s y desfase mediano de 0–40 ms.</p>
+<h2>subany.site — subtítulos y traducción en el navegador</h2>
+<p>Pega un enlace o abre un archivo: directos de Twitch o Kick, vídeos, podcasts y libros, subtitulados o traducidos en local con Whisper, Silero VAD y ONNX/WebGPU, sin servidores. En directo, retardo fijo de 15,3 s y desfase mediano de 0–40 ms.</p>
 <ul class="projectChips"><li>Whisper</li><li>Silero VAD</li><li>WebGPU</li><li>Privado</li></ul>
-<p class="projectLinks"><a href="https://subany.video/" target="_blank" rel="noopener noreferrer">Abrir subany.video</a><a href="https://subany.site/" target="_blank" rel="noopener noreferrer">subany.site</a><a href="/en/blog/2026/11/09/how-subany-video-works/">Cómo funciona</a></p>
+<p class="projectLinks"><a href="https://subany.site/" target="_blank" rel="noopener noreferrer">Abrir subany.site</a><a href="/en/blog/2026/11/09/how-subany-video-works/">Cómo funciona</a></p>
 </div>
 </section>
 

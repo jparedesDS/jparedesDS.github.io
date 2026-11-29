@@ -15,8 +15,7 @@ Idiomas: español nativo · inglés B2
 
 <h2>Proyectos</h2>
 
-- [Subany](https://subany.video/) — subtítulos en directo en el navegador. Whisper y ONNX sobre WebGPU, sin pasar por ningún servidor.
-- [subany.site](https://subany.site/) — la web del proyecto subany.video.
+- [subany.site](https://subany.site/) — pega un enlace o abre un archivo y míralo o léelo en tu idioma: directos, vídeos, podcasts y libros, subtitulados o traducidos en el navegador con Whisper y ONNX sobre WebGPU, sin pasar por ningún servidor.
 - [CleanYourMail](https://www.cleanyourmail.org/) — limpia tu buzón de Gmail en local, sin entregar tu correo a nadie.
 - [CleanYourPhone](https://www.cleanyourphone.org/) — la misma idea para el móvil: inspecciónalo y límpialo en local.
 - [DocFlow](https://github.com/jparedesDS/docflow) — automatización documental para equipos industriales.

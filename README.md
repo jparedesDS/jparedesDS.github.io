@@ -79,7 +79,7 @@ Retired URLs still resolve through small `noindex` HTML pages with a
 
 - `/work/`, `/work/trtw-tv/` and `/projects/ai-vision/`, `/projects/data-automation/`,
   `/projects/esports/`, `/projects/products/` → `/projects/`
-- `/work/subany-video/` → <https://subany.video/>
+- `/work/subany-video/` → <https://subany.site/>
 - `/work/docflow-saas/` → <https://github.com/jparedesDS/docflow>
 - `/work/pro-pov-cs2/` → `/propovcs2/`
 - `/work/cleanyourphone/` → <https://cleanyourphone.org/>

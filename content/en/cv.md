@@ -106,7 +106,7 @@ showMetadata = false
 <ul>
   <li><strong>Object detection models</strong> — curated zoo of 14 YOLO detectors for industrial inspection, esports and real-time vision.</li>
   <li><strong>DocFlow</strong> — multi-tenant document SaaS built with AI-assisted development, in production at EIPSA.</li>
-  <li><strong>subany.video</strong> — live subtitles and translation entirely in the browser with Whisper, ONNX and WebGPU.</li>
+  <li><strong>subany.site</strong> — subtitles and translation for live streams, videos, podcasts and books, entirely in the browser with Whisper, ONNX and WebGPU.</li>
   <li><strong>Penetrant and welding defect detection</strong> — YOLO11 models for metallurgy quality control.</li>
   <li><strong>DXF extraction</strong> — deep learning and CAD parsing for technical drawings.</li>
   <li><strong>Email MAPI automation</strong> — Outlook/IMAP ingestion into Excel and ERP.</li>

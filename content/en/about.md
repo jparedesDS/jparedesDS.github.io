@@ -16,8 +16,7 @@ Languages: Spanish (native) · English (B2)
 
 <h2>Projects</h2>
 
-- [Subany](https://subany.video/) — live subtitles in the browser. Whisper and ONNX on WebGPU, with no server round-trip.
-- [subany.site](https://subany.site/) — the project site for subany.video.
+- [subany.site](https://subany.site/) — paste a link or open a file and watch or read it in your language: live streams, videos, podcasts and books, subtitled or translated in the browser with Whisper and ONNX on WebGPU, with no server round-trip.
 - [CleanYourMail](https://www.cleanyourmail.org/) — a local-first way to clean up a Gmail inbox without handing over your mail.
 - [CleanYourPhone](https://www.cleanyourphone.org/) — the same idea for your phone: inspect and clean it locally.
 - [DocFlow](https://github.com/jparedesDS/docflow) — document automation for industrial teams.

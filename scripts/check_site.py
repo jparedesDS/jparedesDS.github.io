@@ -506,7 +506,6 @@ PROJECT_URLS = (
     "https://huggingface.co/jparedesDS",
     "https://github.com/jparedesDS/object-detection-models",
     "https://github.com/jparedesDS/docflow",
-    "https://subany.video/",
     "https://subany.site/",
     "https://github.com/jparedesDS",
     "/en/blog/2026/11/09/how-subany-video-works/",
@@ -526,7 +525,9 @@ PROJECT_WRITEUPS = ("/en/blog/2026/11/23/welding-defects-detection/",
                     "/en/blog/2026/11/25/fluorescent-penetrant-inspection/")
 PROJECT_GONE = ("https://github.com/jparedesDS/polymarket-autobetting",
                 "polymarket.png",
-                "https://github.com/jparedesDS/welding-defects-detection")
+                "https://github.com/jparedesDS/welding-defects-detection",
+                # subany.video 301-redirects to subany.site (2026-11).
+                "https://subany.video/")
 PROJECT_LEGACY = ("caseList", "caseMedia", "caseChips", "class=case",
                   "class=\"case\"")
 DEAD_OCR_REPO = "https://github.com/jparedesDS/OCR-Identification-CS2-Weapons"
@@ -1102,7 +1103,7 @@ OG_TITLES = {
     # Bilingual articles render Spanish first (2026-11 review): their
     # og:title is the Spanish title.
     "/en/blog/2026/11/09/how-subany-video-works/":
-        "Cómo funciona subany.video: subtítulos en directo en el navegador",
+        "Cómo funciona subany.site: subtítulos en directo en el navegador",
     "/en/blog/2026/11/23/welding-defects-detection/":
         "Detección de defectos de soldadura con YOLO11x",
     "/en/blog/2026/11/25/fluorescent-penetrant-inspection/":

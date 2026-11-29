@@ -164,10 +164,6 @@ url = "/en/blog/index.xml"
 aria = "Blog RSS"
 
 [[params.activeProjects]]
-name = "subany.video"
-url = "https://subany.video/"
-
-[[params.activeProjects]]
 name = "subany.site"
 url = "https://subany.site/"
 

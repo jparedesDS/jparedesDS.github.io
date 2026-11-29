@@ -1,21 +1,21 @@
 ---
-title: "How subany.video works: live subtitles in the browser"
-title_es: "Cómo funciona subany.video: subtítulos en directo en el navegador"
+title: "How subany.site works: live subtitles in the browser"
+title_es: "Cómo funciona subany.site: subtítulos en directo en el navegador"
 date: 2026-11-09T10:00:00+01:00
 draft: false
 lang: en
 locale: en_US
-description: "A technical tour of the fixed-delay player, in-browser speech recognition, translation and subtitle timing behind subany.video."
-description_es: "Un recorrido técnico por el reproductor con retardo fijo, el reconocimiento de voz en el navegador, la traducción y la sincronización de subtítulos de subany.video."
-summary: "subany.video is a small experiment with a deliberately narrow promise: paste a Twitch link and watch the stream with translated subtitles. The video, the speech recognition and the translation all run in the browser."
-summary_es: "subany.video es un experimento pequeño con una promesa deliberadamente estrecha: pega un enlace de Twitch y mira el directo con subtítulos traducidos. El vídeo, el reconocimiento de voz y la traducción se ejecutan en el navegador."
+description: "A technical tour of the fixed-delay player, in-browser speech recognition, translation and subtitle timing behind subany.site."
+description_es: "Un recorrido técnico por el reproductor con retardo fijo, el reconocimiento de voz en el navegador, la traducción y la sincronización de subtítulos de subany.site."
+summary: "subany.site started as a small experiment with a deliberately narrow promise: paste a Twitch link and watch the stream with translated subtitles. The video, the speech recognition and the translation all run in the browser."
+summary_es: "subany.site empezó como un experimento pequeño con una promesa deliberadamente estrecha: pega un enlace de Twitch y mira el directo con subtítulos traducidos. El vídeo, el reconocimiento de voz y la traducción se ejecutan en el navegador."
 readTime: 14
 tags: [subany, hls, whisper, onnx, webgpu, translation, traduccion]
 slug: "how-subany-video-works"
 ---
 
 {{< lang-panel en >}}
-subany.video is a small experiment with a deliberately narrow promise: paste a Twitch link and watch the stream with translated subtitles. No account, no installation, no extension. The video, the speech recognition and the translation all run in the browser.
+subany.site started as a small experiment with a deliberately narrow promise: paste a Twitch link and watch the stream with translated subtitles. No account, no installation, no extension. The video, the speech recognition and the translation all run in the browser.
 
 That promise is also the design constraint. Every technical decision below is subordinate to it: if a feature made the "paste and watch" path slower or more fragile, it stayed out. The result is not a general-purpose transcription platform. It is a player that deliberately runs a few seconds behind the live edge so that it has enough audio to recognise, translate and display complete phrases.
 
@@ -52,7 +52,7 @@ The pipeline has two halves. One half keeps a delayed HLS stream playing; the ot
     <li>Subtitle queue</li>
     <li>Back to the player</li>
   </ol>
-  <figcaption>subany.video audio-to-subtitle pipeline.</figcaption>
+  <figcaption>subany.site audio-to-subtitle pipeline.</figcaption>
 </figure>
 
 The player and the worker are intentionally separate. The player owns video timing; the worker owns the audio pipeline. A subtitle is created with the real start and end time of its phrase, so it can be shown against the delayed video without a second clock.
@@ -303,14 +303,14 @@ None of these invalidate the core result: a browser can keep a delayed live stre
 
 ## Try it
 
-The public entry point is [subany.video](https://subany.video/). There is also a project page with the short version: [subany.video project page](https://subany.video/).
+subany.video now redirects to [subany.site](https://subany.site/), which brings the whole project under one domain. It has also grown past Twitch: Kick, PeerTube, podcasts, local video and audio files, and a reader that translates books and fanfics chapter by chapter.
 
 Paste a Twitch link, pick a delay, and watch the first subtitles arrive. If the models are not cached yet, the first minute is the download; after that, the browser is doing the work.
 
 {{< /lang-panel >}}
 
 {{< lang-panel es >}}
-subany.video es un experimento pequeño con una promesa deliberadamente estrecha: pega un enlace de Twitch y mira el directo con subtítulos traducidos. Sin cuenta, sin instalación, sin extensión. El vídeo, el reconocimiento de voz y la traducción se ejecutan en el navegador.
+subany.site empezó como un experimento pequeño con una promesa deliberadamente estrecha: pega un enlace de Twitch y mira el directo con subtítulos traducidos. Sin cuenta, sin instalación, sin extensión. El vídeo, el reconocimiento de voz y la traducción se ejecutan en el navegador.
 
 Esa promesa es también la restricción de diseño. Cada decisión técnica que viene a continuación está subordinada a ella: si una función hacía más lento o más frágil el camino de «pegar y ver», se quedaba fuera. El resultado no es una plataforma de transcripción de propósito general. Es un reproductor que se retrasa a propósito unos segundos respecto al directo para tener audio suficiente con el que reconocer, traducir y mostrar frases completas.
 
@@ -347,7 +347,7 @@ El proceso tiene dos mitades. Una mantiene en reproducción un flujo HLS retrasa
     <li>Subtitle queue</li>
     <li>Back to the player</li>
   </ol>
-  <figcaption>Pipeline de audio a subtítulos de subany.video.</figcaption>
+  <figcaption>Pipeline de audio a subtítulos de subany.site.</figcaption>
 </figure>
 
 El reproductor y el worker están separados a propósito. El reproductor controla los tiempos del vídeo; el worker controla el procesamiento del audio. Cada subtítulo se crea con la hora real de inicio y fin de su frase, de modo que puede mostrarse sobre el vídeo retrasado sin necesidad de un segundo reloj.
@@ -598,7 +598,7 @@ Ninguno de estos puntos invalida el resultado central: un navegador puede manten
 
 ## Pruébalo
 
-El punto de entrada público es [subany.video](https://subany.video/). También hay una página de proyecto con la versión breve: [página del proyecto subany.video](https://subany.video/).
+subany.video ahora redirige a [subany.site](https://subany.site/), que reúne todo el proyecto en un solo dominio. Además ha crecido más allá de Twitch: Kick, PeerTube, podcasts, archivos de vídeo y audio locales, y un lector que traduce libros y fanfics capítulo a capítulo.
 
 Pega un enlace de Twitch, elige un retardo y mira cómo llegan los primeros subtítulos. Si los modelos aún no están en caché, el primer minuto es la descarga; a partir de ahí, el trabajo lo hace el navegador.
 {{< /lang-panel >}}
