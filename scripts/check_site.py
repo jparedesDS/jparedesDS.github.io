@@ -12,9 +12,11 @@ already installed) for the Task 11 CV PDF checks.
 """
 
 import json
+import os
 import re
 import sys
 import tomllib
+from datetime import date
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -26,6 +28,40 @@ except ImportError:  # pragma: no cover - reported as a check failure.
 
 ROOT = Path(__file__).resolve().parent.parent
 
+# Blog articles: route -> expected og:title (bilingual articles render
+# Spanish first, so it is the Spanish title). Posts dated after today are
+# scheduled: Hugo leaves them out until the Sunday rebuild, so only posts
+# already due are checked. CHECK_FUTURE_POSTS=1 checks them all against
+# a `hugo --buildFuture` build.
+BLOG_POSTS = {
+    "/en/blog/2026/11/09/how-subany-video-works/":
+        "Cómo funciona subany.site: subtítulos en directo en el navegador",
+    "/en/blog/2026/11/23/welding-defects-detection/":
+        "Detección de defectos de soldadura con YOLO11x",
+    "/en/blog/2026/11/25/fluorescent-penetrant-inspection/":
+        "Detección de indicaciones de penetrantes con YOLO11l",
+    "/en/blog/2026/11/29/cs2-weapon-detection/":
+        "Un mAP de 0,993 que demuestra menos de lo que parece: detección de armas de CS2 con YOLO12m",
+    "/en/blog/2026/12/06/madrid-traffic-accidents/":
+        "Un F1 de 0,82 con las etiquetas desalineadas: revisando mi clasificador de accidentes de tráfico de Madrid",
+    "/en/blog/2026/12/13/dxf-round-trip/":
+        "Lo que se pierde en una ida y vuelta DXF: poniendo a prueba mi script de extracción CAD",
+    "/en/blog/2026/12/20/hltv-performance-score/":
+        "Un solo número para un jugador de CS2: qué mide de verdad mi score de rendimiento de HLTV",
+    "/en/blog/2026/12/27/lol-minimap-tracking/":
+        "167 clases, un icono por imagen: lo que el 0,993 de mAP del detector del minimapa de LoL dice y lo que no",
+}
+
+
+def _post_is_due(route):
+    if os.environ.get("CHECK_FUTURE_POSTS") == "1":
+        return True
+    y, m, d = map(int, re.search(r"/(\d{4})/(\d{2})/(\d{2})/", route).groups())
+    return date(y, m, d) <= date.today()
+
+
+PUBLISHED_POSTS = [r for r in BLOG_POSTS if _post_is_due(r)]
+
 ROUTES = [
     # Spanish is the default language and lives at the root; English at /en/.
     "/", "/about/", "/projects/", "/contact/", "/privacy/",
@@ -35,10 +71,7 @@ ROUTES = [
     # The blog only exists in English.
     "/en/blog/", "/en/blog/search/", "/en/blog/tags/", "/en/blog/tags/hls/",
     "/en/blog/archives/", "/en/blog/faq/",
-    "/en/blog/2026/11/09/how-subany-video-works/",
-    "/en/blog/2026/11/23/welding-defects-detection/",
-    "/en/blog/2026/11/25/fluorescent-penetrant-inspection/",
-    "/en/blog/2026/11/29/cs2-weapon-detection/",
+    *PUBLISHED_POSTS,
     "/en/blog/index.json", "/en/blog/index.xml",
     "/index.xml", "/sitemap.xml",
     "/propovcs2/", "/cleanyourmail/",
@@ -274,10 +307,7 @@ def check_i18n():
 
     # The blog keeps its own in-article EN/ES toggle: the site selector
     # must stay hidden on every /en/blog... page and visible on the root.
-    for route in ("/en/blog/", "/en/blog/2026/11/09/how-subany-video-works/",
-                  "/en/blog/2026/11/23/welding-defects-detection/",
-                  "/en/blog/2026/11/25/fluorescent-penetrant-inspection/",
-                  "/en/blog/2026/11/29/cs2-weapon-detection/"):
+    for route in ("/en/blog/", *PUBLISHED_POSTS):
         text, _ = _parse(route)
         failures = []
         if text is None:
@@ -1102,21 +1132,10 @@ OG_TITLES = {
     "/en/blog/tags/hls/": "Hls",
     "/en/blog/archives/": "Archive",
     "/en/blog/faq/": "FAQ",
-    # Bilingual articles render Spanish first (2026-11 review): their
-    # og:title is the Spanish title.
-    "/en/blog/2026/11/09/how-subany-video-works/":
-        "Cómo funciona subany.site: subtítulos en directo en el navegador",
-    "/en/blog/2026/11/23/welding-defects-detection/":
-        "Detección de defectos de soldadura con YOLO11x",
-    "/en/blog/2026/11/25/fluorescent-penetrant-inspection/":
-        "Detección de indicaciones de penetrantes con YOLO11l",
-    "/en/blog/2026/11/29/cs2-weapon-detection/":
-        "Un mAP de 0,993 que demuestra menos de lo que parece: detección de armas de CS2 con YOLO12m",
+    # Bilingual articles: the Spanish title (see BLOG_POSTS).
+    **{route: BLOG_POSTS[route] for route in PUBLISHED_POSTS},
 }
-ARTICLE_ROUTES = {"/en/blog/2026/11/09/how-subany-video-works/",
-                  "/en/blog/2026/11/23/welding-defects-detection/",
-                  "/en/blog/2026/11/25/fluorescent-penetrant-inspection/",
-                  "/en/blog/2026/11/29/cs2-weapon-detection/"}
+ARTICLE_ROUTES = set(PUBLISHED_POSTS)
 PERSON_JOBTITLES = {
     "/": "Ingeniero de Computer Vision y ML",
     "/en/": "Computer Vision & ML Engineer",

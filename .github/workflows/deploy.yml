@@ -2,6 +2,11 @@ name: Deploy portfolio
 on:
   push:
     branches: [main]
+  # Weekly rebuild so future-dated posts go live on their Sunday:
+  # Hugo skips posts dated in the future until a build runs after
+  # that date. 09:30 UTC is 10:30 in Madrid in winter.
+  schedule:
+    - cron: "30 9 * * 0"
   workflow_dispatch:
 permissions:
   contents: write
