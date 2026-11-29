@@ -60,9 +60,9 @@
 }
 
 html {
-  /* 16px up to ~1000px wide, 17px from ~1800px; in between it is fluid.
-     (18px read as zoomed in; 16px everywhere read small on 1080p.) */
-  font-size: clamp(100%, 0.9rem + 0.15vw, 106.25%);
+  /* 15px everywhere. Inter has a tall x-height: at 15px it reads like
+     the theme's old 16px Open Sans. Larger roots read as zoomed in. */
+  font-size: 93.75%;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: 1rem;
@@ -232,15 +232,15 @@ body {
 }
 
 .postWrapper h1 {
-  margin: 0 0 1.25rem;
-  font-size: 2rem;
+  margin: 0 0 1.1rem;
+  font-size: 1.75rem;
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
 
 .postWrapper h2 {
   margin: 2.25rem 0 0.9rem;
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   line-height: 1.25;
 }
 
@@ -345,8 +345,8 @@ body {
 }
 
 .profileAvatar {
-  width: 9rem;
-  height: 9rem;
+  width: 8rem;
+  height: 8rem;
   border-radius: 50%;
   object-fit: cover;
   image-rendering: pixelated;
@@ -357,7 +357,7 @@ body {
 .profileName {
   margin: 1.25rem 0 0;
   font-family: var(--font-ui);
-  font-size: clamp(1.85rem, 1.5rem + 1.4vw, 2.5rem);
+  font-size: clamp(1.75rem, 1.5rem + 0.8vw, 2.2rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -752,7 +752,7 @@ body {
 .reposHeader h1 {
   margin: 0 0 0.5rem;
   font-family: var(--font-ui);
-  font-size: 2rem;
+  font-size: 1.75rem;
   color: var(--text);
 }
 
@@ -987,7 +987,7 @@ body {
 .cvHead h1 {
   margin: 0;
   font-family: var(--font-ui);
-  font-size: 2rem;
+  font-size: 1.75rem;
   color: var(--text);
 }
 
@@ -1238,7 +1238,7 @@ body {
 }
 
 .first-entry .entry-header h1 {
-  font-size: 2.125rem;
+  font-size: 1.8rem;
   line-height: 1.3;
 }
 
@@ -1294,7 +1294,7 @@ body {
 }
 
 .entry-header h2 {
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   line-height: 1.3;
 }
 
@@ -1325,12 +1325,12 @@ body {
 }
 
 .page-header h1 {
-  font-size: 2.5rem;
+  font-size: 2rem;
 }
 
 .post-title {
   margin-bottom: 0.125rem;
-  font-size: 2.25rem;
+  font-size: 1.9rem;
 }
 
 .post-description {
@@ -1388,7 +1388,7 @@ body {
 
 .post-content h2 {
   margin: 2rem 0 1rem;
-  font-size: 1.5rem;
+  font-size: 1.35rem;
 }
 
 .post-content h3 {
@@ -2022,7 +2022,7 @@ body {
   .postWrapper h1,
   .reposHeader h1,
   .cvHead h1 {
-    font-size: 1.75rem;
+    font-size: 1.6rem;
   }
 
   .postWrapper h2 {
