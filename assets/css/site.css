@@ -1919,12 +1919,12 @@ body {
   }
 
   .hireActions {
-    flex-direction: column;
+    flex-direction: row;
     width: 100%;
   }
 
   .hireActions a {
-    width: 100%;
+    flex: 1 1 0;
     text-align: center;
     /* 44px touch target (final review); flex centring keeps the
        label vertically centred once the button grows. */
@@ -1942,6 +1942,125 @@ body {
 
   .header .terminal {
     font-size: 0.8rem;
+  }
+}
+
+/* --------------------------------------------------------- phone density */
+
+/* Body text stays at 16px for reading; everything around it (avatar,
+   display type, chips, cards) steps down so a phone screen does not feel
+   zoomed in. */
+@media (max-width: 600px) {
+  .header .terminal {
+    font-size: 0.8rem;
+  }
+
+  .profileCard {
+    padding: 1.5rem 0 2rem;
+  }
+
+  .profileAvatar {
+    width: 7.5rem;
+    height: 7.5rem;
+    box-shadow: 0 0 0 4px var(--bg-deep);
+  }
+
+  .profileName {
+    margin-top: 0.9rem;
+    font-size: 1.85rem;
+  }
+
+  .profileRole {
+    font-size: 0.9rem;
+  }
+
+  .profileBio {
+    margin-bottom: 1.1rem;
+    font-size: 0.95rem;
+  }
+
+  .hireAvailability {
+    font-size: 0.8rem;
+  }
+
+  .hireProof {
+    font-size: 0.72rem;
+  }
+
+  .hireActions a {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.82rem;
+  }
+
+  .profileSocial {
+    gap: 1.1rem;
+  }
+
+  .profileSocial svg {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .activeProjects {
+    margin-top: 1.6rem;
+  }
+
+  .activeProjectsLabel {
+    font-size: 0.85rem;
+  }
+
+  .activeProjectsLinks a {
+    padding: 0.3rem 0.65rem;
+    font-size: 0.76rem;
+  }
+
+  .postWrapper {
+    padding: 1.25rem 0 2.25rem;
+  }
+
+  .postWrapper h1,
+  .reposHeader h1,
+  .cvHead h1 {
+    font-size: 1.75rem;
+  }
+
+  .postWrapper h2 {
+    margin-top: 1.75rem;
+    font-size: 1.2rem;
+  }
+
+  .projectRow {
+    padding: 0.85rem;
+  }
+
+  .postWrapper .projectBody h2 {
+    font-size: 1rem;
+  }
+
+  .projectBody p {
+    font-size: 0.92rem;
+  }
+
+  .projectLinks a,
+  .projectLinks span {
+    font-size: 0.75rem;
+  }
+
+  .page-header h1,
+  .first-entry .entry-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .post-title {
+    font-size: 1.6rem;
+  }
+
+  .entry-header h2 {
+    font-size: 1.2rem;
+  }
+
+  .post-content h2 {
+    font-size: 1.3rem;
   }
 }
 
