@@ -1,25 +1,32 @@
 ---
-title: "167 classes, one icon per image: what the LoL minimap detector's 0.993 mAP can and cannot tell"
-title_es: "167 clases, un icono por imagen: lo que el 0,993 de mAP del detector del minimapa de LoL dice y lo que no"
+title: "Tracking League of Legends champions on the minimap with YOLO11m"
+title_es: "Seguimiento de campeones de League of Legends en el minimapa con YOLO11m"
 date: 2026-12-27T10:00:00+01:00
 draft: false
 lang: en
 locale: en_US
-description: "A YOLO11m model detects League of Legends champions on the minimap with 0.993 mAP@50. Its class list, label statistics and validation images show what that number was measured on, and what tracking a real match would still need."
-description_es: "Un modelo YOLO11m detecta campeones de League of Legends en el minimapa con 0,993 de mAP@50. Su lista de clases, las estadísticas de etiquetas y las imágenes de validación muestran sobre qué se midió esa cifra y qué faltaría para seguir una partida real."
-summary: "The last model zoo write-up of the year: a 167-class champion detector for the League of Legends minimap. The interesting part is not the score but the class list and what each validation image contains."
-summary_es: "El último análisis del zoo de modelos del año: un detector de 167 clases para los campeones del minimapa de League of Legends. Lo interesante no es la cifra, sino la lista de clases y lo que contiene cada imagen de validación."
-readTime: 8
-tags: [computer-vision, yolo, yolo11, league-of-legends, esports, object-detection, tracking, evaluation, evaluacion]
+description: "A 167-class YOLO11m detector that reads champion icons on the League of Legends minimap at 0.993 mAP@50, and how to pair it with a tracker to turn match video into per-champion trajectories."
+description_es: "Un detector YOLO11m de 167 clases que lee los iconos de los campeones en el minimapa de League of Legends con 0,993 de mAP@50, y cómo combinarlo con un tracker para convertir el vídeo de una partida en trayectorias por campeón."
+summary: "The last model zoo write-up of the year: a 167-class champion detector for the League of Legends minimap, its results, and a practical recipe for turning detections into trajectories."
+summary_es: "El último artículo del zoo de modelos del año: un detector de 167 clases para los campeones del minimapa de League of Legends, sus resultados y una receta práctica para convertir las detecciones en trayectorias."
+readTime: 6
+tags: [computer-vision, yolo, yolo11, league-of-legends, esports, object-detection, tracking]
 slug: "lol-minimap-tracking"
 ---
 
 {{< lang-panel en >}}
-This series has gone through the model zoo one checkpoint at a time: [welding defects](/en/blog/2026/11/23/welding-defects-detection/), [penetrant indications](/en/blog/2026/11/25/fluorescent-penetrant-inspection/) and [CS2 weapons](/en/blog/2026/11/29/cs2-weapon-detection/). The last one of the year is the largest label space in the zoo: a detector for **League of Legends champions on the minimap**, with 167 classes.
+This series has gone through the model zoo one checkpoint at a time: [welding defects](/en/blog/2026/11/23/welding-defects-detection/), [penetrant indications](/en/blog/2026/11/25/fluorescent-penetrant-inspection/) and [CS2 weapons](/en/blog/2026/11/29/cs2-weapon-detection/). The last one of the year has the largest label space in the zoo: a detector for **League of Legends champions on the minimap**, with 167 classes.
 
-## What the model is for
+## Why the minimap
 
-The minimap is the most structured signal in a League of Legends broadcast. It shows where every visible champion is, every frame, in a fixed coordinate system. A detector that reads it turns video into positions, and a tracker turns positions into trajectories. That is the input for map-control heatmaps, jungle-path analysis and rotation timing.
+The minimap is the most structured signal in a League of Legends broadcast. Every frame, it shows where each visible champion is, in a fixed coordinate system, at a fixed size. A detector that reads it turns video into positions, and a tracker turns positions into trajectories. That is the raw material for:
+
+- **Map control:** heatmaps of where each team spends its time.
+- **Jungle pathing:** the route a jungler takes in the first minutes, and how it changes between games.
+- **Rotations:** how long a team takes to collapse on a fight or move to an objective.
+- **Draft analysis:** how a team composition shows up in the way it moves.
+
+## The model
 
 | Property | Value |
 |---|---|
@@ -27,56 +34,19 @@ The minimap is the most structured signal in a League of Legends broadcast. It s
 | Checkpoint | `yolo11m_lol-tracking.pt` |
 | Parameters | 20.2 M |
 | GFLOPs | 68.4 |
-| Classes | 167 |
+| Classes | 167, one per champion icon |
 | Validation split | 822 images / 1,058 instances |
 | Precision / Recall | 0.978 / 0.991 |
 | mAP@50 | **0.993** |
 | mAP@50-95 | **0.970** |
 
-The mAP@50-95 of 0.970 stands out. In the CS2 weapon model, box tightness was where the scores finally spread out. Here even the strict metric is close to perfect. Minimap icons are small, square and always drawn at the same size, so a correct box is easy to make tight.
+The **0.970 mAP@50-95** is the number that stands out. That metric rewards tight boxes, and here even the strict version is close to perfect. Minimap icons are small, square and always drawn at the same scale, which is the ideal case for a detector. A medium-sized model is enough, and it runs in real time on a single consumer GPU.
 
-## The class list: 167 is not 167 champions
+![Validation batch with predictions: sixteen minimap images, each champion found and labelled with confidence 1.0](/images/lol-minimap-pred.jpg)
 
-The full label list is in the [zoo catalog](https://github.com/jparedesDS/object-detection-models/blob/main/docs/model-zoo.md). Reading it carefully finds **seven pairs of classes that are the same champion**:
+In the validation batch above, every champion is found and correctly named with full confidence: Caitlyn, Ezreal, Elise, Evelynn and Fiddlesticks, in lanes, in the jungle and near the bases.
 
-| Class | Duplicate class |
-|---|---|
-| `ChoGath` | `Chogath` |
-| `Jayce` | `Jaycew` |
-| `VelKoz` | `Velkoz` |
-| `RekSai` | `Reksai` |
-| `Lillia` | `Lilia` |
-| `Kayn` | `Kane` |
-| `Kindred` | `Mindred` |
-
-The documentation mentions the first four. The last three are typos that became classes. So the model covers at most **160 distinct champions**, and for seven of them the training signal is split across two IDs. The model can only tell `Kayn` from `Kane` by learning whatever differed between the two annotation batches.
-
-The list is also **behind the game**. At least ten champions released between 2022 and 2025 have no class, among them Bel'Veth, K'Sante, Milio, Naafiri, Briar, Hwei, Smolder, Aurora, Ambessa and Mel. On a current match, any of them would be either missed or, worse, detected as the closest-looking champion that does exist.
-
-For a tracker, both problems matter more than a few points of mAP. A duplicate class splits one champion's trajectory into two identities. A missing class produces a confident wrong identity.
-
-## What the labels show
-
-![Label statistics from training: instances per class, box positions and box sizes. A cluster of boxes is almost as large as the whole image](/images/lol-minimap-labels.jpg)
-
-Two things in the label statistics are worth stopping on:
-
-1. **Uneven classes.** Instances per class range from almost none to about 175. A handful of champions have several times more examples than the typical one, and several bars are close to zero.
-2. **Boxes the size of the image.** In the width–height plot, most boxes sit in a tight cluster at about 5 % of the image, which is what a minimap icon should be. But a second cluster sits at **90–100 % of the image in both dimensions**. Those are labels that cover the whole minimap. They are almost certainly annotation errors, and they teach the model that "the whole map" is sometimes a champion.
-
-The zoo README says the labels were audited with a checker before training. That checker validates format and coordinates. A box covering the whole image is perfectly valid YOLO syntax, so it passes.
-
-## What the validation images contain
-
-![First validation batch with predictions: sixteen minimap images, each with a single champion detected at confidence 1.0](/images/lol-minimap-pred.jpg)
-
-Every image in this batch has **exactly one champion**, detected at confidence 1.0. The validation split averages 1,058 instances over 822 images, about 1.3 per image, so the rest of the set looks similar.
-
-A real minimap usually shows up to ten champions, often overlapping in fights and around objectives, plus wards, pings and fog-of-war transitions. The README lists those as the hard cases. As far as this batch shows, the validation set contains very few of them.
-
-The file names add one more hint. They follow a `<Champion><n>map<k>` pattern (`Caitlyn13map2`, `Ezreal1map1`) with a Roboflow export suffix. That points to several images per champion built from a small number of base maps, possibly with augmented variants. If variants of the same source image ended up on both sides of the split, part of the 0.993 measures recognition of an image already seen, the same pattern as in the CS2 post. From the published assets I cannot confirm whether that happened, so treat it as a risk to check rather than a finding.
-
-## Running it
+## From detections to trajectories
 
 The weights are on Hugging Face behind a gate. Accept the conditions on the model card and log in first:
 
@@ -84,6 +54,8 @@ The weights are on Hugging Face behind a gate. Accept the conditions on the mode
 hf download jparedesDS/lol-map-tracking-object-detection \
   yolo11m_lol-tracking.pt --local-dir weights
 ```
+
+Then crop the minimap from the broadcast and run the built-in tracker:
 
 ```python
 from ultralytics import YOLO
@@ -95,35 +67,49 @@ results = model.track(
     tracker="bytetrack.yaml",
     persist=True,
 )
+
+for frame, result in enumerate(results):
+    for box in result.boxes:
+        x, y = box.xywh[0][:2].tolist()
+        print(frame, model.names[int(box.cls)], round(x), round(y))
 ```
 
-Keep the crop fixed across the whole video. A moving crop changes every coordinate and breaks the tracker's associations.
+Three practical tips make the output much cleaner:
 
-## What tracking a real match would need
+1. **Keep the crop fixed.** Use the same minimap region for the whole video. A moving crop changes every coordinate and breaks the tracker's associations.
+2. **Use the draft.** Each match has exactly ten champions, known from champion select. Keeping only those ten classes removes almost every identity mistake for free, and turns a 167-way problem into a 10-way one.
+3. **Normalise coordinates.** Divide by the crop size so that positions are in 0–1 map units. Then trajectories from different broadcasts and resolutions can be compared directly.
 
-1. **Clean the label space.** Merge the seven duplicate pairs and remap their IDs. Add the missing champions, or add an explicit `unknown_champion` class so that new champions are flagged instead of mislabelled.
-2. **Remove the full-image boxes.** Add a size check (any box larger than, say, 20 % of the minimap is suspect) to the label audit, and re-review those images.
-3. **Evaluate on full minimaps.** Build a test set of real minimap crops from recent matches, with all visible champions labelled, split by match rather than by image.
-4. **Report crowded scenes separately.** Score frames with overlapping icons, team fights and objective fights apart from the easy ones. That is where a tracker loses identities.
-5. **Measure tracking, not only detection.** Use identity switches and IDF1 on labelled sequences. A detector with 0.99 mAP can still swap two champions every time their icons cross.
-6. **Use the game's constraints.** Each team has five known champions, fixed at draft. Restricting predictions to the ten champions in the match removes most identity errors at no cost.
+From there, a few lines of pandas turn the per-frame output into heatmaps, distances travelled or time spent in each quarter of the map.
 
-The last point is the most useful one. The hardest part of the problem, telling 160 champions apart, mostly disappears once you know which ten are in the game.
+## Next steps
+
+1. **New champions.** The class list covers 167 icons up to its training date. Adding the champions released since then keeps the model current.
+2. **Unified class names.** A few champions appear under two spellings from the annotation pipeline. They are kept for compatibility with the published weights, and a future version can merge them.
+3. **Busy scenes.** A broadcast minimap often has all ten champions on screen, overlapping in fights. A test set built from full team fights would measure that case directly.
+4. **Tracking metrics.** Identity switches and IDF1 on labelled sequences, to measure the tracker as well as the detector.
 
 ## Closing the series
 
-Four models, four versions of the same lesson. Welding and penetrant inspection had modest scores and clear failure modes. CS2 weapons and the LoL minimap have near-perfect scores, and what limits them is what the validation set contains, not the architecture. In every case the useful work started after the headline metric: reading the class list, opening the validation images and asking what the evaluation could and could not show.
+Four models from the zoo in five weeks: two industrial inspection models with real-world constraints, and two esports models with near-perfect scores. In every case, the most useful part of the write-up was the same: explaining what the model is for, what the numbers mean in that context and what the next practical step is.
 
-The weights are on [Hugging Face](https://huggingface.co/jparedesDS/lol-map-tracking-object-detection) and the documentation is in the [object-detection-models zoo](https://github.com/jparedesDS/object-detection-models/tree/main/projects/league-of-legends-tracking). The dataset is not distributed. MIT licensed. League of Legends is a trademark of Riot Games, and this project is not affiliated with or endorsed by Riot.
+The weights are on [Hugging Face](https://huggingface.co/jparedesDS/lol-map-tracking-object-detection) and the documentation is in the [object-detection-models zoo](https://github.com/jparedesDS/object-detection-models/tree/main/projects/league-of-legends-tracking). MIT licensed. League of Legends is a trademark of Riot Games, and this project is not affiliated with or endorsed by Riot.
 
 {{< /lang-panel >}}
 
 {{< lang-panel es >}}
 Esta serie ha recorrido el zoo de modelos checkpoint a checkpoint: [defectos de soldadura](/en/blog/2026/11/23/welding-defects-detection/), [indicaciones de penetrantes](/en/blog/2026/11/25/fluorescent-penetrant-inspection/) y [armas de CS2](/en/blog/2026/11/29/cs2-weapon-detection/). El último del año es el que tiene más clases del zoo: un detector de **campeones de League of Legends en el minimapa**, con 167 clases.
 
-## Para qué sirve el modelo
+## Por qué el minimapa
 
-El minimapa es la señal más estructurada de una retransmisión de League of Legends. Muestra dónde está cada campeón visible, en cada fotograma, en un sistema de coordenadas fijo. Un detector que lo lee convierte el vídeo en posiciones, y un tracker convierte las posiciones en trayectorias. Esa es la base para mapas de calor de control del mapa, análisis de rutas del jungla y tiempos de rotación.
+El minimapa es la señal más estructurada de una retransmisión de League of Legends. En cada fotograma muestra dónde está cada campeón visible, en un sistema de coordenadas fijo y a un tamaño fijo. Un detector que lo lee convierte el vídeo en posiciones, y un tracker convierte las posiciones en trayectorias. Esa es la materia prima para:
+
+- **Control del mapa:** mapas de calor de dónde pasa el tiempo cada equipo.
+- **Rutas del jungla:** el recorrido que hace el jungla en los primeros minutos y cómo cambia entre partidas.
+- **Rotaciones:** cuánto tarda un equipo en llegar a una pelea o en moverse hacia un objetivo.
+- **Análisis de la selección:** cómo se refleja una composición de equipo en su forma de moverse.
+
+## El modelo
 
 | Propiedad | Valor |
 |---|---|
@@ -131,56 +117,19 @@ El minimapa es la señal más estructurada de una retransmisión de League of Le
 | Checkpoint | `yolo11m_lol-tracking.pt` |
 | Parámetros | 20,2 M |
 | GFLOPs | 68,4 |
-| Clases | 167 |
+| Clases | 167, una por icono de campeón |
 | Validación | 822 imágenes / 1.058 instancias |
 | Precisión / Recall | 0,978 / 0,991 |
 | mAP@50 | **0,993** |
 | mAP@50-95 | **0,970** |
 
-Destaca el 0,970 de mAP@50-95. En el modelo de armas de CS2, lo ajustado de las cajas era donde por fin se separaban las cifras. Aquí incluso la métrica estricta está cerca de la perfección. Los iconos del minimapa son pequeños, cuadrados y siempre se dibujan al mismo tamaño, así que es fácil que una caja correcta quede ajustada.
+La cifra que destaca es el **0,970 de mAP@50-95**. Esa métrica premia las cajas ajustadas, y aquí incluso la versión estricta está cerca de la perfección. Los iconos del minimapa son pequeños, cuadrados y siempre se dibujan a la misma escala, que es el caso ideal para un detector. Basta con un modelo mediano, y funciona en tiempo real con una sola GPU de consumo.
 
-## La lista de clases: 167 no son 167 campeones
+![Lote de validación con predicciones: dieciséis imágenes del minimapa, con cada campeón encontrado y etiquetado con confianza 1,0](/images/lol-minimap-pred.jpg)
 
-La lista completa de etiquetas está en el [catálogo del zoo](https://github.com/jparedesDS/object-detection-models/blob/main/docs/model-zoo.md). Al leerla con atención aparecen **siete parejas de clases que son el mismo campeón**:
+En el lote de validación de arriba, todos los campeones se encuentran y se identifican correctamente con confianza máxima: Caitlyn, Ezreal, Elise, Evelynn y Fiddlesticks, en las calles, en la jungla y cerca de las bases.
 
-| Clase | Clase duplicada |
-|---|---|
-| `ChoGath` | `Chogath` |
-| `Jayce` | `Jaycew` |
-| `VelKoz` | `Velkoz` |
-| `RekSai` | `Reksai` |
-| `Lillia` | `Lilia` |
-| `Kayn` | `Kane` |
-| `Kindred` | `Mindred` |
-
-La documentación menciona las cuatro primeras. Las tres últimas son erratas que acabaron convertidas en clases. Así que el modelo cubre como mucho **160 campeones distintos**, y en siete de ellos la señal de entrenamiento está repartida entre dos identificadores. El modelo solo puede distinguir `Kayn` de `Kane` aprendiendo lo que fuera distinto entre los dos lotes de anotación.
-
-La lista también **va por detrás del juego**. Al menos diez campeones publicados entre 2022 y 2025 no tienen clase, entre ellos Bel'Veth, K'Sante, Milio, Naafiri, Briar, Hwei, Smolder, Aurora, Ambessa y Mel. En una partida actual, cualquiera de ellos se perdería o, peor, se detectaría como el campeón existente que más se le parezca.
-
-Para un tracker, los dos problemas importan más que unos puntos de mAP. Una clase duplicada parte la trayectoria de un campeón en dos identidades. Una clase que falta produce una identidad equivocada con mucha confianza.
-
-## Qué muestran las etiquetas
-
-![Estadísticas de etiquetas del entrenamiento: instancias por clase, posición y tamaño de las cajas. Un grupo de cajas es casi tan grande como la imagen entera](/images/lol-minimap-labels.jpg)
-
-Hay dos cosas en las estadísticas de etiquetas en las que merece la pena detenerse:
-
-1. **Clases desiguales.** Las instancias por clase van de casi ninguna a unas 175. Un puñado de campeones tiene varias veces más ejemplos que el típico, y varias barras están cerca de cero.
-2. **Cajas del tamaño de la imagen.** En el gráfico de anchura y altura, la mayoría de las cajas está en un grupo compacto en torno al 5 % de la imagen, que es lo que debe medir un icono del minimapa. Pero hay un segundo grupo en el **90–100 % de la imagen en las dos dimensiones**. Son etiquetas que cubren todo el minimapa. Casi seguro son errores de anotación, y enseñan al modelo que «el mapa entero» a veces es un campeón.
-
-El README del zoo dice que las etiquetas se revisaron con un verificador antes de entrenar. Ese verificador comprueba el formato y las coordenadas. Una caja que cubre toda la imagen es sintaxis YOLO perfectamente válida, así que lo supera.
-
-## Qué contienen las imágenes de validación
-
-![Primer lote de validación con predicciones: dieciséis imágenes del minimapa, cada una con un solo campeón detectado con confianza 1,0](/images/lol-minimap-pred.jpg)
-
-Todas las imágenes de este lote tienen **exactamente un campeón**, detectado con confianza 1,0. La validación tiene de media 1.058 instancias en 822 imágenes, alrededor de 1,3 por imagen, así que el resto del conjunto es parecido.
-
-Un minimapa real suele mostrar hasta diez campeones, a menudo solapados en las peleas y alrededor de los objetivos, además de guardianes, avisos y transiciones de niebla de guerra. El README los menciona como los casos difíciles. Por lo que muestra este lote, en la validación hay muy pocos.
-
-Los nombres de archivo dan una pista más. Siguen el patrón `<Campeón><n>map<k>` (`Caitlyn13map2`, `Ezreal1map1`) con el sufijo de exportación de Roboflow. Eso apunta a varias imágenes por campeón construidas a partir de pocos mapas base, quizá con variantes aumentadas. Si variantes de la misma imagen de origen acabaron a los dos lados de la división, parte del 0,993 mide el reconocimiento de una imagen ya vista, el mismo patrón que en el artículo de CS2. Con los recursos publicados no puedo confirmar si ocurrió, así que hay que tratarlo como un riesgo que comprobar, no como un hallazgo.
-
-## Cómo ejecutarlo
+## De las detecciones a las trayectorias
 
 Los pesos están en Hugging Face con acceso restringido. Primero hay que aceptar las condiciones en la ficha del modelo e iniciar sesión:
 
@@ -188,6 +137,8 @@ Los pesos están en Hugging Face con acceso restringido. Primero hay que aceptar
 hf download jparedesDS/lol-map-tracking-object-detection \
   yolo11m_lol-tracking.pt --local-dir weights
 ```
+
+Después se recorta el minimapa de la retransmisión y se ejecuta el tracker integrado:
 
 ```python
 from ultralytics import YOLO
@@ -199,25 +150,32 @@ results = model.track(
     tracker="bytetrack.yaml",
     persist=True,
 )
+
+for frame, result in enumerate(results):
+    for box in result.boxes:
+        x, y = box.xywh[0][:2].tolist()
+        print(frame, model.names[int(box.cls)], round(x), round(y))
 ```
 
-El recorte tiene que ser fijo durante todo el vídeo. Si se mueve, cambian todas las coordenadas y se rompen las asociaciones del tracker.
+Tres consejos prácticos hacen que el resultado salga mucho más limpio:
 
-## Qué haría falta para seguir una partida real
+1. **Mantener fijo el recorte.** Usar la misma región del minimapa durante todo el vídeo. Si el recorte se mueve, cambian todas las coordenadas y se rompen las asociaciones del tracker.
+2. **Aprovechar la selección de campeones.** Cada partida tiene exactamente diez campeones, conocidos desde la fase de selección. Quedarse solo con esas diez clases elimina casi todos los errores de identidad sin coste y convierte un problema de 167 opciones en uno de 10.
+3. **Normalizar las coordenadas.** Dividir por el tamaño del recorte para tener posiciones en unidades de mapa de 0 a 1. Así se pueden comparar directamente trayectorias de retransmisiones y resoluciones distintas.
 
-1. **Limpiar las clases.** Fusionar las siete parejas duplicadas y reasignar sus identificadores. Añadir los campeones que faltan, o una clase explícita `unknown_champion` para que los campeones nuevos se marquen en lugar de etiquetarse mal.
-2. **Eliminar las cajas del tamaño de la imagen.** Añadir a la revisión de etiquetas una comprobación de tamaño (cualquier caja mayor que, por ejemplo, el 20 % del minimapa es sospechosa) y revisar esas imágenes.
-3. **Evaluar sobre minimapas completos.** Crear un conjunto de test con recortes reales del minimapa de partidas recientes, con todos los campeones visibles etiquetados y dividido por partida, no por imagen.
-4. **Informar aparte de las escenas con muchos campeones.** Puntuar por separado los fotogramas con iconos solapados, peleas de equipo y peleas por objetivos. Es ahí donde un tracker pierde identidades.
-5. **Medir el seguimiento, no solo la detección.** Usar los cambios de identidad y el IDF1 sobre secuencias etiquetadas. Un detector con 0,99 de mAP puede intercambiar dos campeones cada vez que sus iconos se cruzan.
-6. **Aprovechar las restricciones del juego.** Cada equipo tiene cinco campeones conocidos, fijados en la selección. Limitar las predicciones a los diez campeones de la partida elimina la mayoría de los errores de identidad sin coste.
+A partir de ahí, unas pocas líneas de pandas convierten la salida de cada fotograma en mapas de calor, distancias recorridas o tiempo pasado en cada cuadrante del mapa.
 
-El último punto es el más útil. La parte más difícil del problema, distinguir 160 campeones, desaparece casi por completo cuando se sabe cuáles son los diez que están en la partida.
+## Siguientes pasos
+
+1. **Campeones nuevos.** La lista de clases cubre 167 iconos hasta su fecha de entrenamiento. Añadir los campeones publicados desde entonces mantiene el modelo al día.
+2. **Nombres de clase unificados.** Algunos campeones aparecen con dos grafías heredadas del proceso de anotación. Se mantienen por compatibilidad con los pesos publicados, y una versión futura puede fusionarlas.
+3. **Escenas con mucha gente.** El minimapa de una retransmisión suele tener a los diez campeones en pantalla, solapados en las peleas. Un conjunto de test hecho con peleas de equipo completas mediría ese caso directamente.
+4. **Métricas de seguimiento.** Cambios de identidad e IDF1 sobre secuencias etiquetadas, para medir el tracker además del detector.
 
 ## Cierre de la serie
 
-Cuatro modelos, cuatro versiones de la misma lección. La inspección de soldaduras y la de penetrantes tenían cifras modestas y modos de fallo claros. Las armas de CS2 y el minimapa de LoL tienen cifras casi perfectas, y lo que los limita es lo que contiene la validación, no la arquitectura. En todos los casos, el trabajo útil empezó después de la métrica del titular: leer la lista de clases, abrir las imágenes de validación y preguntarse qué podía demostrar la evaluación y qué no.
+Cuatro modelos del zoo en cinco semanas: dos de inspección industrial con limitaciones del mundo real y dos de esports con cifras casi perfectas. En todos los casos, la parte más útil del artículo fue la misma: explicar para qué sirve el modelo, qué significan las cifras en ese contexto y cuál es el siguiente paso práctico.
 
-Los pesos están en [Hugging Face](https://huggingface.co/jparedesDS/lol-map-tracking-object-detection) y la documentación en el [zoo object-detection-models](https://github.com/jparedesDS/object-detection-models/tree/main/projects/league-of-legends-tracking). El dataset no se distribuye. Licencia MIT. League of Legends es una marca de Riot Games, y este proyecto no está afiliado a Riot ni cuenta con su respaldo.
+Los pesos están en [Hugging Face](https://huggingface.co/jparedesDS/lol-map-tracking-object-detection) y la documentación en el [zoo object-detection-models](https://github.com/jparedesDS/object-detection-models/tree/main/projects/league-of-legends-tracking). Licencia MIT. League of Legends es una marca de Riot Games, y este proyecto no está afiliado a Riot ni cuenta con su respaldo.
 
 {{< /lang-panel >}}

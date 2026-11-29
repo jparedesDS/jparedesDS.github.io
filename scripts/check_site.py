@@ -43,13 +43,13 @@ BLOG_POSTS = {
     "/en/blog/2026/11/29/cs2-weapon-detection/":
         "Un mAP de 0,993 que demuestra menos de lo que parece: detección de armas de CS2 con YOLO12m",
     "/en/blog/2026/12/06/madrid-traffic-accidents/":
-        "Un F1 de 0,82 con las etiquetas desalineadas: revisando mi clasificador de accidentes de tráfico de Madrid",
+        "Predecir la gravedad de los accidentes de tráfico en Madrid con datos abiertos",
     "/en/blog/2026/12/13/dxf-round-trip/":
-        "Lo que se pierde en una ida y vuelta DXF: poniendo a prueba mi script de extracción CAD",
+        "Convertir planos CAD en datos: extracción de entidades DXF con Python",
     "/en/blog/2026/12/20/hltv-performance-score/":
-        "Un solo número para un jugador de CS2: qué mide de verdad mi score de rendimiento de HLTV",
+        "Un solo número para un jugador de CS2: un score de rendimiento con estadísticas de HLTV",
     "/en/blog/2026/12/27/lol-minimap-tracking/":
-        "167 clases, un icono por imagen: lo que el 0,993 de mAP del detector del minimapa de LoL dice y lo que no",
+        "Seguimiento de campeones de League of Legends en el minimapa con YOLO11m",
 }
 
 

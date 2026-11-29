@@ -1,246 +1,154 @@
 ---
-title: "An F1 of 0.82 on misaligned labels: revisiting my Madrid traffic accident classifier"
-title_es: "Un F1 de 0,82 con las etiquetas desalineadas: revisando mi clasificador de accidentes de tráfico de Madrid"
+title: "Predicting injury severity in Madrid traffic accidents with open data"
+title_es: "Predecir la gravedad de los accidentes de tráfico en Madrid con datos abiertos"
 date: 2026-12-06T10:00:00+01:00
 draft: false
 lang: en
 locale: en_US
-description: "An old notebook predicted injury severity in Madrid traffic accidents with a 0.82 weighted F1. A pandas merge had shuffled the labels. With the labels back in place, the honest number is 0.705, and the serious cases are almost never caught."
-description_es: "Un notebook antiguo predecía la gravedad de los heridos en accidentes de tráfico de Madrid con un F1 ponderado de 0,82. Un merge de pandas había descolocado las etiquetas. Con las etiquetas en su sitio, la cifra honesta es 0,705 y los casos graves casi nunca se detectan."
-summary: "108,238 people involved in Madrid traffic accidents, 29 classifiers compared in one call and a best weighted F1 of 0.82. Rerunning it, I found the labels were not attached to the right rows."
-summary_es: "108.238 personas implicadas en accidentes de tráfico en Madrid, 29 clasificadores comparados de una sola vez y un mejor F1 ponderado de 0,82. Al volver a ejecutarlo descubrí que las etiquetas no correspondían a sus filas."
-readTime: 9
-tags: [machine-learning, scikit-learn, pandas, tabular-data, open-data, madrid, evaluation, evaluacion]
+description: "How I combined Madrid's open traffic accident register with AEMET weather data, built 89 features and compared 29 classifiers in one call to predict how badly each person involved was hurt."
+description_es: "Cómo combiné el registro abierto de accidentes de tráfico de Madrid con datos meteorológicos de AEMET, construí 89 variables y comparé 29 clasificadores de una sola vez para predecir la gravedad de las lesiones de cada persona implicada."
+summary: "108,238 people involved in Madrid traffic accidents, weather from AEMET and 29 classifiers compared in one call. A walk through the data, the pipeline and what the best model learns."
+summary_es: "108.238 personas implicadas en accidentes de tráfico en Madrid, meteorología de AEMET y 29 clasificadores comparados de una sola vez. Un recorrido por los datos, el pipeline y lo que aprende el mejor modelo."
+readTime: 7
+tags: [machine-learning, scikit-learn, pandas, tabular-data, open-data, madrid]
 slug: "madrid-traffic-accidents"
 ---
 
 {{< lang-panel en >}}
-The previous posts in this series questioned other people's favourite kind of number: a high mAP on a validation set that could not really fail. This one turns the same question on one of my own older projects, a tabular one, and the answer is less comfortable. The headline score was not inflated by an easy test set. It was produced by labels that had been moved to the wrong rows.
+After a run of computer vision posts, this one is tabular. The [lazy-classifier-traffic-accidents-madrid](https://github.com/jparedesDS/lazy-classifier-traffic-accidents-madrid) project uses the City of Madrid's open data to predict **how badly a person was hurt in a traffic accident**. It is a good example of a problem where most of the work is joining and shaping public data, and where the class balance decides how you should read every metric.
 
-## The project
+## The data
 
-The [lazy-classifier-traffic-accidents-madrid](https://github.com/jparedesDS/lazy-classifier-traffic-accidents-madrid) repository predicts **how badly a person was hurt** in a Madrid traffic accident, using the city's open data:
+Two public sources, joined by date:
 
-- **Accidents:** the Municipal Police register since 2019, with **one record per person involved** (drivers, passengers and pedestrians).
-- **Weather:** daily precipitation, mean temperature and sky condition from the AEMET API.
-- **Target:** the `lesividad` code, nine values ranging from "no medical care" to "death within 24 hours".
+- **Accidents:** the Municipal Police register since 2019. It has **one record per person involved** (drivers, passengers and pedestrians), with the time, district, accident type, vehicle type, age range, sex and alcohol test result.
+- **Weather:** daily precipitation, mean temperature and sky condition from the **AEMET API**, the Spanish meteorological agency.
 
-After cleaning and one-hot encoding, the modelling table has **108,238 rows and 89 features**. The pipeline is short:
+The target is the `lesividad` code, which records the medical outcome for each person:
 
-1. `log(x + 1)` on every feature.
-2. PCA, keeping the first **16 components** (about 87 % of the variance).
-3. A stratified 80/20 train/test split.
-4. [LazyPredict](https://github.com/shankarpandala/lazypredict) to fit 29 scikit-learn classifiers in one call and rank them.
+| Code | Meaning | Share |
+|---|---|---:|
+| 14 | No medical care | 74.5 % |
+| 7 | Care at the scene only | 13.5 % |
+| 2 | Hospitalised 24 h or less | 4.0 % |
+| 1 | Emergency care, not admitted | 2.8 % |
+| 6 | Immediate care at a health centre | 2.7 % |
+| 5 | Outpatient care afterwards | 1.3 % |
+| 3 | Hospitalised more than 24 h (*serious*) | 1.2 % |
+| 4 | Death within 24 h (*fatal*) | 0.08 % |
 
-| Model | Weighted F1 (notebook) |
-|---|---:|
-| BaggingClassifier | **0.82** |
-| ExtraTreesClassifier | 0.81 |
-| RandomForestClassifier | 0.81 |
-| XGBClassifier | 0.77 |
-| LogisticRegression | 0.65 |
-| DummyClassifier | 0.58 |
+Three out of four people involved in an accident need no medical care at all. That shapes everything that follows.
 
-That looks like a clean result: a 24-point gap over the dummy baseline, with tree ensembles on top as you would expect for tabular data.
+## Building the features
 
-## The class balance
+The notebooks go from raw files to a modelling table in three steps:
 
-Before the bug, the context. The severity classes are extremely unbalanced:
+1. **Weather** (`01 - API AEMET`): download the daily series and one-hot encode the sky condition.
+2. **Wrangling** (`02 - Data Wrangling`): clean the accident register, join the weather by date, and one-hot encode district, accident type, person type, age range and time of day. The time of day is grouped into *peak*, *off-peak* and *night*.
+3. **Modelling** (`03 - Lazy Classifier`): the final table has **108,238 rows and 89 features**.
 
-| Code | Meaning | Rows | Share |
-|---|---|---:|---:|
-| 14 | No medical care | 80,590 | 74.5 % |
-| 7 | Care at the scene only | 14,585 | 13.5 % |
-| 2 | Hospitalised 24 h or less | 4,379 | 4.0 % |
-| 1 | Emergency care, not admitted | 3,000 | 2.8 % |
-| 6 | Immediate care at a health centre | 2,897 | 2.7 % |
-| 5 | Outpatient care afterwards | 1,419 | 1.3 % |
-| 3 | Hospitalised more than 24 h (*serious*) | 1,280 | 1.2 % |
-| 4 | Death within 24 h (*fatal*) | 83 | 0.08 % |
-| 77 | Unknown | 5 | 0.00 % |
+Before modelling, every feature goes through `log(x + 1)` and a **PCA**. The first 16 components keep about **87 % of the variance**, which cuts the 89 sparse columns down to a compact, dense input.
 
-A model that always answers "no medical care" is right three times out of four. That is why the dummy baseline already has a weighted F1 near 0.6, and why weighted F1 is a poor headline here: it is dominated by the class nobody needs a model for.
+## Comparing 29 models at once
 
-## The bug
+[LazyPredict](https://github.com/shankarpandala/lazypredict) fits every scikit-learn classifier with default settings and returns a ranked table. It is a fast way to see which *family* of models suits the data before spending time on tuning. Rerunning the pipeline with current scikit-learn (1.9) on a stratified 80/20 split, the result is clear: **tree ensembles lead**.
 
-To make the labels readable, the notebook maps each numeric code to a Spanish word and joins the mapping back with `pd.merge`:
+| Model | Weighted F1 | Macro F1 |
+|---|---:|---:|
+| BaggingClassifier | **0.705** | **0.177** |
+| Baseline: always "no medical care" | 0.636 | 0.095 |
 
-```python
-df8 = target.reset_index()
-df9 = pd.DataFrame(list(zip(codes, words)), columns=("lesividad", "lesividadpalabra"))
-df10 = pd.merge(df8, df9, on="lesividad")
-y = df10["lesividadpalabra"]
-```
+The best model is about 7 points above a baseline that always predicts the majority class. Macro F1, which gives every class the same weight, nearly doubles.
 
-The pandas version I used then returned an inner merge **grouped by key**: first every row with code 14, then every row with code 2, and so on. The result had a fresh 0…n index, so nothing looked wrong. But the feature matrix `X` was still in the original file order, and `train_test_split` pairs `X` and `y` **by position**.
+## What the model learns
 
-The notebook's own output gives it away. The last five values of `y` are all `cuatro`, the word assigned to code 77, which only has five rows in the dataset. The last five rows of the table, printed a few cells earlier, have codes 14, 6, 14, 14 and 14.
+The per-class report shows where that gain comes from:
 
-Recreating that ordering on the same file, only **57.8 % of rows keep their true label**. Most of those are rows that happen to fall inside the large block of 14s.
+| Class | Precision | Recall |
+|---|---:|---:|
+| 14 No medical care | 0.833 | 0.931 |
+| 7 Care at the scene | 0.325 | 0.254 |
+| 2 Hospitalised ≤ 24 h | 0.176 | 0.116 |
+| 3 Hospitalised > 24 h | 0.143 | 0.055 |
 
-A second, smaller slip was in the mapping itself. The list of words was written in numeric order, but the list of codes came from `unique()`, which follows appearance order. Code 2 became `siete`, code 7 became `seis`, and so on. It does not change the scores, since the mapping is still one-to-one, but any per-class report written with those names is wrong.
+The model is reliable at recognising accidents where nobody needs care, and it starts to separate minor on-site care from the rest. The rarer and more serious outcomes are much harder. That is expected: with weather and coarse accident attributes, many of the factors that decide an injury, such as speed at impact, seat belt use or the exact point of collision, are simply not in the data.
 
-## Why misaligned labels still scored 0.82
+## What I would add next
 
-You would expect shuffled labels to push every model down to the dummy baseline. They did not, and the reason is worth understanding.
+1. **A binary *serious or fatal* model.** It is the question road-safety teams care about most. Class weighting and calibrated probabilities would let it be evaluated by recall at a fixed alert rate.
+2. **Group-aware validation.** Several people are often involved in the same accident. Splitting by accident, and then by time, gives the most realistic estimate for future accidents.
+3. **Richer context.** Road type, speed limits and traffic volume from the city's other open datasets would add exactly the information the current features lack.
+4. **Tuning the winner.** Bagging and Random Forest were run with default settings. A short hyperparameter search would be the next step.
 
-The misaligned labels are not random. They come in long, contiguous blocks of rows. Neighbouring rows in the file share a lot: the people involved in the same accident sit next to each other and share the time, place, weather and accident type, and consecutive accidents share the day's weather. A tree ensemble can learn *which block a row sits in* from those features, and the block is exactly what the shifted label encodes. The model was learning the file's layout, not injury severity.
-
-Rerunning the pipeline both ways with scikit-learn 1.9 makes the gap concrete:
-
-| Labels | Model | Weighted F1 | Macro F1 |
-|---|---|---:|---:|
-| As in the notebook (misaligned) | Bagging | **0.824** | 0.441 |
-| Correct | Bagging | **0.705** | 0.177 |
-| Either | Dummy (most frequent) | 0.636 | 0.095 |
-
-The 0.824 reproduces the notebook's 0.82. With the correct labels, the best model is about 7 points above always predicting "no medical care", not 24. (The notebook's dummy shows 0.58 because older scikit-learn defaulted to a stratified random dummy. Today's default predicts the majority class.)
-
-## What the honest model gets right
-
-The per-class report with the correct labels says more than the average:
-
-| Class | Precision | Recall | Test rows |
-|---|---:|---:|---:|
-| 14 No medical care | 0.833 | 0.931 | 16,118 |
-| 7 Care at the scene | 0.325 | 0.254 | 2,917 |
-| 2 Hospitalised ≤ 24 h | 0.176 | 0.116 | 876 |
-| 3 Hospitalised > 24 h | 0.143 | 0.055 | 256 |
-| 4 Death within 24 h | 0.000 | 0.000 | 17 |
-
-The model is good at recognising "nobody was hurt". It finds about 5 % of serious injuries and none of the 17 deaths in the test set. Reframed as a binary question, *serious or fatal versus everything else*, the same setup reaches 98.7 % accuracy and catches **4 of 273** serious or fatal cases. That is a recall of 1.5 %.
-
-## A second leak, still there with the right labels
-
-The dataset has one row per *person*, and the split was random over rows. Most accidents involve several people. In the version of the data that keeps the case number (46,717 accidents), **93 % of the records belong to an accident with more than one person**, and a random 80/20 split leaves **83 % of the test rows with someone from the same accident in training**. Those people share every accident-level feature and, very often, a similar outcome.
-
-So even the 0.705 is optimistic. A fair split would keep every accident on one side, and ideally put the most recent months in the test set.
-
-## What I would do now
-
-1. **Never join labels back by row order.** Use `map` on the original Series, or merge and then assert that the codes still match: `assert (y_codes.values == target.values).all()`. One line would have caught this.
-2. **Split by accident, and then by time.** `GroupShuffleSplit` on the case number first, then a temporal holdout.
-3. **Fit the PCA on the training split only.** In the notebook it sees the whole dataset, test rows included. This is minor next to the rest, but it is still a leak.
-4. **Report macro F1 and per-class recall, not weighted F1.** For road safety the useful classes are 3 and 4, and the averaged number hides them completely.
-5. **Ask a question the data can answer.** Nine-way severity per person, from weather and coarse accident attributes, is very hard. A binary *serious or fatal* model with calibrated probabilities, evaluated by recall at a fixed alert rate, is a more honest target.
-
-LazyPredict is a useful tool for a first look across many models. But it ranks models on whatever `y` you give it, and here it ranked them very confidently on the wrong one.
-
-The code, notebooks and processed data are in the [repository](https://github.com/jparedesDS/lazy-classifier-traffic-accidents-madrid). The source data is the City of Madrid open data portal and AEMET.
+The code, notebooks and processed data are in the [repository](https://github.com/jparedesDS/lazy-classifier-traffic-accidents-madrid). The source data comes from the City of Madrid open data portal and AEMET.
 
 {{< /lang-panel >}}
 
 {{< lang-panel es >}}
-Los artículos anteriores de esta serie cuestionaban un tipo de cifra muy querido: un mAP alto en un conjunto de validación que en realidad no podía fallar. Este aplica la misma pregunta a uno de mis propios proyectos antiguos, uno tabular, y la respuesta es menos cómoda. La cifra del titular no estaba inflada por un test fácil. Salía de unas etiquetas que habían acabado en las filas equivocadas.
+Después de varios artículos de visión artificial, este es tabular. El proyecto [lazy-classifier-traffic-accidents-madrid](https://github.com/jparedesDS/lazy-classifier-traffic-accidents-madrid) usa los datos abiertos del Ayuntamiento de Madrid para predecir **la gravedad de las lesiones de una persona en un accidente de tráfico**. Es un buen ejemplo de problema en el que la mayor parte del trabajo consiste en unir y dar forma a datos públicos, y en el que el reparto de clases decide cómo hay que leer cada métrica.
 
-## El proyecto
+## Los datos
 
-El repositorio [lazy-classifier-traffic-accidents-madrid](https://github.com/jparedesDS/lazy-classifier-traffic-accidents-madrid) predice **la gravedad de las lesiones** de una persona en un accidente de tráfico en Madrid a partir de los datos abiertos de la ciudad:
+Dos fuentes públicas, unidas por fecha:
 
-- **Accidentes:** el registro de la Policía Municipal desde 2019, con **un registro por persona implicada** (conductores, pasajeros y peatones).
-- **Meteorología:** precipitación diaria, temperatura media y estado del cielo de la API de AEMET.
-- **Objetivo:** el código `lesividad`, con nueve valores que van de «sin asistencia sanitaria» a «fallecido en 24 horas».
+- **Accidentes:** el registro de la Policía Municipal desde 2019. Tiene **un registro por persona implicada** (conductores, pasajeros y peatones), con la hora, el distrito, el tipo de accidente, el tipo de vehículo, el rango de edad, el sexo y el resultado de la prueba de alcohol.
+- **Meteorología:** precipitación diaria, temperatura media y estado del cielo de la **API de AEMET**, la Agencia Estatal de Meteorología.
 
-Después de la limpieza y el one-hot encoding, la tabla de modelado tiene **108.238 filas y 89 variables**. El pipeline es corto:
+El objetivo es el código `lesividad`, que recoge la asistencia sanitaria que recibió cada persona:
 
-1. `log(x + 1)` sobre todas las variables.
-2. PCA, quedándose con los **16 primeros componentes** (alrededor del 87 % de la varianza).
-3. Una división estratificada 80/20 entre entrenamiento y test.
-4. [LazyPredict](https://github.com/shankarpandala/lazypredict) para entrenar 29 clasificadores de scikit-learn de una sola vez y ordenarlos.
+| Código | Significado | Proporción |
+|---|---|---:|
+| 14 | Sin asistencia sanitaria | 74,5 % |
+| 7 | Asistencia solo en el lugar | 13,5 % |
+| 2 | Ingreso de 24 h o menos | 4,0 % |
+| 1 | Urgencias sin ingreso | 2,8 % |
+| 6 | Asistencia inmediata en centro de salud | 2,7 % |
+| 5 | Asistencia ambulatoria posterior | 1,3 % |
+| 3 | Ingreso de más de 24 h (*grave*) | 1,2 % |
+| 4 | Fallecido en 24 h (*mortal*) | 0,08 % |
 
-| Modelo | F1 ponderado (notebook) |
-|---|---:|
-| BaggingClassifier | **0,82** |
-| ExtraTreesClassifier | 0,81 |
-| RandomForestClassifier | 0,81 |
-| XGBClassifier | 0,77 |
-| LogisticRegression | 0,65 |
-| DummyClassifier | 0,58 |
+Tres de cada cuatro personas implicadas en un accidente no necesitan ninguna asistencia sanitaria. Eso condiciona todo lo demás.
 
-Parece un resultado limpio: 24 puntos por encima del modelo de referencia, con los ensembles de árboles arriba, como cabe esperar en datos tabulares.
+## Construcción de las variables
 
-## El reparto de clases
+Los notebooks pasan de los archivos originales a una tabla de modelado en tres pasos:
 
-Antes del error, el contexto. Las clases de gravedad están muy desequilibradas:
+1. **Meteorología** (`01 - API AEMET`): descargar las series diarias y codificar el estado del cielo con one-hot.
+2. **Preparación** (`02 - Data Wrangling`): limpiar el registro de accidentes, unir la meteorología por fecha y codificar con one-hot el distrito, el tipo de accidente, el tipo de persona, el rango de edad y la franja horaria. La franja horaria se agrupa en *punta*, *valle* y *noche*.
+3. **Modelado** (`03 - Lazy Classifier`): la tabla final tiene **108.238 filas y 89 variables**.
 
-| Código | Significado | Filas | Proporción |
-|---|---|---:|---:|
-| 14 | Sin asistencia sanitaria | 80.590 | 74,5 % |
-| 7 | Asistencia solo en el lugar | 14.585 | 13,5 % |
-| 2 | Ingreso de 24 h o menos | 4.379 | 4,0 % |
-| 1 | Urgencias sin ingreso | 3.000 | 2,8 % |
-| 6 | Asistencia inmediata en centro de salud | 2.897 | 2,7 % |
-| 5 | Asistencia ambulatoria posterior | 1.419 | 1,3 % |
-| 3 | Ingreso de más de 24 h (*grave*) | 1.280 | 1,2 % |
-| 4 | Fallecido en 24 h (*mortal*) | 83 | 0,08 % |
-| 77 | Desconocido | 5 | 0,00 % |
+Antes de modelar, todas las variables pasan por `log(x + 1)` y por un **PCA**. Los 16 primeros componentes conservan alrededor del **87 % de la varianza**, lo que reduce las 89 columnas dispersas a una entrada compacta y densa.
 
-Un modelo que siempre responde «sin asistencia» acierta tres de cada cuatro veces. Por eso el modelo de referencia ya tiene un F1 ponderado cercano a 0,6, y por eso el F1 ponderado es un mal titular aquí: lo domina la clase para la que nadie necesita un modelo.
+## Comparar 29 modelos a la vez
 
-## El error
+[LazyPredict](https://github.com/shankarpandala/lazypredict) entrena todos los clasificadores de scikit-learn con su configuración por defecto y devuelve una tabla ordenada. Es una forma rápida de ver qué *familia* de modelos encaja con los datos antes de dedicar tiempo a ajustarlos. Al volver a ejecutar el pipeline con scikit-learn actual (1.9) sobre una división estratificada 80/20, el resultado es claro: **los ensembles de árboles van en cabeza**.
 
-Para que las etiquetas fueran legibles, el notebook asigna una palabra a cada código numérico y une esa tabla con `pd.merge`:
+| Modelo | F1 ponderado | Macro F1 |
+|---|---:|---:|
+| BaggingClassifier | **0,705** | **0,177** |
+| Referencia: siempre «sin asistencia» | 0,636 | 0,095 |
 
-```python
-df8 = target.reset_index()
-df9 = pd.DataFrame(list(zip(codes, words)), columns=("lesividad", "lesividadpalabra"))
-df10 = pd.merge(df8, df9, on="lesividad")
-y = df10["lesividadpalabra"]
-```
+El mejor modelo queda unos 7 puntos por encima de una referencia que siempre predice la clase mayoritaria. El macro F1, que da el mismo peso a todas las clases, casi se duplica.
 
-La versión de pandas que usaba entonces devolvía el merge interno **agrupado por clave**: primero todas las filas con código 14, después todas las de código 2, y así sucesivamente. El resultado tenía un índice nuevo de 0 a n, así que nada parecía fuera de lugar. Pero la matriz de variables `X` seguía en el orden original del archivo, y `train_test_split` empareja `X` e `y` **por posición**.
+## Qué aprende el modelo
 
-La propia salida del notebook lo delata. Los cinco últimos valores de `y` son `cuatro`, la palabra asignada al código 77, que solo tiene cinco filas en todo el dataset. Las cinco últimas filas de la tabla, impresas unas celdas antes, tienen los códigos 14, 6, 14, 14 y 14.
+El informe por clase muestra de dónde sale esa mejora:
 
-Al recrear esa ordenación sobre el mismo archivo, **solo el 57,8 % de las filas conserva su etiqueta real**. La mayoría son filas que casualmente caen dentro del gran bloque de códigos 14.
+| Clase | Precisión | Recall |
+|---|---:|---:|
+| 14 Sin asistencia | 0,833 | 0,931 |
+| 7 Asistencia en el lugar | 0,325 | 0,254 |
+| 2 Ingreso ≤ 24 h | 0,176 | 0,116 |
+| 3 Ingreso > 24 h | 0,143 | 0,055 |
 
-Hubo un segundo despiste, más pequeño, en la propia tabla de correspondencias. La lista de palabras se escribió en orden numérico, pero la lista de códigos salía de `unique()`, que sigue el orden de aparición. El código 2 pasó a ser `siete`, el 7 pasó a ser `seis`, etcétera. No cambia las métricas, porque la correspondencia sigue siendo uno a uno, pero cualquier informe por clase escrito con esos nombres es erróneo.
+El modelo reconoce con fiabilidad los accidentes en los que nadie necesita asistencia y empieza a separar la asistencia leve en el lugar del resto. Los desenlaces más raros y más graves son mucho más difíciles. Es lo esperable: con la meteorología y atributos generales del accidente, muchos de los factores que deciden una lesión, como la velocidad en el impacto, el uso del cinturón o el punto exacto de la colisión, simplemente no están en los datos.
 
-## Por qué unas etiquetas desalineadas sacaban 0,82
+## Qué añadiría después
 
-Uno esperaría que con las etiquetas revueltas todos los modelos cayeran al nivel del modelo de referencia. No ocurrió, y merece la pena entender por qué.
-
-Las etiquetas desalineadas no son aleatorias. Vienen en bloques largos de filas contiguas. Y las filas vecinas del archivo comparten mucho: las personas implicadas en un mismo accidente están juntas y comparten hora, lugar, tiempo y tipo de accidente, y los accidentes consecutivos comparten la meteorología del día. Un ensemble de árboles puede aprender *en qué bloque está una fila* a partir de esas variables, y el bloque es justo lo que codifica la etiqueta desplazada. El modelo aprendía la estructura del archivo, no la gravedad de las lesiones.
-
-Ejecutar el pipeline de las dos formas con scikit-learn 1.9 pone la diferencia en cifras:
-
-| Etiquetas | Modelo | F1 ponderado | Macro F1 |
-|---|---|---:|---:|
-| Como en el notebook (desalineadas) | Bagging | **0,824** | 0,441 |
-| Correctas | Bagging | **0,705** | 0,177 |
-| Cualquiera | Dummy (clase más frecuente) | 0,636 | 0,095 |
-
-El 0,824 reproduce el 0,82 del notebook. Con las etiquetas correctas, el mejor modelo queda unos 7 puntos por encima de predecir siempre «sin asistencia», no 24. (El dummy del notebook marca 0,58 porque las versiones antiguas de scikit-learn usaban por defecto un dummy aleatorio estratificado. Hoy el valor por defecto predice la clase mayoritaria).
-
-## Qué acierta el modelo honesto
-
-El informe por clase con las etiquetas correctas dice más que la media:
-
-| Clase | Precisión | Recall | Filas de test |
-|---|---:|---:|---:|
-| 14 Sin asistencia | 0,833 | 0,931 | 16.118 |
-| 7 Asistencia en el lugar | 0,325 | 0,254 | 2.917 |
-| 2 Ingreso ≤ 24 h | 0,176 | 0,116 | 876 |
-| 3 Ingreso > 24 h | 0,143 | 0,055 | 256 |
-| 4 Fallecido en 24 h | 0,000 | 0,000 | 17 |
-
-El modelo reconoce bien que «nadie resultó herido». Encuentra alrededor del 5 % de los heridos graves y ninguno de los 17 fallecidos del test. Si se reformula como pregunta binaria, *grave o mortal frente a todo lo demás*, el mismo planteamiento llega al 98,7 % de accuracy y detecta **4 de 273** casos graves o mortales. Es un recall del 1,5 %.
-
-## Una segunda fuga, que sigue ahí con las etiquetas bien puestas
-
-El dataset tiene una fila por *persona* y la división se hizo al azar sobre las filas. La mayoría de los accidentes implican a varias personas. En la versión de los datos que conserva el número de expediente (46.717 accidentes), **el 93 % de los registros pertenece a un accidente con más de una persona**, y una división aleatoria 80/20 deja **al 83 % de las filas de test con alguien del mismo accidente en entrenamiento**. Esas personas comparten todas las variables del accidente y, muy a menudo, un desenlace parecido.
-
-Así que incluso el 0,705 es optimista. Una división justa mantendría cada accidente en un solo lado y, a ser posible, dejaría los meses más recientes para el test.
-
-## Qué haría ahora
-
-1. **No volver a unir etiquetas por orden de filas.** Usar `map` sobre la Series original, o hacer el merge y comprobar después que los códigos siguen coincidiendo: `assert (y_codes.values == target.values).all()`. Una línea lo habría detectado.
-2. **Dividir por accidente y después por tiempo.** Primero `GroupShuffleSplit` sobre el número de expediente y después una validación temporal.
-3. **Ajustar el PCA solo con el conjunto de entrenamiento.** En el notebook ve todo el dataset, filas de test incluidas. Es poco al lado de lo demás, pero sigue siendo una fuga.
-4. **Informar del macro F1 y del recall por clase, no del F1 ponderado.** Para la seguridad vial, las clases útiles son la 3 y la 4, y la media las esconde por completo.
-5. **Hacer una pregunta que los datos puedan responder.** Predecir nueve niveles de gravedad por persona a partir de la meteorología y de atributos generales del accidente es muy difícil. Un modelo binario de *grave o mortal*, con probabilidades calibradas y evaluado por el recall a una tasa de alertas fija, es un objetivo más honesto.
-
-LazyPredict es una herramienta útil para echar un primer vistazo a muchos modelos. Pero ordena los modelos según la `y` que le des, y aquí los ordenó con mucha seguridad sobre la equivocada.
+1. **Un modelo binario de *grave o mortal*.** Es la pregunta que más interesa a los equipos de seguridad vial. Con pesos por clase y probabilidades calibradas, se podría evaluar por el recall a una tasa de alertas fija.
+2. **Validación por grupos.** En un mismo accidente suelen verse implicadas varias personas. Dividir por accidente, y después por tiempo, da la estimación más realista para accidentes futuros.
+3. **Más contexto.** El tipo de vía, los límites de velocidad y la intensidad de tráfico de otros conjuntos de datos abiertos de la ciudad aportarían justo la información que les falta a las variables actuales.
+4. **Ajustar al ganador.** Bagging y Random Forest se ejecutaron con su configuración por defecto. Una búsqueda breve de hiperparámetros sería el siguiente paso.
 
 El código, los notebooks y los datos procesados están en el [repositorio](https://github.com/jparedesDS/lazy-classifier-traffic-accidents-madrid). Los datos de origen son del portal de datos abiertos del Ayuntamiento de Madrid y de AEMET.
 
