@@ -38,6 +38,7 @@ ROUTES = [
     "/en/blog/2026/11/09/how-subany-video-works/",
     "/en/blog/2026/11/23/welding-defects-detection/",
     "/en/blog/2026/11/25/fluorescent-penetrant-inspection/",
+    "/en/blog/2026/11/29/cs2-weapon-detection/",
     "/en/blog/index.json", "/en/blog/index.xml",
     "/index.xml", "/sitemap.xml",
     "/propovcs2/", "/cleanyourmail/",
@@ -275,7 +276,8 @@ def check_i18n():
     # must stay hidden on every /en/blog... page and visible on the root.
     for route in ("/en/blog/", "/en/blog/2026/11/09/how-subany-video-works/",
                   "/en/blog/2026/11/23/welding-defects-detection/",
-                  "/en/blog/2026/11/25/fluorescent-penetrant-inspection/"):
+                  "/en/blog/2026/11/25/fluorescent-penetrant-inspection/",
+                  "/en/blog/2026/11/29/cs2-weapon-detection/"):
         text, _ = _parse(route)
         failures = []
         if text is None:
@@ -1108,10 +1110,13 @@ OG_TITLES = {
         "Detección de defectos de soldadura con YOLO11x",
     "/en/blog/2026/11/25/fluorescent-penetrant-inspection/":
         "Detección de indicaciones de penetrantes con YOLO11l",
+    "/en/blog/2026/11/29/cs2-weapon-detection/":
+        "Un mAP de 0,993 que demuestra menos de lo que parece: detección de armas de CS2 con YOLO12m",
 }
 ARTICLE_ROUTES = {"/en/blog/2026/11/09/how-subany-video-works/",
                   "/en/blog/2026/11/23/welding-defects-detection/",
-                  "/en/blog/2026/11/25/fluorescent-penetrant-inspection/"}
+                  "/en/blog/2026/11/25/fluorescent-penetrant-inspection/",
+                  "/en/blog/2026/11/29/cs2-weapon-detection/"}
 PERSON_JOBTITLES = {
     "/": "Ingeniero de Computer Vision y ML",
     "/en/": "Computer Vision & ML Engineer",
@@ -2596,8 +2601,9 @@ def check_route(route):
         else:
             if not isinstance(data, list):
                 failures.append("expected a list, got " + type(data).__name__)
-            elif len(data) != 3:
-                failures.append("expected exactly 3 elements, got %d" % len(data))
+            elif len(data) != len(ARTICLE_ROUTES):
+                failures.append("expected exactly %d elements, got %d"
+                                % (len(ARTICLE_ROUTES), len(data)))
     return failures
 
 

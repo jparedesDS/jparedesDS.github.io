@@ -106,7 +106,7 @@ First, my main work: computer vision for industrial quality control. Then the re
 <h2>CS2 Weapon Detection</h2>
 <p>Detector for 19 classes of weapons in Counter-Strike 2 with YOLO12m and a model published on Hugging Face.</p>
 <ul class="projectChips"><li>YOLO12m</li><li>CS2</li><li>Hugging Face</li></ul>
-<p class="projectLinks"><a href="https://github.com/jparedesDS/cs2-yolo12m-weapon-detection" target="_blank" rel="noopener noreferrer">Code on GitHub</a><a href="https://huggingface.co/jparedesDS/cs2-yolo12m-weapon-detection" target="_blank" rel="noopener noreferrer">Model on Hugging Face</a></p>
+<p class="projectLinks"><a href="/en/blog/2026/11/29/cs2-weapon-detection/?lang=en">Write-up</a><a href="https://github.com/jparedesDS/cs2-yolo12m-weapon-detection" target="_blank" rel="noopener noreferrer">Code on GitHub</a><a href="https://huggingface.co/jparedesDS/cs2-yolo12m-weapon-detection" target="_blank" rel="noopener noreferrer">Model on Hugging Face</a></p>
 </div>
 </section>
 

@@ -106,7 +106,7 @@ Primero, mi trabajo principal: visión artificial para control de calidad indust
 <h2>Detección de armas en CS2</h2>
 <p>Detector de 19 clases de armas en Counter-Strike 2 con YOLO12m y modelo publicado en Hugging Face.</p>
 <ul class="projectChips"><li>YOLO12m</li><li>CS2</li><li>Hugging Face</li></ul>
-<p class="projectLinks"><a href="https://github.com/jparedesDS/cs2-yolo12m-weapon-detection" target="_blank" rel="noopener noreferrer">Código en GitHub</a><a href="https://huggingface.co/jparedesDS/cs2-yolo12m-weapon-detection" target="_blank" rel="noopener noreferrer">Modelo en Hugging Face</a></p>
+<p class="projectLinks"><a href="/en/blog/2026/11/29/cs2-weapon-detection/">Artículo</a><a href="https://github.com/jparedesDS/cs2-yolo12m-weapon-detection" target="_blank" rel="noopener noreferrer">Código en GitHub</a><a href="https://huggingface.co/jparedesDS/cs2-yolo12m-weapon-detection" target="_blank" rel="noopener noreferrer">Modelo en Hugging Face</a></p>
 </div>
 </section>
 
