@@ -144,7 +144,7 @@ showMetadata = false
 <h3 id="premios">Premios</h3>
 
 <ul>
-  <li><strong>Medalla de bronce en Kaggle</strong> — Clasificación multilabel de imágenes, tercer puesto con ResNet152 y Keras/TensorFlow.</li>
+  <li><strong>Medalla de bronce en Kaggle</strong> — clasificación multilabel de imágenes con ResNet152 y Keras/TensorFlow.</li>
   <li>Logros de GitHub <strong>Pull Shark</strong> y <strong>Starstruck</strong> por contribuciones open source.</li>
 </ul>
 </div>
@@ -153,5 +153,4 @@ showMetadata = false
 <h3 id="idiomas">Idiomas</h3>
 
 <p><strong>Español:</strong> lengua materna.<br><strong>Inglés:</strong> competencia profesional (B2).</p>
-<p>Bilingüe (español/inglés).</p>
 </div>

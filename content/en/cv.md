@@ -144,7 +144,7 @@ showMetadata = false
 <h3 id="awards">Awards</h3>
 
 <ul>
-  <li><strong>Kaggle Bronze Medal</strong> — Multilabel Image Classification, 3rd place with ResNet152 and Keras/TensorFlow.</li>
+  <li><strong>Kaggle Bronze Medal</strong> — multilabel image classification with ResNet152 and Keras/TensorFlow.</li>
   <li>GitHub <strong>Pull Shark</strong> and <strong>Starstruck</strong> achievements for open-source contributions.</li>
 </ul>
 </div>
@@ -153,5 +153,4 @@ showMetadata = false
 <h3 id="languages">Languages</h3>
 
 <p><strong>Spanish:</strong> native speaker.<br><strong>English:</strong> professional working proficiency (B2).</p>
-<p>Bilingual (Spanish/English).</p>
 </div>

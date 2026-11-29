@@ -3,6 +3,8 @@ title = "Contact"
 translationKey = "contact"
 user = "contact"
 showMetadata = false
+# Gallery page: uses the wide container (see baseof.html).
+wide = true
 +++
 
 **Madrid · Open to opportunities.** I’m open to select AI, computer-vision and local-first product work.
@@ -21,16 +23,16 @@ showMetadata = false
 <div class="contactProjects">
 <div class="contactProject">
   <a class="contactProjectMain" href="https://subany.video/" target="_blank" rel="noopener noreferrer" aria-label="subany.video">
-    <img src="/images/subany-video-thumb.png" alt="subany.video home page" loading="lazy">
+    <img src="/images/subany-video-thumb.png" alt="subany.video home page" width="340" height="170" loading="lazy">
     <span class="contactProjectBody"><strong>subany.video</strong><span>live subtitles and translation in the browser.</span></span>
   </a>
   <div class="contactLinks">
-    <a href="/en/blog/2026/11/09/how-subany-video-works/" target="_blank" rel="noopener noreferrer" aria-label="How it works" title="How it works"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zM1.5 8a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0zM8 1.5c-1.2 1.4-2 3.6-2 6.5s.8 5.1 2 6.5c1.2-1.4 2-3.6 2-6.5S9.2 2.9 8 1.5zM1.7 6.5h12.6c-.3-1-.7-1.8-1.2-2.5H2.9c-.5.7-.9 1.5-1.2 2.5zm0 3c.3 1 .7 1.8 1.2 2.5h10.2c.5-.7.9-1.5 1.2-2.5H1.7z"></path></svg></a>
+    <a href="/en/blog/2026/11/09/how-subany-video-works/?lang=en" aria-label="How it works" title="How it works"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0zM1.5 8a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0zM8 1.5c-1.2 1.4-2 3.6-2 6.5s.8 5.1 2 6.5c1.2-1.4 2-3.6 2-6.5S9.2 2.9 8 1.5zM1.7 6.5h12.6c-.3-1-.7-1.8-1.2-2.5H2.9c-.5.7-.9 1.5-1.2 2.5zm0 3c.3 1 .7 1.8 1.2 2.5h10.2c.5-.7.9-1.5 1.2-2.5H1.7z"></path></svg></a>
   </div>
 </div>
 <div class="contactProject">
   <a class="contactProjectMain" href="https://subany.site/" target="_blank" rel="noopener noreferrer" aria-label="subany.site">
-    <img src="/images/subany-site.png" alt="subany.site home page" loading="lazy">
+    <img src="/images/subany-site.png" alt="subany.site home page" width="340" height="170" loading="lazy">
     <span class="contactProjectBody"><strong>subany.site</strong><span>the project site for subany.video.</span></span>
   </a>
   <div class="contactLinks">
@@ -39,7 +41,7 @@ showMetadata = false
 </div>
 <div class="contactProject">
   <a class="contactProjectMain" href="https://www.cleanyourphone.org/" target="_blank" rel="noopener noreferrer" aria-label="CleanYourPhone">
-    <img src="/images/cleanyourphone-thumb.png" alt="CleanYourPhone home page" loading="lazy">
+    <img src="/images/cleanyourphone-thumb.png" alt="CleanYourPhone home page" width="340" height="170" loading="lazy">
     <span class="contactProjectBody"><strong>CleanYourPhone</strong><span>reversible Android debloat without root.</span></span>
   </a>
   <div class="contactLinks">
@@ -48,7 +50,7 @@ showMetadata = false
 </div>
 <div class="contactProject">
   <a class="contactProjectMain" href="https://www.cleanyourmail.org/" target="_blank" rel="noopener noreferrer" aria-label="CleanYourMail">
-    <img src="/images/cleanyourmail-thumb.png" alt="CleanYourMail home page" loading="lazy">
+    <img src="/images/cleanyourmail-thumb.png" alt="CleanYourMail home page" width="340" height="170" loading="lazy">
     <span class="contactProjectBody"><strong>CleanYourMail</strong><span>reversible inbox cleanup for coding agents.</span></span>
   </a>
   <div class="contactLinks">
@@ -57,7 +59,7 @@ showMetadata = false
 </div>
 <div class="contactProject">
   <a class="contactProjectMain" href="https://propovcs2.com/" target="_blank" rel="noopener noreferrer" aria-label="Pro POV CS2">
-    <img src="/images/propov-cs2.png" alt="Pro POV CS2 home page" loading="lazy">
+    <img src="/images/propov-cs2.png" alt="Pro POV CS2 home page" width="340" height="170" loading="lazy">
     <span class="contactProjectBody"><strong>Pro POV CS2</strong><span>autonomous esports content for Counter-Strike 2.</span></span>
   </a>
   <div class="contactLinks">

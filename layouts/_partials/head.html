@@ -1,0 +1,32 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- /* Override of the theme's head.html: identical, except that bilingual
+       blog articles describe themselves in Spanish, the language they
+       render first (see custom-head.html). */ -}}
+{{- $description := .Description | default .Site.Params.sitedescription }}
+{{- if and .IsPage (eq .Section "blog") .Params.title_es (.HasShortcode "lang-panel") }}
+{{- with .Params.description_es }}{{ $description = . }}{{ end }}
+{{- end }}
+<meta name="description" content="{{ $description }}">
+
+{{ hugo.Generator }}
+
+<link rel="canonical" href="{{ .Permalink }}">
+{{- with .OutputFormats.Get "RSS" }}
+<link href="{{ .Permalink }}" rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}">
+{{- end }}
+
+{{ $vars := dict
+  "color" (or site.Params.styles.color "blue")
+}}
+
+{{ $options := dict
+  "targetPath" "css/style.css"
+  "transpiler" "dartsass"
+  "vars" $vars
+}}
+
+{{ $style := resources.Get "sass/main.scss" | toCSS $options | minify | fingerprint }}
+<link href="{{ $style.RelPermalink }}" rel="stylesheet">
+
+{{ partial "custom-head.html" . }}

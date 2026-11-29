@@ -1,4 +1,6 @@
+{{- /* One language of a bilingual post. Spanish is the default: it is the
+       panel visible without JavaScript and the one the switch shows first. */ -}}
 {{- $lang := .Get 0 -}}
-<section class="langPanel" data-lang="{{ $lang }}" lang="{{ $lang }}"{{ if ne $lang "en" }} hidden{{ end }}>
+<section class="langPanel" data-lang="{{ $lang }}" lang="{{ $lang }}"{{ if ne $lang "es" }} hidden{{ end }}>
 {{ .Inner | markdownify }}
 </section>

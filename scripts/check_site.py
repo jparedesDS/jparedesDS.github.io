@@ -185,6 +185,22 @@ def _has_selector(text):
     return 'class="langSwitchSite"' in text or "class=langSwitchSite" in text
 
 
+def _site_css():
+    """The site's own stylesheet(s) plus any inline <style> on the home.
+
+    Since the 2026-11 review the custom styles ship as one minified,
+    fingerprinted file (dist/css/site.min.<hash>.css) linked from every
+    page instead of a <style> block repeated in each one.
+    """
+    parts = [path.read_text(encoding="utf-8")
+             for path in sorted((ROOT / "dist" / "css").glob("site*.css"))]
+    home = page("/")
+    if home.is_file():
+        parts += re.findall(r"<style>([\s\S]*?)</style>",
+                            home.read_text(encoding="utf-8"))
+    return "\n".join(parts)
+
+
 def _parse(route):
     """Return (text, _LangParser) for a built HTML route, or (None, None)."""
     path = page(route)
@@ -296,7 +312,7 @@ HIRE_COPY = {
         "proof": ("Visión artificial industrial desde 2024 · 10+ modelos "
                   "en Hugging Face · DocFlow en producción"),
         "proof_marker": "desde 2024",
-        "cv": "Descargar CV",
+        "cv": "Ver CV",
         "cv_url": "/cv/",
         "email": "Escríbeme",
         "projects": "Proyectos activos",
@@ -311,7 +327,7 @@ HIRE_COPY = {
         "proof": ("Industrial computer vision since 2024 · 10+ models on "
                   "Hugging Face · DocFlow in production"),
         "proof_marker": "since 2024",
-        "cv": "Download CV",
+        "cv": "View CV",
         "cv_url": "/en/cv/",
         "email": "Email me",
         "projects": "Active projects",
@@ -377,8 +393,9 @@ def check_hiring():
             if _class_pos(text, cls) == -1:
                 failures.append("no .%s markup" % cls)
 
-        # CV button: labelled "Download CV"/"Descargar CV" and linked to
-        # the CV page, where the PDF lives.
+        # CV button: labelled "View CV"/"Ver CV" (it opens a page, it does
+        # not download a file) and linked to the CV page, where the PDF
+        # lives.
         cv_url = copy["cv_url"]
         if not _href_present(text, cv_url):
             failures.append('no href="%s"' % cv_url)
@@ -420,8 +437,7 @@ def check_hiring():
     if text is None:
         failures.append("missing page")
     else:
-        style = re.search(r"<style>([\s\S]*?)</style>", text)
-        css = style.group(1) if style else ""
+        css = _site_css()
         found = False
         for m in re.finditer(r"@media[^{]*\{", css):
             if "max-width:768px" not in re.sub(r"\s+", "", m.group(0)):
@@ -449,14 +465,16 @@ PROJECT_IMAGES = {
     "/projects/": (
         "case-subany.png", "cleanyourphone-thumb.png", "cleanyourmail.png",
         "propov-cs2.png", "case-docflow-es.svg", "cs2-vrs.svg",
-        "cs2ai.svg", "polymarket.png", "ocr-identification.png",
-        "case-vision-es.svg", "myhltv.png", "mydxf.png", "docucontrol.png",
+        "cs2ai.svg", "polymarket.png", "cs2-weapons.svg",
+        "vision-welding-thumb.jpg", "myhltv.png", "mydxf.png",
+        "docucontrol.png",
     ),
     "/en/projects/": (
         "case-subany.png", "cleanyourphone-thumb.png", "cleanyourmail.png",
         "propov-cs2.png", "case-docflow.svg", "cs2-vrs.svg",
-        "cs2ai.svg", "polymarket.png", "ocr-identification.png",
-        "case-vision.svg", "myhltv.png", "mydxf.png", "docucontrol.png",
+        "cs2ai.svg", "polymarket.png", "cs2-weapons.svg",
+        "vision-welding-thumb.jpg", "myhltv.png", "mydxf.png",
+        "docucontrol.png",
     ),
 }
 # Repository creation dates, newest first, as shown on each card.
@@ -464,10 +482,8 @@ PROJECT_DATES = (
     "2026-11", "2026-10", "2026-10", "2026-09", "2026-05", "2026-04",
     "2026-03", "2026-02", "2025-04", "2024-11", "2024-09", "2024-05",
 )
-PROJECT_UNKNOWN_DATE = {
-    "/projects/": "Fecha desconocida",
-    "/en/projects/": "Unknown date",
-}
+# Cards past the dated ones (DocuControl) carry no date at all: an
+# "Unknown date" label read as an error on the page.
 PROJECT_URLS = (
     "https://huggingface.co/jparedesDS/fluorescent-penetrant-inspection",
     "https://huggingface.co/jparedesDS",
@@ -485,6 +501,7 @@ PROJECT_URLS = (
     "https://github.com/jparedesDS/extract-data-dxf",
     "https://github.com/jparedesDS/cs2-yolo12m-weapon-detection",
 )
+HOW_IT_WORKS = "/en/blog/2026/11/09/how-subany-video-works/"
 PROJECT_LEGACY = ("caseList", "caseMedia", "caseChips", "class=case",
                   "class=\"case\"")
 DEAD_OCR_REPO = "https://github.com/jparedesDS/OCR-Identification-CS2-Weapons"
@@ -549,11 +566,14 @@ def check_projects():
             date_match = re.search(
                 r'<p\b[^>]*\bclass=(?:"projectDate"|projectDate(?=[\s>]))'
                 r'[^>]*>([^<]*)</p>', row)
-            if date_match is None:
+            if index >= len(PROJECT_DATES):
+                if date_match is not None:
+                    failures.append("row %d should be undated, shows %r"
+                                    % (index + 1, date_match.group(1).strip()))
+            elif date_match is None:
                 failures.append("row %d lacks a creation date" % (index + 1))
             else:
-                expected_date = (PROJECT_DATES[index] if index < len(PROJECT_DATES)
-                                 else PROJECT_UNKNOWN_DATE[route])
+                expected_date = PROJECT_DATES[index]
                 if date_match.group(1).strip() != expected_date:
                     failures.append("row %d date %r, expected %r"
                                     % (index + 1, date_match.group(1).strip(),
@@ -562,6 +582,9 @@ def check_projects():
         if len(re.findall(private_label, text, re.I)) < 6:
             failures.append("private/internal projects are not labelled")
         for url in PROJECT_URLS:
+            # English pages send readers to the English article.
+            if route.startswith("/en/") and url == HOW_IT_WORKS:
+                url += "?lang=en"
             if not _href_present(text, url):
                 failures.append("missing project link: " + url)
         if _href_present(text, DEAD_OCR_REPO):
@@ -1050,12 +1073,14 @@ OG_TITLES = {
     "/en/blog/tags/hls/": "Hls",
     "/en/blog/archives/": "Archive",
     "/en/blog/faq/": "FAQ",
+    # Bilingual articles render Spanish first (2026-11 review): their
+    # og:title is the Spanish title.
     "/en/blog/2026/11/09/how-subany-video-works/":
-        "How subany.video works: live subtitles in the browser",
+        "Cómo funciona subany.video: subtítulos en directo en el navegador",
     "/en/blog/2026/11/23/welding-defects-detection/":
-        "Detecting welding defects with YOLO11x",
+        "Detección de defectos de soldadura con YOLO11x",
     "/en/blog/2026/11/25/fluorescent-penetrant-inspection/":
-        "Detecting penetrant indications with YOLO11l",
+        "Detección de indicaciones de penetrantes con YOLO11l",
 }
 ARTICLE_ROUTES = {"/en/blog/2026/11/09/how-subany-video-works/",
                   "/en/blog/2026/11/23/welding-defects-detection/",
@@ -1171,6 +1196,8 @@ def check_sharing():
         is_article = route in ARTICLE_ROUTES
         want_type = "article" if is_article else "website"
         want_locale = "en_US" if route.startswith("/en/") else "es_ES"
+        if is_article:
+            want_locale = "es_ES"  # bilingual article, Spanish first
         for prop, want in (("og:type", want_type),
                            ("og:site_name", "Jose Paredes"),
                            ("og:title", OG_TITLES[route]),
@@ -1216,9 +1243,9 @@ def check_sharing():
             if len(published) != 1 or not published[0].strip():
                 failures.append("article:published_time missing, empty "
                                 "or duplicated")
-            if len(alternates) != 1 or alternates[0] != "es_ES":
+            if len(alternates) != 1 or alternates[0] != "en_US":
                 failures.append("og:locale:alternate is %r, want one "
-                                "es_ES" % alternates)
+                                "en_US" % alternates)
         else:
             if published:
                 failures.append("article:published_time off an article")
@@ -1679,8 +1706,7 @@ def check_menu():
     if text is None:
         failures.append("missing page")
     else:
-        style = re.search(r"<style>([\s\S]*?)</style>", text)
-        css = style.group(1) if style else ""
+        css = _site_css()
         if ".menuToggle:focus-visible" not in css:
             failures.append("no .menuToggle:focus-visible rule")
         if "outline:2px solid #80aadd" not in css:
@@ -1818,7 +1844,7 @@ PRIVACY_DISCLOSURES = {
 # The consent and pulse tags must stay functionally identical (defer,
 # same URLs/attributes, nothing added): the full ordered attribute list
 # is pinned, quoted and minified-bare forms alike.
-CONSENT_SRC = "/consent.js?v=2"
+CONSENT_SRC = "/consent.js?v=3"
 PULSE_ATTRS = [("defer", None), ("src", PULSE_SRC),
                ("data-site", PULSE_SITE)]
 
@@ -1949,7 +1975,8 @@ def check_privacy():
         is_en = route.startswith("/en/")
         want = "/en/privacy/" if is_en else "/privacy/"
         label = PRIVACY_LABELS["en" if is_en else "es"]
-        for needle in ("2026 Jose Paredes", "Built with"):
+        built = "Built with" if is_en else "Hecho con"
+        for needle in ("2026 Jose Paredes", built):
             if needle not in footer:
                 failures.append("existing footer line lost: %r" % needle)
         for href in ("https://gohugo.io",
@@ -2266,7 +2293,7 @@ def check_repos():
             failures.append("repos page not linked in the menu")
         if len(re.findall(r"class=reposMore", text)) != 2:
             failures.append("expected two show-more buttons")
-        page_css = (ROOT / "dist/index.html").read_text(encoding="utf-8")
+        page_css = _site_css()
         if not re.search(r"\.repoGrid\s+\.repoExtra\s*,\s*\.modelGrid\s+"
                          r"\.modelExtra\s*\{\s*display:\s*none", page_css):
             failures.append("extra repo cards are not hidden by default")
@@ -2282,9 +2309,10 @@ def check_repos():
             r'class=repoCard[^>]*?href=([^ >]+)', text)]
         # The first card is the GitHub profile, then the top 10 by stars.
         expected = ["https://github.com/" + data["github_user"]] + [
-            r["url"] for r in sorted(repos, key=lambda x: -x["stars"])[:10]]
+            r["url"] for r in sorted(
+                repos, key=lambda x: (x["archived"], -x["stars"]))[:10]]
         if card_hrefs[:len(expected)] != expected:
-            failures.append("GitHub cards are not sorted by stars")
+            failures.append("GitHub cards are not active-first by stars")
         model_hrefs = [m.group(1).strip('"') for m in re.finditer(
             r'class=modelCard[^>]*?href=([^ >]+)', text)]
         expected_models = [m["url"] for m in sorted(
@@ -2323,19 +2351,26 @@ def check_ui():
 
     failures = []
     css_rules = (
-        ".projectGallery{position:relative;left:50%;transform:translateX(-50%)",
         ".projectGallery{display:grid",
         ".projectRow{",
-        "grid-template-columns:320pxminmax(0,1fr)",
-        ".projectRowimg{display:block;width:320px;height:150px;object-fit:contain",
-        "min-height:210px",
-        "min-height:260px",
+        "grid-template-columns:minmax(0,20rem)minmax(0,1fr)",
+        ".projectRowimg{display:block",
+        "aspect-ratio:16/9",
         'content:"";position:absolute;inset:0',
-        "cursor:pointer",
+        ".projectRow:has(.projectLinksa){cursor:pointer}",
+        ".main.mainWide{max-width:var(--wide)}",
     )
     for rule in css_rules:
         if rule not in css:
             failures.append("gallery CSS missing: " + rule)
+    if "left:50%;transform:translateX(-50%)" in re.sub(r"\s+", "", _site_css()):
+        failures.append("old left:50%/translateX breakout is back")
+    for route in ("/projects/", "/en/projects/", "/contact/", "/en/contact/",
+                  "/repositories/", "/en/repositories/", "/cv/", "/en/cv/"):
+        text, _ = _parse(route)
+        if text is None or not re.search(
+                r'<main\b[^>]*class=(?:"main mainWide"|main\s)', text):
+            failures.append("%s does not use the wide container" % route)
     checks.append(("ui gallery layout", failures))
 
     for route in ("/", "/en/"):

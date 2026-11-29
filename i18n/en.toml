@@ -84,7 +84,7 @@
     other = "Industrial computer vision since 2024 · 10+ models on Hugging Face · DocFlow in production"
 
 [hire_cv]
-    other = "Download CV"
+    other = "View CV"
 
 [hire_email]
     other = "Email me"
@@ -161,3 +161,15 @@
 
 [cv_title]
     other = "CV"
+
+# Header "skip to content" link (accessibility).
+[skip_link]
+    other = "Skip to content"
+
+# aria-label of the EN/ES selector.
+[lang_label]
+    other = "Language"
+
+# Alt text of the home avatar.
+[avatar_alt]
+    other = "Pixel-art portrait of Jose Paredes"

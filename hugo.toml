@@ -11,15 +11,15 @@ defaultContentLanguageInSubdir = false
 
 [languages.es]
   contentDir = "content/es"
-  languageName = "Español"
-  languageCode = "es"
+  label = "Español"
+  locale = "es-ES"
   weight = 1
   # No Spanish blog: avoid an empty /tags/ scaffold at the root.
   disableKinds = ["taxonomy", "term"]
 [languages.en]
   contentDir = "content/en"
-  languageName = "English"
-  languageCode = "en"
+  label = "English"
+  locale = "en-US"
   weight = 2
   # GitHub Pages serves only the root /404.html: the non-default
   # language must not emit a second one.
@@ -54,27 +54,28 @@ defaultContentLanguageInSubdir = false
   tags = "/blog/tags/:slug/"
 
 [menu]
+  # Trailing slashes: GitHub Pages serves /about/ directly, /about via a 301.
   [[menu.header]]
     name = "about"
     # Hugo sorts weight 0 as unset, which would place "about" last.
     weight = -1
-    url = "about"
+    url = "about/"
   [[menu.header]]
     name = "projects"
     weight = 1
-    url = "projects"
+    url = "projects/"
   [[menu.header]]
     name = "repos"
     weight = 2
-    url = "repositories"
+    url = "repositories/"
   [[menu.header]]
     name = "blog"
     weight = 3
-    url = "blog"
+    url = "blog/"
   [[menu.header]]
     name = "contact"
     weight = 4
-    url = "contact"
+    url = "contact/"
 
 [params]
 user = "hello"
@@ -88,7 +89,6 @@ showTags = true
 showAuthors = false
 showCategories = false
 sitedescription = "Ingeniero de Computer Vision y ML en Madrid. Control de calidad industrial y productos de IA local-first."
-footerHtml = '© 2026 Jose Paredes · Built with <a href="https://gohugo.io" class="footerLink">Hugo</a> and <a href="https://github.com/LordMathis/hugo-theme-nightfall" class="footerLink">Nightfall</a>'
 
 [params.author]
   name = "Jose Paredes"

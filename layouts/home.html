@@ -15,9 +15,9 @@
         {{ partial "header.html" . }}
 
         <div class="content vertical">
-            <main class="main">
+            <main class="main" id="main">
                 <div class="indexWrapper profileCard">
-                    <img class="profileAvatar" src="/profile.jpg" alt="Pixel-art portrait of Jose Paredes" width="170" height="170">
+                    <img class="profileAvatar" src="/profile.jpg" alt="{{ i18n "avatar_alt" }}" width="170" height="170" fetchpriority="high">
                     <h1 class="profileName">Jose Paredes</h1>
                     <h2 class="profileRole">{{ i18n "hire_role" }}</h2>
                     <p class="profileBio">{{ i18n "hire_bio" }}</p>

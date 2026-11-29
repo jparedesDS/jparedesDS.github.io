@@ -72,6 +72,9 @@
         </g>
         <g transform="translate(20, 0)"><text data-testid="hearts" class="mp-gray">{{ $likes }}</text></g>
       </g>
+      {{- /* The Hub API reports 30-day downloads, often 0 for these
+             models: a row of zeros reads worse than no number at all. */}}
+      {{- if gt $model.downloads 0 }}
       <g transform="translate({{ $downloadX }}, 0)">
         <g transform="translate(0, 0)">
           <svg class="mp-icon" y="-12" viewBox="0 0 24 24" version="1.1" width="16" height="16">
@@ -80,6 +83,7 @@
         </g>
         <g transform="translate(20, 0)"><text data-testid="downloads" class="mp-gray">{{ $downloads }}</text></g>
       </g>
+      {{- end }}
     </g>
   </g>
 </svg>

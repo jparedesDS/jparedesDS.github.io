@@ -99,7 +99,7 @@ No JavaScript: the two blocks are static markup separated by a rule.
         {{ partial "header.html" . }}
 
         <div class="content">
-            <main class="main">
+            <main class="main" id="main">
                 <article class="notFound">
                     <section class="notFoundBlock" lang="en">
                         <h1>{{ $en.nf_title.other }}</h1>
@@ -108,7 +108,7 @@ No JavaScript: the two blocks are static markup separated by a rule.
                             <li><a href="/en/">{{ $en.nf_home.other }}</a></li>
                             <li><a href="/en/projects/">{{ $en.nf_projects.other }}</a></li>
                             <li><a href="/en/contact/">{{ $en.nf_contact.other }}</a></li>
-                            <li><a href="/en/blog/">{{ $en.nf_blog.other }}</a></li>
+                            <li><a href="/en/blog/?lang=en">{{ $en.nf_blog.other }}</a></li>
                         </ul>
                     </section>
                     <hr>

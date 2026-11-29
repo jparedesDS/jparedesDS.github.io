@@ -1,10 +1,12 @@
+{{- /* Bilingual blog articles render Spanish first (see custom-head.html);
+       every other page uses its site language (es / en). */ -}}
+{{- $lang := .Site.Language.Lang -}}
+{{- if and .IsPage (eq .Section "blog") .Params.title_es (.HasShortcode "lang-panel") }}{{ $lang = "es" }}{{ end -}}
 <!DOCTYPE html>
-<html lang="{{ with .Params.lang }}{{ . }}{{ else }}{{ .Site.Language.Locale }}{{ end }}">
+<html lang="{{ $lang }}">
 
 <head>
-    <title>{{ block "title" . }}
-        {{ .Site.Title }}
-        {{ end }}</title>
+    <title>{{ block "title" . }}{{ .Site.Title }}{{ end }}</title>
 
     {{ partial "head.html" . }}
 
@@ -16,7 +18,9 @@
         {{ partial "header.html" . }}
 
         <div class="content">
-            <main class="main">
+            {{- /* Gallery pages opt into the wide container with
+                   `wide = true` in their front matter. */}}
+            <main class="main{{ if .Params.wide }} mainWide{{ end }}" id="main">
                 {{ block "main" . }}
                 {{ end }}
             </main>

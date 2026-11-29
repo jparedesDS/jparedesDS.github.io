@@ -84,7 +84,7 @@
     other = "Visión artificial industrial desde 2024 · 10+ modelos en Hugging Face · DocFlow en producción"
 
 [hire_cv]
-    other = "Descargar CV"
+    other = "Ver CV"
 
 [hire_email]
     other = "Escríbeme"
@@ -161,3 +161,15 @@
 
 [cv_title]
     other = "CV"
+
+# Enlace "saltar al contenido" de la cabecera (accesibilidad).
+[skip_link]
+    other = "Saltar al contenido"
+
+# aria-label del selector EN/ES.
+[lang_label]
+    other = "Idioma"
+
+# Texto alternativo del avatar de la portada.
+[avatar_alt]
+    other = "Retrato en pixel art de Jose Paredes"

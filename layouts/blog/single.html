@@ -1,4 +1,4 @@
-{{- define "title" }}{{ .Title }} | {{ .Site.Params.author.name }}{{ end }}
+{{- define "title" }}{{ if .HasShortcode "lang-panel" }}{{ .Params.title_es | default .Title }}{{ else }}{{ .Title }}{{ end }} | {{ .Site.Params.author.name }}{{ end }}
 
 {{- define "main" }}
 
@@ -7,16 +7,16 @@
 
 <article class="post-single">
   <header class="post-header">
-    <h1 class="post-title" data-title-en="{{ .Title }}" data-title-es="{{ .Params.title_es | default .Title }}">{{ .Title }}</h1>
-    {{ with .Description }}<div class="post-description" data-description-en="{{ . }}" data-description-es="{{ $.Params.description_es | default . }}">{{ . }}</div>{{ end }}
+    <h1 class="post-title" data-title-en="{{ .Title }}" data-title-es="{{ .Params.title_es | default .Title }}">{{ if .HasShortcode "lang-panel" }}{{ .Params.title_es | default .Title }}{{ else }}{{ .Title }}{{ end }}</h1>
+    {{ with .Description }}<div class="post-description" data-description-en="{{ . }}" data-description-es="{{ $.Params.description_es | default . }}">{{ if $.HasShortcode "lang-panel" }}{{ $.Params.description_es | default . }}{{ else }}{{ . }}{{ end }}</div>{{ end }}
     <div class="post-meta">
       {{- partial "blog-meta.html" . -}}
     </div>
     {{ if .HasShortcode "lang-panel" }}
-    <div class="langSwitch" role="group" aria-label="Language">
-      <span class="langSwitchLabel" data-label-en="Language" data-label-es="Idioma">Language</span>
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+    <div class="langSwitch" role="group" aria-label="Idioma / Language">
+      <span class="langSwitchLabel" data-label-en="Language" data-label-es="Idioma">Idioma</span>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="es" aria-pressed="true" class="active">ES</button>
     </div>
     <noscript><p class="langNotice">JavaScript is disabled; both language versions are shown below.<br>JavaScript está desactivado; se muestran las dos versiones.</p></noscript>
     {{ end }}

@@ -1,9 +1,12 @@
 {{- $user := .Site.Params.user | default "hello" -}}
 {{- with .Params.user -}}{{- $user = . -}}{{- end -}}
 {{- if and (not .Params.user) (hasPrefix .RelPermalink "/blog") -}}{{- $user = "blog" -}}{{- end -}}
+{{- $current := .RelPermalink -}}
+{{- $onBlog := or (hasPrefix $current "/blog") (hasPrefix $current "/en/blog") -}}
+<a class="skipLink" href="#main">{{ i18n "skip_link" }}</a>
 <header class="headerWrapper">
     <div class="header">
-        <div>
+        <div class="headerBrand">
             <a class="terminal" href="{{ "" | relLangURL }}">
                 <span>{{ $user }}@{{ .Site.Params.hostname }} ~ $</span>
             </a>
@@ -13,44 +16,29 @@
         </button>
         <nav id="site-menu" class="headerLinks">
             <ul>
-                {{ range .Site.Menus.header }}
+                {{- range .Site.Menus.header }}
+                {{- /* Menu URLs end in a slash ("about/"), so GitHub Pages
+                       serves them directly instead of a 301 hop. The blog
+                       only exists under /en/blog/: link it directly from
+                       both languages (the old /blog/ stub was a meta-refresh
+                       hop) and keep English readers in English. */ -}}
+                {{- $href := .URL | relLangURL -}}
+                {{- $active := eq $current $href -}}
+                {{- if eq .Name "blog" -}}
+                    {{- $href = "/en/blog/" -}}
+                    {{- if eq $.Lang "en" }}{{ $href = "/en/blog/?lang=en" }}{{ end -}}
+                    {{- $active = $onBlog -}}
+                {{- end }}
                 <li>
-                    <a href="{{ .URL | absLangURL }}" title="{{ .Title }}">
-                        ~/{{- .Name -}}
-                    </a>
+                    <a href="{{ $href }}"{{ if $active }} aria-current="page"{{ end }}>~/{{- .Name -}}</a>
                 </li>
-                {{ end }}
+                {{- end }}
             </ul>
         </nav>
         {{ partial "lang-switch.html" . }}
-        {{- if or (hasPrefix .RelPermalink "/blog") (hasPrefix .RelPermalink "/en/blog") }}<span class="langSwitchSpacer" aria-hidden="true"></span>{{ end }}
+        {{- if $onBlog }}<span class="langSwitchSpacer" aria-hidden="true"></span>{{ end }}
     </div>
 </header>
-<style>
-  /* Six menu items plus EN/ES and the page-aware terminal need a little
-     less room so the header never wraps, on any page. */
-  .header {
-    gap: 0.75rem;
-  }
-
-  .header .terminal,
-  .header .headerLinks {
-    font-size: 0.85rem;
-  }
-
-  .header .headerLinks ul li {
-    margin: 0.3rem;
-  }
-
-  .header .langSwitchSite {
-    font-size: 0.75rem;
-  }
-
-  .langSwitchSpacer {
-    width: 92px;
-    flex: 0 0 auto;
-  }
-</style>
 <script>
     (function () {
         var header = document.querySelector('.header');

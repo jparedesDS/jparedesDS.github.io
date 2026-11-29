@@ -11,7 +11,7 @@
     {{ partial "header.html" . }}
 
     <div class="content">
-      <main class="main">
+      <main class="main mainWide" id="main">
         <div class="reposShell">
           <header class="reposHeader">
             <h1>{{ i18n "repos_heading" }}</h1>
@@ -21,8 +21,8 @@
           <section class="reposSection">
             <h2>{{ i18n "repos_user" }}</h2>
             <div class="repoGrid repoGridProfile">
-              <a class="repoCard" href="https://github.com/{{ .Site.Data.repositories.github_user }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .Site.Data.repositories.github_user }} on GitHub">
-                <img src="https://github-stats-extended.vercel.app/api/?username={{ .Site.Data.repositories.github_user }}&amp;theme=dark&amp;locale={{ .Lang }}&amp;show_icons=true" alt="GitHub stats for {{ .Site.Data.repositories.github_user }}" loading="lazy">
+              <a class="repoCard" href="https://github.com/{{ hugo.Data.repositories.github_user }}" target="_blank" rel="noopener noreferrer" aria-label="{{ hugo.Data.repositories.github_user }} on GitHub">
+                <img src="https://github-stats-extended.vercel.app/api/?username={{ hugo.Data.repositories.github_user }}&amp;theme=dark&amp;locale={{ .Lang }}&amp;show_icons=true" alt="GitHub stats for {{ hugo.Data.repositories.github_user }}" loading="lazy">
               </a>
             </div>
           </section>
@@ -30,13 +30,19 @@
           <hr class="reposRule">
 
           <div class="reposColumns">
+          {{- /* Active repositories first (by stars), archived ones last:
+                 the archived repos mostly say "Moved to
+                 object-detection-models" and should not lead the page. */}}
+          {{- $data := hugo.Data.repositories }}
+          {{- $repos := sort (where $data.repos "archived" false) "stars" "desc" }}
+          {{- $repos = $repos | append (sort (where $data.repos "archived" true) "stars" "desc") }}
           <section class="reposSection">
             <h2>{{ i18n "repos_github" }}</h2>
-            <p class="reposMeta">{{ len .Site.Data.repositories.repos }} {{ i18n "repos_count" }}</p>
+            <p class="reposMeta">{{ len $data.repos }} {{ i18n "repos_count" }}</p>
             <div class="repoGrid" id="repoGrid">
-              {{- range $i, $repo := sort .Site.Data.repositories.repos "stars" "desc" }}
+              {{- range $i, $repo := $repos }}
               <a class="repoCard{{ if ge $i 10 }} repoExtra{{ end }}" href="{{ $repo.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $repo.full_name }}">
-                <img src="https://github-stats-extended.vercel.app/api/pin/?username=jparedesDS&amp;repo={{ $repo.name }}&amp;theme=dark&amp;show_owner=true&amp;description_lines_count=4" alt="{{ $repo.full_name }}" loading="lazy">
+                <img src="https://github-stats-extended.vercel.app/api/pin/?username=jparedesDS&amp;repo={{ $repo.name }}&amp;theme=dark&amp;show_owner=true&amp;description_lines_count=4" alt="{{ $repo.full_name }}" width="400" height="150" loading="lazy" decoding="async">
               </a>
               {{- end }}
             </div>
@@ -45,9 +51,9 @@
 
           <section class="reposSection">
             <h2>{{ i18n "repos_hf" }}</h2>
-            <p class="reposMeta">{{ len .Site.Data.repositories.models }} {{ i18n "repos_models" }} · {{ i18n "repos_hf_intro" }}</p>
+            <p class="reposMeta">{{ len $data.models }} {{ i18n "repos_models" }} · {{ i18n "repos_hf_intro" }}</p>
             <div class="repoGrid modelGrid" id="modelGrid">
-              {{- range $i, $model := sort .Site.Data.repositories.models "likes" "desc" }}
+              {{- range $i, $model := sort $data.models "likes" "desc" }}
               <a class="modelCard{{ if ge $i 10 }} modelExtra{{ end }}" href="{{ $model.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $model.id }} on Hugging Face">
                 {{ partial "model-pin.html" $model }}
               </a>

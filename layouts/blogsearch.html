@@ -30,16 +30,17 @@
   var status = document.getElementById('blog-search-status');
   if (!input || !results || !status) return;
 
+  /* Same default as the rest of the blog: Spanish unless ?lang=en or a
+     stored choice. */
   var query = '';
-  var lang = 'en';
+  var lang = 'es';
   try {
     query = new URLSearchParams(window.location.search).get('lang') || '';
-    lang = query || localStorage.getItem('blog-lang') || 'en';
+    lang = query || localStorage.getItem('blog-lang') || 'es';
   } catch (error) {}
-  if (lang !== 'es') lang = 'en';
+  if (lang !== 'en') lang = 'es';
   try {
-    if (query === 'en') localStorage.setItem('blog-lang', 'en');
-    else if (lang === 'es') localStorage.setItem('blog-lang', 'es');
+    if (query) localStorage.setItem('blog-lang', lang);
   } catch (error) {}
   document.documentElement.lang = lang;
   var pageHeading = document.querySelector('.page-header h1');

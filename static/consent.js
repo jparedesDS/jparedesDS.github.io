@@ -69,13 +69,16 @@
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
     document.head.appendChild(s);
     gtag('js', new Date());
+    // The banner and the privacy notice ask for analytics only, so that is
+    // all an "Accept" grants: the advertising signals stay denied.
     gtag('consent', 'update', {
-      ad_storage: 'granted',
-      ad_user_data: 'granted',
-      ad_personalization: 'granted',
       analytics_storage: 'granted',
     });
-    gtag('config', id, { anonymize_ip: true });
+    gtag('config', id, {
+      anonymize_ip: true,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+    });
   }
 
   if (choice === 'granted') {

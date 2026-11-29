@@ -23,6 +23,21 @@ includes the blog at `/blog/`, with tags, an archive and a FAQ.
 | `hugo --gc --minify` | Build the production site into `dist/`. |
 | `sass --version` | Check that Dart Sass is available. |
 
+## Styles, scale and zoom
+
+The theme's SCSS is compiled as-is; everything specific to this site lives in
+`assets/css/site.css`, served as one minified, fingerprinted file. The root
+font size is fluid (16px on phones, 18px from ~1540px wide) and every width is
+in `rem`, so the layout reads at a comfortable size on 1080p/1440p screens at
+100% browser zoom and still scales with browser zoom. Do not reintroduce a CSS
+`zoom` on `body`. Gallery pages (projects, contact) opt into the wide
+container with `wide = true` in their front matter.
+
+## Verification
+
+`python scripts/check_site.py` after `hugo --gc --minify` checks the built
+site (needs `pip install pymupdf` for the CV PDF checks).
+
 ## Structure
 
 ```text

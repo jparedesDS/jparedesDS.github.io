@@ -1,14 +1,17 @@
 <script>
 (function () {
+  /* Same default as the articles: Spanish unless ?lang=en (links from
+     the English site carry it) or a stored choice says otherwise. The
+     markup is English; this swaps it to Spanish. */
   var query = '';
-  var lang = 'en';
+  var lang = 'es';
   try {
     query = new URLSearchParams(window.location.search).get('lang') || '';
-    lang = query || localStorage.getItem('blog-lang') || 'en';
+    lang = query || localStorage.getItem('blog-lang') || 'es';
   } catch (error) {}
+  if (lang !== 'en') lang = 'es';
   try {
-    if (query === 'en') localStorage.setItem('blog-lang', 'en');
-    else if (lang === 'es') localStorage.setItem('blog-lang', 'es');
+    if (query) localStorage.setItem('blog-lang', lang);
   } catch (error) {}
   if (lang !== 'es') return;
   document.documentElement.lang = 'es';

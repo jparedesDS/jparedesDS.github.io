@@ -11,7 +11,7 @@
     {{ partial "header.html" . }}
 
     <div class="content">
-      <main class="main">
+      <main class="main mainWide" id="main">
         <div class="cvShell">
           <aside class="cvSidebar" aria-label="{{ if eq .Lang "es" }}Índice del CV{{ else }}CV contents{{ end }}">
             <p class="cvSidebarTitle">{{ if eq .Lang "es" }}Contenido{{ else }}Contents{{ end }}</p>

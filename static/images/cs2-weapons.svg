@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 170" width="340" height="170">
+  <defs>
+    <linearGradient id="bgW" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1c1917"/>
+      <stop offset="100%" stop-color="#3b2a12"/>
+    </linearGradient>
+  </defs>
+  <rect width="340" height="170" rx="14" fill="url(#bgW)"/>
+  <g opacity="0.12" stroke="#f59e0b" stroke-width="0.6" fill="none">
+    <path d="M0 34 H340 M0 68 H340 M0 102 H340"/>
+    <path d="M68 0 V170 M136 0 V170 M204 0 V170 M272 0 V170"/>
+  </g>
+  <!-- rifle silhouette with its detection box -->
+  <g transform="translate(34 40)">
+    <path d="M0 22 H70 L78 16 H112 V22 H128 V28 H112 L106 34 H92 L86 46 H74 L80 34 H44 L38 42 H22 L28 30 H0 Z" fill="#e7e5e4" opacity="0.9"/>
+    <rect x="-6" y="8" width="140" height="44" rx="2" fill="none" stroke="#f59e0b" stroke-width="2"/>
+    <rect x="-7" y="-6" width="66" height="14" fill="#f59e0b"/>
+    <text x="-2" y="5" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#1c1917">rifle 0.94</text>
+  </g>
+  <!-- pistol silhouette with its detection box -->
+  <g transform="translate(206 44)">
+    <path d="M0 6 H52 V18 H34 L30 22 H24 L20 38 H6 L12 18 H0 Z" fill="#e7e5e4" opacity="0.9"/>
+    <rect x="-6" y="-2" width="66" height="46" rx="2" fill="none" stroke="#38bdf8" stroke-width="2"/>
+    <rect x="-7" y="-16" width="70" height="14" fill="#38bdf8"/>
+    <text x="-2" y="-5" font-family="Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#0c1a24">pistol 0.91</text>
+  </g>
+  <g transform="translate(296 60)" stroke="#f59e0b" stroke-width="1.6" fill="none" opacity="0.7">
+    <circle cx="0" cy="0" r="12"/>
+    <path d="M0 -18 V-6 M0 6 V18 M-18 0 H-6 M6 0 H18" stroke-linecap="round"/>
+  </g>
+  <g font-family="Helvetica, Arial, sans-serif">
+    <text x="170" y="138" font-size="16" font-weight="800" text-anchor="middle" fill="#fafaf9" letter-spacing="2.5">WEAPON DETECTION</text>
+    <text x="170" y="156" font-size="9" font-weight="500" text-anchor="middle" fill="#fbbf24" letter-spacing="4">YOLO12m · 19 CLASSES · CS2</text>
+  </g>
+</svg>
