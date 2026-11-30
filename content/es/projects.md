@@ -35,7 +35,7 @@ Primero, mi trabajo principal: visión artificial para control de calidad indust
 </section>
 
 <section class="projectRow">
-<img src="/images/cleanyourphone-thumb.png" alt="Interfaz de CleanYourPhone mostrando la lista de aplicaciones que se pueden desactivar." width="320" height="180" loading="lazy">
+<img src="/images/cleanyourphone-thumb.png" alt="Interfaz de CleanYourPhone mostrando la lista de aplicaciones que se pueden desactivar." width="320" height="160" loading="lazy">
 <div class="projectBody">
 <p class="projectDate">2026-10</p>
 <h2>CleanYourPhone</h2>
@@ -46,7 +46,7 @@ Primero, mi trabajo principal: visión artificial para control de calidad indust
 </section>
 
 <section class="projectRow">
-<img src="/images/cleanyourmail.png" alt="Panel de CleanYourMail con el resumen del buzón y las opciones de limpieza." width="320" height="180" loading="lazy">
+<img src="/images/cleanyourmail.png" alt="Panel de CleanYourMail con el resumen del buzón y las opciones de limpieza." width="320" height="160" loading="lazy">
 <div class="projectBody">
 <p class="projectDate">2026-10</p>
 <h2>CleanYourMail</h2>
@@ -57,7 +57,7 @@ Primero, mi trabajo principal: visión artificial para control de calidad indust
 </section>
 
 <section class="projectRow">
-<img src="/images/propov-cs2.png" alt="Portada de Pro POV CS2 con el logotipo y ejemplos de clips de Counter-Strike 2." width="320" height="180" loading="lazy">
+<img src="/images/propov-cs2.png" alt="Portada de Pro POV CS2 con el logotipo y ejemplos de clips de Counter-Strike 2." width="320" height="160" loading="lazy">
 <div class="projectBody">
 <p class="projectDate">2026-09</p>
 <h2>Pro POV CS2</h2>
@@ -79,29 +79,7 @@ Primero, mi trabajo principal: visión artificial para control de calidad indust
 </section>
 
 <section class="projectRow">
-<img src="/images/cs2-vrs.svg" alt="Esquema del modelo predictivo de clasificación VRS de Counter-Strike 2." width="320" height="180" loading="lazy">
-<div class="projectBody">
-<p class="projectDate">2026-04</p>
-<h2>CS2 VRS Predictions</h2>
-<p>Modelo predictivo que estima la clasificación VRS de equipos de Counter-Strike 2 y los resultados de torneos a partir de su historial.</p>
-<ul class="projectChips"><li>Python</li><li>Machine Learning</li><li>Privado</li></ul>
-<p class="projectLinks"><span>Sin enlace público</span></p>
-</div>
-</section>
-
-<section class="projectRow">
-<img src="/images/cs2ai.svg" alt="Logotipo de ClutchBot.ai, asistente táctico de Counter-Strike 2." width="320" height="180" loading="lazy">
-<div class="projectBody">
-<p class="projectDate">2026-03</p>
-<h2>ClutchBot.ai (CS2AI)</h2>
-<p>Asistente conversacional para jugadores de Counter-Strike 2 con consejos tácticos y análisis de partidas por chat.</p>
-<ul class="projectChips"><li>TypeScript</li><li>CS2</li><li>Privado</li></ul>
-<p class="projectLinks"><span>Sin enlace público</span></p>
-</div>
-</section>
-
-<section class="projectRow">
-<img src="/images/cs2-weapons.svg" alt="Ilustración del detector de armas de CS2: un rifle y una pistola dentro de sus cajas de detección." width="320" height="180" loading="lazy">
+<img src="/images/cs2-weapons.svg" alt="Ilustración del detector de armas de CS2: un rifle y una pistola dentro de sus cajas de detección." width="320" height="160" loading="lazy">
 <div class="projectBody">
 <p class="projectDate">2025-04</p>
 <h2>Detección de armas en CS2</h2>
@@ -112,7 +90,7 @@ Primero, mi trabajo principal: visión artificial para control de calidad indust
 </section>
 
 <section class="projectRow">
-<img src="/images/myhltv.png" alt="Captura de los datos de estadísticas de CS2 extraídos por el scraper de HLTV." width="320" height="180" loading="lazy">
+<img src="/images/hltv-dark.png" alt="Logotipo de HLTV.org: el scraper lee de HLTV las estadísticas de equipos y jugadores." width="320" height="160" loading="lazy">
 <div class="projectBody">
 <p class="projectDate">2024-09</p>
 <h2>HLTV Team &amp; Player Stats Scraper</h2>
@@ -123,7 +101,7 @@ Primero, mi trabajo principal: visión artificial para control de calidad indust
 </section>
 
 <section class="projectRow">
-<img src="/images/mydxf.png" alt="Plano técnico DXF con las entidades detectadas resaltadas." width="320" height="180" loading="lazy">
+<img src="/images/mydxf.png" alt="Plano técnico DXF con las entidades detectadas resaltadas." width="320" height="149" loading="lazy">
 <div class="projectBody">
 <p class="projectDate">2024-05</p>
 <h2>Extracción de datos en planos DXF</h2>

@@ -512,15 +512,15 @@ PROJECT_IMAGES = {
     "/projects/": (
         "vision-welding-thumb.jpg",
         "case-subany.png", "cleanyourphone-thumb.png", "cleanyourmail.png",
-        "propov-cs2.png", "case-docflow-es.svg", "cs2-vrs.svg",
-        "cs2ai.svg", "cs2-weapons.svg", "myhltv.png", "mydxf.png",
+        "propov-cs2.png", "case-docflow-es.svg",
+        "cs2-weapons.svg", "hltv-dark.png", "mydxf.png",
         "docucontrol.png",
     ),
     "/en/projects/": (
         "vision-welding-thumb.jpg",
         "case-subany.png", "cleanyourphone-thumb.png", "cleanyourmail.png",
-        "propov-cs2.png", "case-docflow.svg", "cs2-vrs.svg",
-        "cs2ai.svg", "cs2-weapons.svg", "myhltv.png", "mydxf.png",
+        "propov-cs2.png", "case-docflow.svg",
+        "cs2-weapons.svg", "hltv-dark.png", "mydxf.png",
         "docucontrol.png",
     ),
 }
@@ -530,7 +530,7 @@ PROJECT_FEATURED_LABEL = {"/projects/": "Trabajo principal",
 # first, then newest first.
 PROJECT_DATES = (
     "2024-11", "2026-11", "2026-10", "2026-10", "2026-09", "2026-05",
-    "2026-04", "2026-03", "2025-04", "2024-09", "2024-05",
+    "2025-04", "2024-09", "2024-05",
 )
 # Cards past the dated ones (DocuControl) carry no date at all: an
 # "Unknown date" label read as an error on the page.
@@ -559,7 +559,11 @@ PROJECT_GONE = ("https://github.com/jparedesDS/polymarket-autobetting",
                 "polymarket.png",
                 "https://github.com/jparedesDS/welding-defects-detection",
                 # subany.video 301-redirects to subany.site (2026-11).
-                "https://subany.video/")
+                "https://subany.video/",
+                # CS2 VRS Predictions and ClutchBot.ai left the page
+                # (2026-11-30); HLTV uses its dark-background thumbnail.
+                "cs2-vrs.svg", "cs2ai.svg", "myhltv.png",
+                "CS2 VRS Predictions", "ClutchBot")
 PROJECT_LEGACY = ("caseList", "caseMedia", "caseChips", "class=case",
                   "class=\"case\"")
 DEAD_OCR_REPO = "https://github.com/jparedesDS/OCR-Identification-CS2-Weapons"
@@ -591,8 +595,8 @@ def check_projects():
         rows = re.findall(
             r'<section\b[^>]*\bclass=(?:"projectRow[^"]*"|projectRow(?=[\s>]))'
             r'[\s\S]*?</section>', text)
-        if len(rows) != 12:
-            failures.append("expected 12 project rows, found %d" % len(rows))
+        if len(rows) != 10:
+            failures.append("expected 10 project rows, found %d" % len(rows))
         if rows and "projectFeatured" not in rows[0].split(">", 1)[0]:
             failures.append("the first card is not the featured one")
         if sum("projectFeatured" in r.split(">", 1)[0] for r in rows) != 1:
@@ -2738,9 +2742,8 @@ def check_ui():
     css_rules = (
         ".projectGallery{display:grid",
         ".projectRow{",
-        "grid-template-columns:minmax(0,11rem)minmax(0,1fr)",
+        "grid-template-columns:minmax(0,13rem)minmax(0,1fr)",
         ".projectRowimg{display:block",
-        "aspect-ratio:16/9",
         'content:"";position:absolute;inset:0',
         ".projectRow:has(.projectLinksa){cursor:pointer}",
         ".main.mainWide{max-width:var(--wide)}",

@@ -591,6 +591,15 @@ body {
 
 .projectGallery {
   display: grid;
+  /* Neutral black-grey cards in the spirit of the GitHub pins on the
+     repositories page: darker than the page so they stand out, with no
+     blue tint. */
+  --card: #1e1e21;
+  --card-raised: #29292d;
+  --card-line: #37383c;
+  --card-line-strong: #4d4f54;
+  --card-hover: #6b6d73;
+  --card-dim: #a0a1a8;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.8rem;
   margin: 1.5rem 0 2rem;
@@ -599,14 +608,14 @@ body {
 .projectRow {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
   gap: 1rem;
   align-items: start;
   box-sizing: border-box;
-  padding: 0.8rem;
-  border: 1px solid var(--line);
+  padding: 0.85rem;
+  border: 1px solid var(--card-line);
   border-radius: 10px;
-  background: var(--surface);
+  background: var(--card);
   transition: border-color 0.18s ease;
 }
 
@@ -618,19 +627,18 @@ body {
 
 .projectRow:has(.projectLinks a):hover,
 .projectRow:focus-within {
-  border-color: var(--accent);
+  border-color: var(--card-hover);
 }
 
+/* Each image keeps its own shape (2:1 or 16:9): no crop and no
+   letterbox bars. */
 .projectRow img {
   display: block;
   box-sizing: border-box;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: #151515;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
 }
 
 .projectDate {
@@ -638,7 +646,7 @@ body {
   font-family: var(--font-ui);
   font-size: 0.78rem;
   letter-spacing: 0.04em;
-  color: var(--accent-2);
+  color: var(--card-dim);
 }
 
 .postWrapper .projectBody h2 {
@@ -662,7 +670,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.55rem;
   padding: 0;
   list-style: none;
 }
@@ -670,11 +678,12 @@ body {
 .postWrapper .projectChips li {
   margin: 0;
   padding: 0.1rem 0.55rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--card-line);
   border-radius: 999px;
+  background: var(--card-raised);
   font-family: var(--font-ui);
   font-size: 0.75rem;
-  color: var(--accent);
+  color: var(--card-dim);
 }
 
 .projectLinks {
@@ -687,14 +696,14 @@ body {
 .projectLinks a {
   box-sizing: border-box;
   padding: 0.25rem 0.65rem;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--card-line-strong);
   border-radius: 6px;
-  background: var(--accent-wash);
-  color: var(--accent-2);
+  background: var(--card-raised);
+  color: var(--text);
   font-family: var(--font-ui);
   font-size: 0.8rem;
   text-decoration: none;
-  transition: background-color 0.18s ease, color 0.18s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 
 /* One click anywhere on the card follows its primary link; the extra
@@ -713,28 +722,29 @@ body {
 
 .projectLinks span {
   display: inline-block;
-  padding: 0.35rem 0.75rem;
-  border: 1px dashed var(--line);
+  padding: 0.25rem 0.65rem;
+  border: 1px dashed var(--card-line-strong);
   border-radius: 6px;
-  color: #9b9c9d;
+  color: var(--card-dim);
   font-family: var(--font-ui);
   font-size: 0.8rem;
 }
 
 .projectLinks a:hover {
-  background: var(--accent-wash-strong);
+  border-color: var(--card-hover);
+  background: #36363b;
   color: var(--text);
   text-decoration: none;
 }
 
-/* The main work leads the page: full width, accent frame and a larger
+/* The main work leads the page: full width, a lighter frame and a larger
    image. */
 .projectRow.projectFeatured {
   grid-column: 1 / -1;
   grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
   align-items: center;
-  border-color: var(--accent);
-  background: #2f333a;
+  border-color: var(--card-line-strong);
+  background: #232326;
 }
 
 @media (max-width: 1000px) {

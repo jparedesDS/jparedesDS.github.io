@@ -35,7 +35,7 @@ First, my main work: computer vision for industrial quality control. Then the re
 </section>
 
 <section class="projectRow">
-<img src="/images/cleanyourphone-thumb.png" alt="The CleanYourPhone interface listing the system apps that can be disabled." width="320" height="180" loading="lazy">
+<img src="/images/cleanyourphone-thumb.png" alt="The CleanYourPhone interface listing the system apps that can be disabled." width="320" height="160" loading="lazy">
 <div class="projectBody">
 <p class="projectDate">2026-10</p>
 <h2>CleanYourPhone</h2>
@@ -46,7 +46,7 @@ First, my main work: computer vision for industrial quality control. Then the re
 </section>
 
 <section class="projectRow">
-<img src="/images/cleanyourmail.png" alt="The CleanYourMail dashboard with the inbox summary and cleanup options." width="320" height="180" loading="lazy">
+<img src="/images/cleanyourmail.png" alt="The CleanYourMail dashboard with the inbox summary and cleanup options." width="320" height="160" loading="lazy">
 <div class="projectBody">
 <p class="projectDate">2026-10</p>
 <h2>CleanYourMail</h2>
@@ -57,7 +57,7 @@ First, my main work: computer vision for industrial quality control. Then the re
 </section>
 
 <section class="projectRow">
-<img src="/images/propov-cs2.png" alt="The Pro POV CS2 cover with its logo and examples of Counter-Strike 2 clips." width="320" height="180" loading="lazy">
+<img src="/images/propov-cs2.png" alt="The Pro POV CS2 cover with its logo and examples of Counter-Strike 2 clips." width="320" height="160" loading="lazy">
 <div class="projectBody">
 <p class="projectDate">2026-09</p>
 <h2>Pro POV CS2</h2>
@@ -79,29 +79,7 @@ First, my main work: computer vision for industrial quality control. Then the re
 </section>
 
 <section class="projectRow">
-<img src="/images/cs2-vrs.svg" alt="Diagram of the Counter-Strike 2 VRS ranking prediction model." width="320" height="180" loading="lazy">
-<div class="projectBody">
-<p class="projectDate">2026-04</p>
-<h2>CS2 VRS Predictions</h2>
-<p>Predictive model that estimates the Counter-Strike 2 VRS ranking of teams and tournament outcomes from their historical performance.</p>
-<ul class="projectChips"><li>Python</li><li>Machine Learning</li><li>Private</li></ul>
-<p class="projectLinks"><span>No public link</span></p>
-</div>
-</section>
-
-<section class="projectRow">
-<img src="/images/cs2ai.svg" alt="The ClutchBot.ai logo, a tactical assistant for Counter-Strike 2." width="320" height="180" loading="lazy">
-<div class="projectBody">
-<p class="projectDate">2026-03</p>
-<h2>ClutchBot.ai (CS2AI)</h2>
-<p>Conversational assistant for Counter-Strike 2 players with chat-based tactical guidance and match insights.</p>
-<ul class="projectChips"><li>TypeScript</li><li>CS2</li><li>Private</li></ul>
-<p class="projectLinks"><span>No public link</span></p>
-</div>
-</section>
-
-<section class="projectRow">
-<img src="/images/cs2-weapons.svg" alt="Illustration of the CS2 weapon detector: a rifle and a pistol inside their detection boxes." width="320" height="180" loading="lazy">
+<img src="/images/cs2-weapons.svg" alt="Illustration of the CS2 weapon detector: a rifle and a pistol inside their detection boxes." width="320" height="160" loading="lazy">
 <div class="projectBody">
 <p class="projectDate">2025-04</p>
 <h2>CS2 Weapon Detection</h2>
@@ -112,7 +90,7 @@ First, my main work: computer vision for industrial quality control. Then the re
 </section>
 
 <section class="projectRow">
-<img src="/images/myhltv.png" alt="A sample of the CS2 statistics table extracted by the HLTV scraper." width="320" height="180" loading="lazy">
+<img src="/images/hltv-dark.png" alt="The HLTV.org logo: the scraper reads its team and player statistics from HLTV." width="320" height="160" loading="lazy">
 <div class="projectBody">
 <p class="projectDate">2024-09</p>
 <h2>HLTV Team &amp; Player Stats Scraper</h2>
@@ -123,7 +101,7 @@ First, my main work: computer vision for industrial quality control. Then the re
 </section>
 
 <section class="projectRow">
-<img src="/images/mydxf.png" alt="A DXF technical drawing with the detected entities highlighted." width="320" height="180" loading="lazy">
+<img src="/images/mydxf.png" alt="A DXF technical drawing with the detected entities highlighted." width="320" height="149" loading="lazy">
 <div class="projectBody">
 <p class="projectDate">2024-05</p>
 <h2>Technical Drawing Data Extraction</h2>
