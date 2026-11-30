@@ -600,7 +600,6 @@ body {
   --card-line-strong: #4d4f54;
   --card-hover: #6b6d73;
   --card-dim: #a0a1a8;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.8rem;
   margin: 1.5rem 0 2rem;
 }
@@ -608,9 +607,9 @@ body {
 .projectRow {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
-  gap: 1rem;
-  align-items: start;
+  grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: center;
   box-sizing: border-box;
   padding: 0.85rem;
   border: 1px solid var(--card-line);
@@ -738,20 +737,10 @@ body {
   text-decoration: none;
 }
 
-/* The main work leads the page: full width, a lighter frame and a larger
-   image. */
+/* The main work leads the page with a lighter frame. */
 .projectRow.projectFeatured {
-  grid-column: 1 / -1;
-  grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
-  align-items: center;
   border-color: var(--card-line-strong);
   background: #232326;
-}
-
-@media (max-width: 1000px) {
-  .projectGallery {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 @media (max-width: 760px) {

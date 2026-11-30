@@ -2742,7 +2742,7 @@ def check_ui():
     css_rules = (
         ".projectGallery{display:grid",
         ".projectRow{",
-        "grid-template-columns:minmax(0,13rem)minmax(0,1fr)",
+        "grid-template-columns:minmax(0,18rem)minmax(0,1fr)",
         ".projectRowimg{display:block",
         'content:"";position:absolute;inset:0',
         ".projectRow:has(.projectLinksa){cursor:pointer}",
