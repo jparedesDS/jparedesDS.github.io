@@ -1106,6 +1106,8 @@ def check_contact():
             failures.append("project cards are back on the contact page")
         if not _href_present(text, "https://buymeacoffee.com/joseparedes"):
             failures.append("Buy me a coffee link missing")
+        if not _href_present(text, "https://ko-fi.com/jparedesds"):
+            failures.append("Ko-fi link missing")
 
         # Unapproved claims are scanned in the page copy only.
         lowered = main.casefold()
@@ -2844,6 +2846,11 @@ def check_ui():
                 failures.append("footer contact block missing")
             if not _href_present(text, "https://buymeacoffee.com/joseparedes"):
                 failures.append("Buy me a coffee missing from footer")
+            if not _href_present(text, "https://ko-fi.com/jparedesds"):
+                failures.append("Ko-fi missing from footer")
+            elif (text.find("https://ko-fi.com/jparedesds")
+                  > text.find("https://buymeacoffee.com/joseparedes")):
+                failures.append("Ko-fi should come before Buy me a coffee")
         checks.append(("ui footer contact " + route, failures))
 
     blog_text, _ = _parse("/en/blog/")
@@ -2852,6 +2859,8 @@ def check_ui():
         failures.append("blog social row is missing the shared icon list")
     if blog_text and "buymeacoffee.com/joseparedes" not in blog_text:
         failures.append("blog social row lacks Buy me a coffee")
+    if blog_text and "ko-fi.com/jparedesds" not in blog_text:
+        failures.append("blog social row lacks Ko-fi")
     checks.append(("ui blog socials", failures))
 
     for route in CONTACT_COPY:

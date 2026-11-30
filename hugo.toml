@@ -165,13 +165,20 @@ aria = "Kaggle Profile"
 
 [[params.social]]
 key = 7
+name = "kofi"
+url = "https://ko-fi.com/jparedesds"
+target = "_blank"
+aria = "Ko-fi"
+
+[[params.social]]
+key = 8
 name = "buymeacoffee"
 url = "https://buymeacoffee.com/joseparedes"
 target = "_blank"
 aria = "Buy me a coffee"
 
 [[params.social]]
-key = 8
+key = 9
 name = "rss"
 url = "/en/blog/index.xml"
 aria = "Blog RSS"

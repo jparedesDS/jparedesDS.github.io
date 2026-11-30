@@ -15,6 +15,9 @@ showMetadata = false
 - Kaggle: [kaggle.com/joseparedesc](https://www.kaggle.com/joseparedesc)
 - X: [x.com/xhitoCS](https://x.com/xhitoCS)
 - Instagram: [instagram.com/xhitoCS](https://www.instagram.com/xhitoCS/)
+- Ko-fi: [ko-fi.com/jparedesds](https://ko-fi.com/jparedesds)
 - Buy me a coffee: [buymeacoffee.com/joseparedes](https://buymeacoffee.com/joseparedes)
+
+Supporters on Ko-fi or Buy Me a Coffee get access to my private Hugging Face models.
 
 My CV is on the [CV](/en/cv/) page and as a [PDF](/resume.pdf). Projects are on [Projects](/en/projects/), and the code and models on [Repositories](/en/repositories/).
