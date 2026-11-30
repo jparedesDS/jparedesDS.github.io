@@ -43,7 +43,7 @@
             <p class="reposMeta">{{ len $repos }} {{ i18n "repos_count" }}</p>
             <div class="repoGrid" id="repoGrid">
               {{- range $i, $repo := $repos }}
-              <a class="repoCard{{ if ge $i 10 }} repoExtra{{ end }}" href="{{ $repo.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $repo.full_name }}">
+              <a class="repoCard{{ if ge $i 9 }} repoExtra{{ end }}" href="{{ $repo.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $repo.full_name }}">
                 <img src="https://github-stats-extended.vercel.app/api/pin/?username=jparedesDS&amp;repo={{ $repo.name }}&amp;theme=dark&amp;show_owner=true&amp;description_lines_count=4" alt="{{ $repo.full_name }}" width="400" height="150" loading="lazy" decoding="async">
               </a>
               {{- end }}
@@ -56,7 +56,7 @@
             <p class="reposMeta">{{ len $data.models }} {{ i18n "repos_models" }} · {{ i18n "repos_hf_intro" }}</p>
             <div class="repoGrid modelGrid" id="modelGrid">
               {{- range $i, $model := sort $data.models "likes" "desc" }}
-              <a class="modelCard{{ if ge $i 10 }} modelExtra{{ end }}" href="{{ $model.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $model.id }} on Hugging Face">
+              <a class="modelCard{{ if ge $i 9 }} modelExtra{{ end }}" href="{{ $model.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $model.id }} on Hugging Face">
                 {{ partial "model-pin.html" $model }}
               </a>
               {{- end }}

@@ -591,18 +591,19 @@ body {
 
 .projectGallery {
   display: grid;
-  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
   margin: 1.5rem 0 2rem;
 }
 
 .projectRow {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
-  gap: 1.5rem;
-  align-items: center;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
   box-sizing: border-box;
-  padding: 1rem;
+  padding: 0.8rem;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--surface);
@@ -643,7 +644,7 @@ body {
 .postWrapper .projectBody h2 {
   margin: 0 0 0.4rem;
   font-family: var(--font-ui);
-  font-size: 1.15rem;
+  font-size: 1rem;
   letter-spacing: -0.01em;
   color: var(--text);
 }
@@ -651,23 +652,24 @@ body {
 .projectBody p {
   /* Keep descriptions under ~80 characters per line on wide screens. */
   max-width: 44rem;
-  margin: 0 0 0.6rem;
-  line-height: 1.55;
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
   color: var(--text-2);
 }
 
 .projectChips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0 0 0.6rem;
+  gap: 0.35rem;
+  margin: 0 0 0.5rem;
   padding: 0;
   list-style: none;
 }
 
 .postWrapper .projectChips li {
   margin: 0;
-  padding: 0.2rem 0.65rem;
+  padding: 0.1rem 0.55rem;
   border: 1px solid var(--line);
   border-radius: 999px;
   font-family: var(--font-ui);
@@ -678,13 +680,13 @@ body {
 .projectLinks {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.4rem;
   margin: 0;
 }
 
 .projectLinks a {
   box-sizing: border-box;
-  padding: 0.35rem 0.75rem;
+  padding: 0.25rem 0.65rem;
   border: 1px solid var(--accent);
   border-radius: 6px;
   background: var(--accent-wash);
@@ -725,11 +727,20 @@ body {
   text-decoration: none;
 }
 
-/* The main work leads the page: accent frame and a larger image. */
+/* The main work leads the page: full width, accent frame and a larger
+   image. */
 .projectRow.projectFeatured {
-  grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+  align-items: center;
   border-color: var(--accent);
   background: #2f333a;
+}
+
+@media (max-width: 1000px) {
+  .projectGallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 760px) {
@@ -786,22 +797,18 @@ body {
   margin: 2rem 0;
 }
 
+/* GitHub and Hugging Face stacked, three cards per row: the pin SVGs are
+   400 px wide, so each card shows close to its native size instead of
+   stretching across half the page. */
 .reposColumns {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2rem;
-  align-items: start;
-}
-
-.reposColumns .repoGrid,
-.reposColumns .modelGrid {
-  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
 }
 
 .repoGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 0.8rem;
 }
 
 .repoGridProfile {
@@ -871,10 +878,6 @@ body {
   aspect-ratio: auto;
 }
 
-.modelGrid {
-  grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));
-}
-
 /* Hugging Face cards reuse the exact same pin template as the GitHub
    cards: same 400x150 SVG, frame, fonts and colours. The only visual
    difference is a heart (likes) in place of the star. */
@@ -902,13 +905,6 @@ body {
 .modelPin .mp-icon {
   fill: #79ff97;
   display: block;
-}
-
-@media (max-width: 768px) {
-  .reposColumns {
-    grid-template-columns: 1fr;
-    gap: 1.2rem;
-  }
 }
 
 /* ------------------------------------------------------------------- CV */

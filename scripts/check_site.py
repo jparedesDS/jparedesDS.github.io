@@ -2686,22 +2686,22 @@ def check_repos():
                          r"\.modelGrid\.expanded\s+\.modelExtra\s*\{\s*"
                          r"display:\s*block", page_css):
             failures.append("expanded repo cards do not become visible")
-        if len(re.findall(r'class="repoCard repoExtra"', text)) != max(0, len(repos) - 10):
+        if len(re.findall(r'class="repoCard repoExtra"', text)) != max(0, len(repos) - 9):
             failures.append("wrong number of collapsed repo cards")
-        if len(re.findall(r'class="modelCard modelExtra"', text)) != max(0, len(models) - 10):
+        if len(re.findall(r'class="modelCard modelExtra"', text)) != max(0, len(models) - 9):
             failures.append("wrong number of collapsed model cards")
         card_hrefs = [m.group(1).strip('"') for m in re.finditer(
             r'class=repoCard[^>]*?href=([^ >]+)', text)]
-        # The first card is the GitHub profile, then the top 10 by stars.
+        # The first card is the GitHub profile, then the top 9 by stars.
         expected = ["https://github.com/" + data["github_user"]] + [
             r["url"] for r in sorted(
-                repos, key=lambda x: (x["archived"], -x["stars"]))[:10]]
+                repos, key=lambda x: (x["archived"], -x["stars"]))[:9]]
         if card_hrefs[:len(expected)] != expected:
             failures.append("GitHub cards are not active-first by stars")
         model_hrefs = [m.group(1).strip('"') for m in re.finditer(
             r'class=modelCard[^>]*?href=([^ >]+)', text)]
         expected_models = [m["url"] for m in sorted(
-            models, key=lambda x: -x["likes"])[:10]]
+            models, key=lambda x: -x["likes"])[:9]]
         if model_hrefs[:len(expected_models)] != expected_models:
             failures.append("Hugging Face cards are not sorted by likes")
         checks.append(("repos " + route, failures))
@@ -2738,7 +2738,7 @@ def check_ui():
     css_rules = (
         ".projectGallery{display:grid",
         ".projectRow{",
-        "grid-template-columns:minmax(0,20rem)minmax(0,1fr)",
+        "grid-template-columns:minmax(0,11rem)minmax(0,1fr)",
         ".projectRowimg{display:block",
         "aspect-ratio:16/9",
         'content:"";position:absolute;inset:0',
