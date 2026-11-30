@@ -1,5 +1,6 @@
 +++
 title = "FAQ"
+metaDescription = "About the blog by Jose Paredes: who writes it, what it covers, reusing the code, how to get in touch and how the Spanish and English versions work."
 date = 2026-11-11
 url = "/en/blog/faq/"
 layout = "blogpage"
@@ -29,5 +30,5 @@ me on [GitHub](https://github.com/jparedesDS) and
 
 ## Why are some posts in Spanish?
 
-English is the default. Posts that exist in both languages include an EN/ES switch at the
-top, and the chosen language is kept in the URL (`?lang=es`), so either version can be shared.
+Most posts exist in both languages and include an EN/ES switch at the top. They open in
+Spanish; choosing English adds `?lang=en` to the URL, so either version can be shared.

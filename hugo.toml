@@ -37,6 +37,19 @@ defaultContentLanguageInSubdir = false
 [module]
   [module.hugoVersion]
     min = "0.158.0"
+  # Post images stay in static/images (served as they are), and are also
+  # mounted into assets/images so the image render hook can read their
+  # size and publish WebP copies. A custom mount replaces the default one
+  # of its target, so assets and static are listed explicitly too.
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "static/images"
+    target = "assets/images"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
 
 [markup]
   [markup.goldmark]

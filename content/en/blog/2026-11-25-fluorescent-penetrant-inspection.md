@@ -12,6 +12,7 @@ summary_es: "Un detector YOLO11l entrenado para encontrar indicaciones de penetr
 readTime: 9
 tags: [computer-vision, yolo, ndt, penetrant-testing, defect-detection, fluorescent, object-detection, inspeccion]
 slug: "fluorescent-penetrant-inspection"
+images: ["/images/penetrant-val-labels.jpg"]
 ---
 
 {{< lang-panel en >}}

@@ -12,6 +12,7 @@ summary_es: "Diecinueve armas de Counter-Strike 2, un detector YOLO12m y unas ci
 readTime: 8
 tags: [computer-vision, yolo, yolo12, cs2, esports, object-detection, evaluation, evaluacion]
 slug: "cs2-weapon-detection"
+images: ["/images/cs2-weapons-pred.jpg"]
 ---
 
 {{< lang-panel en >}}

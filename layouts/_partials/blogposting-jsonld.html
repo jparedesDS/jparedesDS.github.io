@@ -1,0 +1,32 @@
+{{- /* BlogPosting structured data for blog articles (SEO). Bilingual
+       articles describe themselves in Spanish, the language they render
+       first, exactly like their <title>, meta description and og tags.
+       image: the post's own front matter `images`, else the social card. */ -}}
+{{- $bilingual := and .Params.title_es (.HasShortcode "lang-panel") }}
+{{- $headline := .Title }}
+{{- $description := .Description | default .Site.Params.sitedescription }}
+{{- if $bilingual }}
+{{- $headline = .Params.title_es }}
+{{- with .Params.description_es }}{{ $description = . }}{{ end }}
+{{- end }}
+{{- $modified := .Date }}
+{{- if .Lastmod.After .Date }}{{ $modified = .Lastmod }}{{ end }}
+{{- $images := slice }}
+{{- range .Params.images }}{{ $images = $images | append (. | absURL) }}{{ end }}
+{{- if not $images }}{{ $images = slice ("og-image.png" | absURL) }}{{ end }}
+{{- $author := dict "@type" "Person" "name" .Site.Params.author.name "url" ("/" | absURL) }}
+{{- $data := dict
+  "@context" "https://schema.org"
+  "@type" "BlogPosting"
+  "headline" $headline
+  "description" $description
+  "url" .Permalink
+  "mainEntityOfPage" .Permalink
+  "datePublished" (.Date.Format "2006-01-02T15:04:05-07:00")
+  "dateModified" ($modified.Format "2006-01-02T15:04:05-07:00")
+  "inLanguage" (cond $bilingual "es" "en")
+  "image" $images
+  "author" $author
+  "keywords" (delimit (.Params.tags | default slice) ", ")
+}}
+<script type="application/ld+json">{{ $data | jsonify | safeJS }}</script>

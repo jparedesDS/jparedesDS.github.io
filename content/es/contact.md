@@ -1,5 +1,6 @@
 +++
 title = "Contacto"
+metaDescription = "Contacta con Jose Paredes, ingeniero de Computer Vision y ML en Madrid: email, LinkedIn, GitHub y Hugging Face. Abierto a proyectos de IA."
 translationKey = "contact"
 user = "contacto"
 showMetadata = false

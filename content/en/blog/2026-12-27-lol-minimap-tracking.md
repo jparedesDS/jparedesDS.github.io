@@ -12,6 +12,7 @@ summary_es: "El último artículo del zoo de modelos del año: un detector de 16
 readTime: 6
 tags: [computer-vision, yolo, yolo11, league-of-legends, esports, object-detection, tracking]
 slug: "lol-minimap-tracking"
+images: ["/images/lol-minimap-pred.jpg"]
 ---
 
 {{< lang-panel en >}}

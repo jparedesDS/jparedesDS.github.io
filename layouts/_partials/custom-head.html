@@ -8,22 +8,29 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#292a2d">
-{{- if eq .Params.layout "blogsearch" }}
-<meta name="robots" content="noindex">
+{{- /* noindex: the blog search, plus every page that sets params.noindex
+       (the archive, the tag index and, by cascade, each tag page: thin
+       listings of the same posts). They are also left out of the
+       sitemap, and `follow` keeps their links crawlable. */ -}}
+{{- if or (eq .Params.layout "blogsearch") .Params.noindex }}
+<meta name="robots" content="noindex, follow">
 {{- end }}
 {{- /* Complete OG/Twitter object on every page (final review). Blog
-       articles keep the article block below (with the ?lang=en
-       alternates and the ids the in-article language switch updates);
+       articles keep the article block below (with the ids the
+       in-article language switch updates);
        every other page gets the website block. The image tags are
        shared, and the twitter card/title/description for non-articles
        closes the set, so each page carries every tag exactly once. */ -}}
 {{- $isArticle := and .IsPage (eq .Section "blog") }}
 {{- $ogTitle := .Title }}
-{{- $ogDesc := .Description | default .Site.Params.sitedescription }}
+{{- $ogDesc := .Description | default .Params.metaDescription | default .Site.Params.sitedescription }}
 {{- if .IsHome }}{{ $ogTitle = i18n "home_title" }}{{ end }}
 {{- /* Bilingual articles show Spanish first (the in-article switch
        defaults to ES and drops ?lang for it), so every machine-readable
-       signal says the same: ES on the bare URL, EN on ?lang=en. */ -}}
+       signal says the same: the page is Spanish. No hreflang: both
+       languages share one canonical URL, and an hreflang pointing at
+       ?lang=en (whose canonical is the bare URL) is ignored by search
+       engines as conflicting. */ -}}
 {{- $bilingual := and $isArticle .Params.title_es (.HasShortcode "lang-panel") }}
 {{- if $bilingual }}
 {{- $ogTitle = .Params.title_es }}
@@ -38,14 +45,12 @@
 <meta property="og:locale" id="og-locale" content="{{ if $bilingual }}es_ES{{ else }}en_US{{ end }}">
 {{- if $bilingual }}
 <meta property="og:locale:alternate" id="og-locale-alternate" content="en_US">
-<link rel="alternate" hreflang="es" href="{{ $.Permalink }}">
-<link rel="alternate" hreflang="en" href="{{ $.Permalink }}?lang=en">
-<link rel="alternate" hreflang="x-default" href="{{ $.Permalink }}">
 {{- end }}
 <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" id="twitter-title" content="{{ $ogTitle }}">
 <meta name="twitter:description" id="twitter-description" content="{{ $ogDesc }}">
+{{ partial "blogposting-jsonld.html" . }}
 {{- else }}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ .Site.Title }}">
@@ -68,10 +73,9 @@
 <meta name="twitter:description" content="{{ $ogDesc }}">
 {{- end }}
 {{- /* Reciprocal hreflang for the bilingual site pages. Blog pages are
-       excluded (the blog lives under /en/blog/): the article block above
-       already emits its own ?lang=en alternates, and a second
-       hreflang="en" from this loop would contradict them. x-default
-       points at the Spanish (default) version. */ -}}
+       excluded: the blog lives only under /en/blog/, so they have no
+       translation to point at. x-default points at the Spanish (default)
+       version. */ -}}
 {{- if not (or (hasPrefix .RelPermalink "/blog") (hasPrefix .RelPermalink "/en/blog")) }}
 {{- $default := "" }}
 {{- range .AllTranslations }}

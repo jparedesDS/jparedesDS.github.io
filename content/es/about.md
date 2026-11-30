@@ -1,5 +1,6 @@
 +++
 title = "Sobre mí"
+metaDescription = "Jose Paredes, ingeniero de Computer Vision y ML en Madrid: visión artificial para inspección industrial en EIPSA y productos de IA local-first."
 translationKey = "about"
 user = "sobre-mi"
 showMetadata = false

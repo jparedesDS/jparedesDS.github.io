@@ -1,0 +1,33 @@
+{{- /* Markdown images. Post images live in static/images and are mounted
+       into assets/images (hugo.toml), so this hook can give them their
+       intrinsic width/height (no layout shift), lazy loading (the hidden
+       language panel never downloads its copy) and WebP versions sized
+       for the 46rem column. The original JPEG/PNG stays the fallback.
+       Any other image renders as a plain lazy <img>. */ -}}
+{{- $src := .Destination -}}
+{{- $alt := .PlainText -}}
+{{- $img := false -}}
+{{- if and (hasPrefix $src "/images/") (not (strings.Contains $src "?")) -}}
+  {{- with resources.Get (strings.TrimPrefix "/" $src) -}}
+    {{- if in (slice "jpeg" "png") .MediaType.SubType -}}{{ $img = . }}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if $img -}}
+  {{- /* Charts (PNG) go lossless: sharp text, and still smaller than the
+         original PNG at every width. Photos (JPEG) use lossy q80. */ -}}
+  {{- $opts := "webp q80 photo" -}}
+  {{- if eq $img.MediaType.SubType "png" }}{{ $opts = "webp lossless" }}{{ end -}}
+  {{- $srcset := slice -}}
+  {{- range slice 480 800 -}}
+    {{- if lt . $img.Width -}}
+      {{- $r := $img.Resize (printf "%dx %s" . $opts) -}}
+      {{- $srcset = $srcset | append (printf "%s %dw" $r.RelPermalink .) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $max := cond (gt $img.Width 1200) 1200 $img.Width -}}
+  {{- $full := $img.Resize (printf "%dx %s" $max $opts) -}}
+  {{- $srcset = $srcset | append (printf "%s %dw" $full.RelPermalink $max) -}}
+<picture><source type="image/webp" srcset="{{ delimit $srcset ", " }}" sizes="(max-width: 48rem) 100vw, 46rem"><img src="{{ $src }}" alt="{{ $alt }}" width="{{ $img.Width }}" height="{{ $img.Height }}" loading="lazy" decoding="async"{{ with .Title }} title="{{ . }}"{{ end }}></picture>
+{{- else -}}
+<img src="{{ $src }}" alt="{{ $alt }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- end -}}

@@ -1,5 +1,6 @@
 +++
 title = "Projects"
+metaDescription = "Projects by Jose Paredes: YOLO detectors for weld and penetrant inspection, subany.site, CleanYourMail, CleanYourPhone, Pro POV CS2 and DocFlow."
 translationKey = "projects"
 user = "projects"
 showMetadata = false

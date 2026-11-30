@@ -12,6 +12,7 @@ summary_es: "Una costura, una pieza, porosidad y una clase genérica Defect: cua
 readTime: 10
 tags: [computer-vision, yolo, welding, object-detection, defect-detection, ndt, soldadura, deteccion-de-defectos]
 slug: "welding-defects-detection"
+images: ["/images/welding-pred.jpg"]
 ---
 
 {{< lang-panel en >}}

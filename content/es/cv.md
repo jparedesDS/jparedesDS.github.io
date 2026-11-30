@@ -1,5 +1,6 @@
 +++
 title = "CV"
+metaDescription = "CV de Jose Paredes Colmenarejo, ingeniero de Computer Vision y ML: experiencia en EIPSA, formación, habilidades, proyectos y premios. Descarga en PDF."
 translationKey = "cv"
 layout = "cv"
 user = "cv"

@@ -1,5 +1,6 @@
 +++
 title = "About"
+metaDescription = "Jose Paredes, Computer Vision & ML Engineer in Madrid: industrial inspection models at EIPSA, local-first AI products and the stack behind them."
 date = 2026-11-11
 translationKey = "about"
 user = "about"

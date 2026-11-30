@@ -1,5 +1,6 @@
 +++
 title = "Privacy"
+metaDescription = "Privacy at jparedesds.com: what is collected when you visit, Google Analytics only with your consent, and how to opt out."
 translationKey = "privacy"
 user = "privacy"
 showMetadata = false

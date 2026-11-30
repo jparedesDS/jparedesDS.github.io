@@ -30,3 +30,16 @@
   ]
 }
 </script>
+{{- /* WebSite structured data on the root home only (SEO): it is what
+       search engines read for the site name shown in results. */ -}}
+{{- if eq .RelPermalink "/" }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Jose Paredes",
+  "alternateName": ["jparedesDS", "jparedesds.com"],
+  "url": "{{ .Permalink }}"
+}
+</script>
+{{- end }}

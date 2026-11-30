@@ -1,5 +1,6 @@
 +++
 title = "Privacidad"
+metaDescription = "Privacidad en jparedesds.com: qué datos se recogen al visitar el sitio, Google Analytics solo con tu consentimiento y cómo rechazarlo."
 translationKey = "privacy"
 user = "privacidad"
 showMetadata = false

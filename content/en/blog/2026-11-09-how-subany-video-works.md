@@ -12,6 +12,7 @@ summary_es: "subany.site empezó como un experimento pequeño con una promesa de
 readTime: 14
 tags: [subany, hls, whisper, onnx, webgpu, translation, traduccion]
 slug: "how-subany-video-works"
+images: ["/images/case-subany.png"]
 ---
 
 {{< lang-panel en >}}

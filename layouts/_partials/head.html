@@ -2,8 +2,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{- /* Override of the theme's head.html: identical, except that bilingual
        blog articles describe themselves in Spanish, the language they
-       render first (see custom-head.html). */ -}}
-{{- $description := .Description | default .Site.Params.sitedescription }}
+       render first (see custom-head.html). Site pages set their SEO
+       description as `metaDescription`, not `description`: the theme's
+       single.html would also print `description` under the h1. */ -}}
+{{- $description := .Description | default .Params.metaDescription | default .Site.Params.sitedescription }}
 {{- if and .IsPage (eq .Section "blog") .Params.title_es (.HasShortcode "lang-panel") }}
 {{- with .Params.description_es }}{{ $description = . }}{{ end }}
 {{- end }}

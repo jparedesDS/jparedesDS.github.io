@@ -853,15 +853,61 @@ POSITIONING_INTROS = {
     "/en/blog/faq/": "a computer vision and ML engineer in Madrid",
 }
 # Pages that inherit the global sitedescription (no description of
-# their own in front matter), mapped to the language they must use.
+# their own in front matter), mapped to the language they must use:
+# the two home pages, plus the noindex listings (SEO: indexable pages
+# each carry their own description, see PAGE_DESCRIPTIONS).
 DESCRIPTION_ROUTES = {
-    "/": "es", "/about/": "es", "/projects/": "es", "/contact/": "es",
-    "/privacy/": "es", "/repositories/": "es", "/cv/": "es",
-    "/en/": "en", "/en/about/": "en", "/en/projects/": "en",
-    "/en/contact/": "en", "/en/privacy/": "en",
-    "/en/blog/": "en", "/en/blog/search/": "en",
+    "/": "es", "/en/": "en",
+    "/en/blog/search/": "en",
     "/en/blog/tags/": "en", "/en/blog/tags/hls/": "en",
-    "/en/blog/archives/": "en", "/en/blog/faq/": "en",
+    "/en/blog/archives/": "en",
+}
+# SEO: every other indexable page has its own meta description, verbatim
+# from its front matter (articles use their description_es, checked
+# through the BlogPosting JSON-LD in check_seo).
+PAGE_DESCRIPTIONS = {
+    "/about/": ("Jose Paredes, ingeniero de Computer Vision y ML en Madrid: "
+                "visión artificial para inspección industrial en EIPSA y "
+                "productos de IA local-first."),
+    "/projects/": ("Proyectos de Jose Paredes: detectores YOLO para "
+                   "inspección de soldadura y penetrantes, subany.site, "
+                   "CleanYourMail, CleanYourPhone, Pro POV CS2 y DocFlow."),
+    "/repositories/": ("Todos los repositorios públicos de GitHub y los "
+                       "modelos de visión artificial en Hugging Face de "
+                       "Jose Paredes, en un solo lugar."),
+    "/contact/": ("Contacta con Jose Paredes, ingeniero de Computer Vision "
+                  "y ML en Madrid: email, LinkedIn, GitHub y Hugging Face. "
+                  "Abierto a proyectos de IA."),
+    "/cv/": ("CV de Jose Paredes Colmenarejo, ingeniero de Computer Vision "
+             "y ML: experiencia en EIPSA, formación, habilidades, proyectos "
+             "y premios. Descarga en PDF."),
+    "/privacy/": ("Privacidad en jparedesds.com: qué datos se recogen al "
+                  "visitar el sitio, Google Analytics solo con tu "
+                  "consentimiento y cómo rechazarlo."),
+    "/en/about/": ("Jose Paredes, Computer Vision & ML Engineer in Madrid: "
+                   "industrial inspection models at EIPSA, local-first AI "
+                   "products and the stack behind them."),
+    "/en/projects/": ("Projects by Jose Paredes: YOLO detectors for weld and "
+                      "penetrant inspection, subany.site, CleanYourMail, "
+                      "CleanYourPhone, Pro POV CS2 and DocFlow."),
+    "/en/repositories/": ("Every public GitHub repository and computer "
+                          "vision model on Hugging Face by Jose Paredes, in "
+                          "one place."),
+    "/en/contact/": ("Contact Jose Paredes, Computer Vision & ML Engineer in "
+                     "Madrid, by email, LinkedIn, GitHub or Hugging Face. "
+                     "Open to AI and computer vision work."),
+    "/en/cv/": ("CV of Jose Paredes Colmenarejo, Computer Vision & ML "
+                "Engineer: experience at EIPSA, education, skills, projects "
+                "and awards. PDF download."),
+    "/en/privacy/": ("Privacy at jparedesds.com: what is collected when you "
+                     "visit, Google Analytics only with your consent, and "
+                     "how to opt out."),
+    "/en/blog/": ("Blog by Jose Paredes on computer vision, ML and data: "
+                  "YOLO for industrial inspection, esports analytics and "
+                  "local-first AI, in Spanish and English."),
+    "/en/blog/faq/": ("About the blog by Jose Paredes: who writes it, what "
+                      "it covers, reusing the code, how to get in touch and "
+                      "how the Spanish and English versions work."),
 }
 
 
@@ -1168,6 +1214,15 @@ def _jsonld_scripts(text):
         text)
 
 
+def _jsonld_type(script):
+    """The @type of one ld+json block, or None if it is not a JSON object."""
+    try:
+        data = json.loads(script)
+    except json.JSONDecodeError:
+        return None
+    return data.get("@type") if isinstance(data, dict) else None
+
+
 def check_sharing():
     """Task 7 social-card / JSON-LD assertions: (label, failures) pairs."""
     checks = []
@@ -1303,9 +1358,12 @@ def check_sharing():
             if alternates:
                 failures.append("og:locale:alternate off an article")
 
-        # Person JSON-LD belongs to the home pages only.
-        if route not in HOME_TITLES and _jsonld_scripts(text):
-            failures.append("JSON-LD present off the home page")
+        # Person JSON-LD belongs to the home pages only; articles carry
+        # their own BlogPosting (checked in check_seo). Nothing else has
+        # structured data.
+        if (route not in HOME_TITLES and route not in ARTICLE_ROUTES
+                and _jsonld_scripts(text)):
+            failures.append("JSON-LD present off the home page and articles")
         checks.append(("sharing " + route, failures))
 
     # The card assets ship: SVG source at 1200x630 in the Nightfall
@@ -1346,8 +1404,9 @@ def check_sharing():
                 failures.append("title is %r, want %r" % (got, want))
         checks.append(("home title " + route, failures))
 
-    # Person JSON-LD on both home pages: valid JSON, one script, the
-    # plan's facts only.
+    # Person JSON-LD on both home pages: valid JSON, one Person script,
+    # the plan's facts only. The root home also carries the WebSite
+    # script (SEO, checked in check_seo) and nothing else.
     for route, job_title in PERSON_JOBTITLES.items():
         failures = []
         text, _ = _parse(route)
@@ -1355,12 +1414,18 @@ def check_sharing():
             checks.append(("person jsonld " + route, ["missing page"]))
             continue
         scripts = _jsonld_scripts(text)
-        if len(scripts) != 1:
-            failures.append("expected 1 ld+json script, found %d"
-                            % len(scripts))
+        types = [_jsonld_type(script) for script in scripts]
+        want_types = ["Person", "WebSite"] if route == "/" else ["Person"]
+        if sorted(types, key=str) != want_types:
+            failures.append("ld+json types are %r, want %r"
+                            % (types, want_types))
+        persons = [s for s, t in zip(scripts, types) if t == "Person"]
+        if len(persons) != 1:
+            failures.append("expected 1 Person ld+json script, found %d"
+                            % len(persons))
         else:
             try:
-                data = json.loads(scripts[0])
+                data = json.loads(persons[0])
             except json.JSONDecodeError as exc:
                 failures.append("invalid JSON: %s" % exc)
                 data = {}
@@ -1420,6 +1485,265 @@ def check_sharing():
                 failures.append("alumniOf entries must be "
                                 "{@type: EducationalOrganization, name}")
         checks.append(("person jsonld " + route, failures))
+
+    return checks
+
+
+# SEO (2026-11-30 audit). Thin listings (search, archive, the tag index
+# and every tag page) are noindex and out of the sitemap; every other
+# rebuilt page is indexable, listed in the sitemap and carries its own
+# meta description. Articles carry BlogPosting JSON-LD and no hreflang
+# (both languages share one canonical URL); the root home carries the
+# WebSite JSON-LD. Post images are sized, lazy and served as WebP, and
+# every web font sets font-display.
+NOINDEX_ROUTES = {"/en/blog/search/", "/en/blog/tags/",
+                  "/en/blog/tags/hls/", "/en/blog/archives/"}
+INDEXED_ROUTES = [r for r in SHARING_ROUTES if r not in NOINDEX_ROUTES]
+# BlogPosting image per article (front matter `images`); articles left
+# out fall back to the social card.
+ARTICLE_IMAGES = {
+    "/en/blog/2026/11/09/how-subany-video-works/": "/images/case-subany.png",
+    "/en/blog/2026/11/23/welding-defects-detection/":
+        "/images/welding-pred.jpg",
+    "/en/blog/2026/11/25/fluorescent-penetrant-inspection/":
+        "/images/penetrant-val-labels.jpg",
+    "/en/blog/2026/11/29/cs2-weapon-detection/": "/images/cs2-weapons-pred.jpg",
+    "/en/blog/2026/12/27/lol-minimap-tracking/": "/images/lol-minimap-pred.jpg",
+}
+
+
+def _sitemap_locs():
+    """Every <loc> of the per-language sitemaps, as site routes."""
+    locs = set()
+    for lang in ("es", "en"):
+        path = ROOT / "dist" / lang / "sitemap.xml"
+        if path.is_file():
+            text = path.read_text(encoding="utf-8")
+            locs.update(_norm(loc) for loc in
+                        re.findall(r"<loc>([^<]+)</loc>", text))
+    return locs
+
+
+def _noindex(text):
+    return any("noindex" in value
+               for value in _meta_values(text, "name", "robots"))
+
+
+def _check_blogposting(route, text):
+    """Failures for an article's BlogPosting JSON-LD and hreflang."""
+    failures = []
+    scripts = _jsonld_scripts(text)
+    if len(scripts) != 1:
+        return ["expected 1 ld+json script, found %d" % len(scripts)]
+    try:
+        data = json.loads(scripts[0])
+    except json.JSONDecodeError as exc:
+        return ["invalid JSON: %s" % exc]
+    if not isinstance(data, dict):
+        return ["JSON-LD is %s, want an object" % type(data).__name__]
+    descriptions = _meta_values(text, "name", "description")
+    want_image = BASE_URL + ARTICLE_IMAGES.get(route, "/og-image.png")
+    expected = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": OG_TITLES[route],
+        "description": unescape(descriptions[0]) if descriptions else None,
+        "url": BASE_URL + route,
+        "mainEntityOfPage": BASE_URL + route,
+        "inLanguage": "es",
+        "image": [want_image],
+        "author": {"@type": "Person", "name": "Jose Paredes",
+                   "url": BASE_URL + "/"},
+    }
+    for key, want in expected.items():
+        if data.get(key) != want:
+            failures.append("%s is %r, want %r" % (key, data.get(key), want))
+    if not page(want_image[len(BASE_URL):]).is_file():
+        failures.append("image %s is not in dist" % want_image)
+    day = "-".join(re.search(r"/(\d{4})/(\d{2})/(\d{2})/", route).groups())
+    published = str(data.get("datePublished", ""))
+    modified = str(data.get("dateModified", ""))
+    if not published.startswith(day):
+        failures.append("datePublished %r is not the route date %s"
+                        % (published, day))
+    try:
+        from datetime import datetime
+        if datetime.fromisoformat(modified) < datetime.fromisoformat(published):
+            failures.append("dateModified %r before datePublished %r"
+                            % (modified, published))
+    except ValueError:
+        failures.append("dates are not ISO 8601: %r, %r"
+                        % (published, modified))
+    if not data.get("keywords"):
+        failures.append("keywords missing")
+    # One URL for both languages: no hreflang alternates at all (an
+    # hreflang to ?lang=en, canonicalised to the bare URL, conflicts).
+    for tag in re.findall(r"<link\b[^>]*>", text):
+        if _attr(tag, "hreflang"):
+            failures.append("hreflang alternate on an article: %s" % tag)
+    return failures
+
+
+def _check_post_images(text):
+    """Failures for the content images of one article."""
+    failures = []
+    match = re.search(r'<div class="?post-content[\s\S]*?</article>', text)
+    if match is None:
+        return ["no post content"]
+    content = match.group(0)
+    for tag in re.findall(r"<img\b[^>]*>", content):
+        src = _attr(tag, "src") or ""
+        for name, want in (("loading", "lazy"), ("decoding", "async")):
+            if _attr(tag, name) != want:
+                failures.append("%s: %s is %r, want %r"
+                                % (src, name, _attr(tag, name), want))
+        if not (_attr(tag, "width") or "").isdigit() or \
+                not (_attr(tag, "height") or "").isdigit():
+            failures.append("%s: no intrinsic width/height" % src)
+    pictures = re.findall(r"<picture>([\s\S]*?)</picture>", content)
+    local = [src for src in (_attr(tag, "src") or "" for tag in
+                             re.findall(r"<img\b[^>]*>", content))
+             if src.startswith("/images/") and src.endswith((".jpg", ".png"))]
+    if len(pictures) != len(local):
+        failures.append("%d local JPEG/PNG images but %d <picture> blocks"
+                        % (len(local), len(pictures)))
+    for block in pictures:
+        source = re.search(r"<source\b[^>]*>", block)
+        img = re.search(r"<img\b[^>]*>", block)
+        if source is None or img is None:
+            failures.append("<picture> without <source> or <img>")
+            continue
+        original = page(_attr(img.group(0), "src") or "")
+        if _attr(source.group(0), "type") != "image/webp":
+            failures.append("%s: <source> is not image/webp" % original.name)
+        for candidate in (_attr(source.group(0), "srcset") or "").split(","):
+            url = candidate.strip().split(" ")[0]
+            webp = page(url)
+            if not url.endswith(".webp") or not webp.is_file():
+                failures.append("WebP candidate %r missing" % url)
+            elif (original.is_file()
+                    and webp.stat().st_size >= original.stat().st_size):
+                failures.append("%s is not smaller than %s"
+                                % (webp.name, original.name))
+    return failures
+
+
+def check_seo():
+    """SEO audit assertions: (label, failures) pairs."""
+    checks = []
+
+    # robots.txt allows everything and points at the sitemap index,
+    # which lists both language sitemaps.
+    failures = []
+    robots = ROOT / "dist" / "robots.txt"
+    text = robots.read_text(encoding="utf-8") if robots.is_file() else ""
+    if "Allow: /" not in text:
+        failures.append("robots.txt does not allow /")
+    if "Sitemap: %s/sitemap.xml" % BASE_URL not in text:
+        failures.append("robots.txt does not point at the sitemap index")
+    index = page("/sitemap.xml")
+    index_text = index.read_text(encoding="utf-8") if index.is_file() else ""
+    for lang in ("es", "en"):
+        if "%s/%s/sitemap.xml" % (BASE_URL, lang) not in index_text:
+            failures.append("sitemap index lacks the %s sitemap" % lang)
+    checks.append(("robots.txt and sitemap index", failures))
+
+    locs = _sitemap_locs()
+    for route in INDEXED_ROUTES:
+        failures = []
+        text, _ = _parse(route)
+        if text is None:
+            failures.append("missing page")
+        else:
+            if _noindex(text):
+                failures.append("noindex on an indexable page")
+            if route not in locs:
+                failures.append("not in the sitemap")
+        checks.append(("indexable " + route, failures))
+
+    tag_pages = sorted((ROOT / "dist" / "en" / "blog" / "tags")
+                       .glob("*/index.html"))
+    for route in sorted(NOINDEX_ROUTES):
+        failures = []
+        text, _ = _parse(route)
+        if text is None:
+            failures.append("missing page")
+        elif not _noindex(text):
+            failures.append("no noindex robots meta")
+        if route in locs:
+            failures.append("listed in the sitemap")
+        checks.append(("noindex " + route, failures))
+    failures = []
+    if not tag_pages:
+        failures.append("no tag pages built")
+    for path in tag_pages:
+        if not _noindex(path.read_text(encoding="utf-8")):
+            failures.append("%s lacks noindex" % path.parent.name)
+    failures += ["%s listed in the sitemap" % loc for loc in sorted(locs)
+                 if loc.startswith("/en/blog/tags/")]
+    checks.append(("noindex on every tag page (%d)" % len(tag_pages),
+                   failures))
+
+    # Own descriptions, verbatim, and no two indexable pages share one.
+    seen = {}
+    for route in INDEXED_ROUTES:
+        text, _ = _parse(route)
+        if text is None:
+            continue
+        values = _meta_values(text, "name", "description")
+        if len(values) == 1:
+            seen.setdefault(unescape(values[0]), []).append(route)
+        want = PAGE_DESCRIPTIONS.get(route)
+        if want is not None:
+            failures = []
+            if len(values) != 1 or unescape(values[0]) != want:
+                failures.append("meta description is %r, want %r"
+                                % (values, want))
+            checks.append(("own description " + route, failures))
+    checks.append(("meta descriptions unique",
+                   ["%r shared by %s" % (value[:50], ", ".join(routes))
+                    for value, routes in seen.items() if len(routes) > 1]))
+
+    # Articles: BlogPosting, no hreflang, sized/lazy/WebP images.
+    for route in PUBLISHED_POSTS:
+        text, _ = _parse(route)
+        if text is None:
+            checks.append(("blogposting " + route, ["missing page"]))
+            continue
+        checks.append(("blogposting " + route,
+                       _check_blogposting(route, text)))
+        checks.append(("post images " + route, _check_post_images(text)))
+
+    # WebSite JSON-LD on the root home (site name in search results).
+    failures = []
+    text, _ = _parse("/")
+    sites = [json.loads(s) for s in _jsonld_scripts(text or "")
+             if _jsonld_type(s) == "WebSite"]
+    if len(sites) != 1:
+        failures.append("expected 1 WebSite ld+json, found %d" % len(sites))
+    else:
+        for key, want in (("name", "Jose Paredes"), ("url", BASE_URL + "/"),
+                          ("alternateName", ["jparedesDS",
+                                             "jparedesds.com"])):
+            if sites[0].get(key) != want:
+                failures.append("%s is %r, want %r"
+                                % (key, sites[0].get(key), want))
+    checks.append(("website jsonld /", failures))
+
+    # Every @font-face of the shipped stylesheets sets font-display.
+    failures = []
+    faces = 0
+    for path in sorted((ROOT / "dist" / "css").glob("*.css")):
+        for face in re.findall(r"@font-face\s*\{[^}]*\}",
+                               path.read_text(encoding="utf-8")):
+            faces += 1
+            if "font-display" not in face:
+                failures.append("%s: @font-face without font-display"
+                                % path.name)
+    if not faces:
+        failures.append("no @font-face found")
+    checks.append(("font-display on every @font-face (%d)" % faces,
+                   failures))
 
     return checks
 
@@ -2691,6 +3015,14 @@ def main():
         else:
             print("PASS " + label)
             sharing_passed += 1
+    seo_checks = check_seo()
+    seo_passed = 0
+    for label, failures in seo_checks:
+        if failures:
+            print("FAIL %s: %s" % (label, "; ".join(failures)))
+        else:
+            print("PASS " + label)
+            seo_passed += 1
     notfound_checks = check_404()
     notfound_passed = 0
     for label, failures in notfound_checks:
@@ -2747,6 +3079,7 @@ def main():
             and positioning_passed == len(positioning_checks)
             and contact_passed == len(contact_checks)
             and sharing_passed == len(sharing_checks)
+            and seo_passed == len(seo_checks)
             and notfound_passed == len(notfound_checks)
             and menu_passed == len(menu_checks)
             and privacy_passed == len(privacy_checks)
