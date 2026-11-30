@@ -18,8 +18,9 @@ First, my main work: computer vision for industrial quality control. Then the re
 <p class="projectDate">2024-11 · Main work</p>
 <h2>Industrial computer vision</h2>
 <p>YOLO11 detectors for fluorescent penetrant indications and welding defects, published as 10+ models on Hugging Face and used in real inspection work.</p>
+{{< repo-stats "object-detection-models" >}}
 <ul class="projectChips"><li>YOLO11</li><li>Hugging Face</li><li>Production</li></ul>
-<p class="projectLinks"><a href="/en/blog/2026/11/23/welding-defects-detection/?lang=en">Write-up: welding</a><a href="/en/blog/2026/11/25/fluorescent-penetrant-inspection/?lang=en">Write-up: penetrant</a><a href="https://huggingface.co/jparedesDS" target="_blank" rel="noopener noreferrer">Models on Hugging Face</a><a href="https://github.com/jparedesDS/object-detection-models" target="_blank" rel="noopener noreferrer">Code</a></p>
+<p class="projectLinks"><a href="/en/blog/2026/11/23/welding-defects-detection/?lang=en">Blog: welding</a><a href="/en/blog/2026/11/25/fluorescent-penetrant-inspection/?lang=en">Blog: penetrant</a><a href="https://huggingface.co/jparedesDS" target="_blank" rel="noopener noreferrer">Models on Hugging Face</a><a href="https://github.com/jparedesDS/object-detection-models" target="_blank" rel="noopener noreferrer">Code</a></p>
 </div>
 </section>
 
@@ -30,7 +31,7 @@ First, my main work: computer vision for industrial quality control. Then the re
 <h2>subany.site — subtitles and translation in the browser</h2>
 <p>Paste a link or open a file: Twitch or Kick streams, videos, podcasts and books, subtitled or translated locally with Whisper, Silero VAD and ONNX/WebGPU, with no servers. Live streams run on a fixed 15.3 s delay with a median subtitle offset of 0–40 ms.</p>
 <ul class="projectChips"><li>Whisper</li><li>Silero VAD</li><li>WebGPU</li><li>Private</li></ul>
-<p class="projectLinks"><a href="https://subany.site/" target="_blank" rel="noopener noreferrer">Open subany.site</a><a href="/en/blog/2026/11/09/how-subany-video-works/?lang=en">How it works</a></p>
+<p class="projectLinks"><a href="https://subany.site/" target="_blank" rel="noopener noreferrer">Open subany.site</a><a href="/en/blog/2026/11/09/how-subany-video-works/?lang=en">Blog: how it works</a></p>
 </div>
 </section>
 
@@ -40,6 +41,7 @@ First, my main work: computer vision for industrial quality control. Then the re
 <p class="projectDate">2026-10</p>
 <h2>CleanYourPhone</h2>
 <p>Reversible Android debloat without root: disables system apps and lets you restore the device to its original state.</p>
+{{< repo-stats "cleanyourphone" >}}
 <ul class="projectChips"><li>Android</li><li>No root</li></ul>
 <p class="projectLinks"><a href="https://www.cleanyourphone.org/" target="_blank" rel="noopener noreferrer">Open CleanYourPhone</a></p>
 </div>
@@ -51,6 +53,7 @@ First, my main work: computer vision for industrial quality control. Then the re
 <p class="projectDate">2026-10</p>
 <h2>CleanYourMail</h2>
 <p>Reversible inbox cleanup: organises and removes old messages without losing the thread of a conversation.</p>
+{{< repo-stats "cleanyourmail" >}}
 <ul class="projectChips"><li>Email</li><li>Python</li></ul>
 <p class="projectLinks"><a href="https://www.cleanyourmail.org/" target="_blank" rel="noopener noreferrer">Open CleanYourMail</a></p>
 </div>
@@ -73,6 +76,7 @@ First, my main work: computer vision for industrial quality control. Then the re
 <p class="projectDate">2026-05</p>
 <h2>DocFlow — document control</h2>
 <p>Internal SaaS built end to end: a FastAPI backend with 21 routers and 24 services, a React frontend with 24 screens, DocuSign signatures and Docker + CI deployment. The public repository is DocFlow Lite.</p>
+{{< repo-stats "docflow" >}}
 <ul class="projectChips"><li>FastAPI</li><li>React</li><li>DocuSign</li><li>Private</li></ul>
 <p class="projectLinks"><a href="https://github.com/jparedesDS/docflow" target="_blank" rel="noopener noreferrer">DocFlow Lite on GitHub</a></p>
 </div>
@@ -84,8 +88,9 @@ First, my main work: computer vision for industrial quality control. Then the re
 <p class="projectDate">2025-04</p>
 <h2>CS2 Weapon Detection</h2>
 <p>Detector for 19 classes of weapons in Counter-Strike 2 with YOLO12m and a model published on Hugging Face.</p>
+{{< repo-stats "cs2-yolo12m-weapon-detection" >}}
 <ul class="projectChips"><li>YOLO12m</li><li>CS2</li><li>Hugging Face</li></ul>
-<p class="projectLinks"><a href="/en/blog/2026/11/29/cs2-weapon-detection/?lang=en">Write-up</a><a href="https://github.com/jparedesDS/cs2-yolo12m-weapon-detection" target="_blank" rel="noopener noreferrer">Code on GitHub</a><a href="https://huggingface.co/jparedesDS/cs2-yolo12m-weapon-detection" target="_blank" rel="noopener noreferrer">Model on Hugging Face</a></p>
+<p class="projectLinks"><a href="/en/blog/2026/11/29/cs2-weapon-detection/?lang=en">Blog</a><a href="https://github.com/jparedesDS/cs2-yolo12m-weapon-detection" target="_blank" rel="noopener noreferrer">Code on GitHub</a><a href="https://huggingface.co/jparedesDS/cs2-yolo12m-weapon-detection" target="_blank" rel="noopener noreferrer">Model on Hugging Face</a></p>
 </div>
 </section>
 
@@ -94,7 +99,8 @@ First, my main work: computer vision for industrial quality control. Then the re
 <div class="projectBody">
 <p class="projectDate">2024-09</p>
 <h2>Industrial desktop ERP</h2>
-<p>Windows desktop ERP for an industrial company: one system for the daily work of every department, with role-based access and traceability of every process. PyQt6 interface over a PostgreSQL database, with Excel, Word and PDF reports and email. Developed by <a href="https://github.com/e-serrano" target="_blank" rel="noopener noreferrer">e-serrano</a>, with whom I work; I manage part of the database.</p>
+<p>Windows desktop ERP for an industrial company: one system for the daily work of every department, with role-based access and traceability of every process. PyQt6 interface over a PostgreSQL database, with Excel, Word and PDF reports and email. Developed by <a href="https://github.com/e-serrano" target="_blank" rel="noopener noreferrer">e-serrano</a>.</p>
+{{< repo-stats name="ERP_EIPSA" lang="Python" >}}
 <ul class="projectChips"><li>Python</li><li>PyQt6</li><li>PostgreSQL</li></ul>
 <p class="projectLinks"><a href="https://github.com/jparedesDS/ERP_EIPSA" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
 </div>
@@ -106,6 +112,7 @@ First, my main work: computer vision for industrial quality control. Then the re
 <p class="projectDate">2024-09</p>
 <h2>HLTV Team &amp; Player Stats Scraper</h2>
 <p>Scraping and analysis of CS2 team and player statistics from HLTV.</p>
+{{< repo-stats "hltv-scraper" >}}
 <ul class="projectChips"><li>Python</li><li>Scraping</li><li>CS2</li></ul>
 <p class="projectLinks"><a href="https://github.com/jparedesDS/hltv-scraper" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
 </div>
@@ -117,6 +124,7 @@ First, my main work: computer vision for industrial quality control. Then the re
 <p class="projectDate">2024-05</p>
 <h2>Technical Drawing Data Extraction</h2>
 <p>Deep learning to identify entities in DXF technical drawings and automate their documentation.</p>
+{{< repo-stats "extract-data-dxf" >}}
 <ul class="projectChips"><li>Deep Learning</li><li>DXF</li><li>OCR</li></ul>
 <p class="projectLinks"><a href="https://github.com/jparedesDS/extract-data-dxf" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
 </div>

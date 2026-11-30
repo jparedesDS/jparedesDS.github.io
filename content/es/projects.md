@@ -18,8 +18,9 @@ Primero, mi trabajo principal: visión artificial para control de calidad indust
 <p class="projectDate">2024-11 · Trabajo principal</p>
 <h2>Visión artificial industrial</h2>
 <p>Detectores YOLO11 para indicaciones de penetrantes y defectos de soldadura, publicados como 10+ modelos en Hugging Face y utilizados en inspección real.</p>
+{{< repo-stats "object-detection-models" >}}
 <ul class="projectChips"><li>YOLO11</li><li>Hugging Face</li><li>Producción</li></ul>
-<p class="projectLinks"><a href="/en/blog/2026/11/23/welding-defects-detection/">Artículo: soldadura</a><a href="/en/blog/2026/11/25/fluorescent-penetrant-inspection/">Artículo: penetrantes</a><a href="https://huggingface.co/jparedesDS" target="_blank" rel="noopener noreferrer">Modelos en Hugging Face</a><a href="https://github.com/jparedesDS/object-detection-models" target="_blank" rel="noopener noreferrer">Código</a></p>
+<p class="projectLinks"><a href="/en/blog/2026/11/23/welding-defects-detection/">Blog: soldadura</a><a href="/en/blog/2026/11/25/fluorescent-penetrant-inspection/">Blog: penetrantes</a><a href="https://huggingface.co/jparedesDS" target="_blank" rel="noopener noreferrer">Modelos en Hugging Face</a><a href="https://github.com/jparedesDS/object-detection-models" target="_blank" rel="noopener noreferrer">Código</a></p>
 </div>
 </section>
 
@@ -30,7 +31,7 @@ Primero, mi trabajo principal: visión artificial para control de calidad indust
 <h2>subany.site — subtítulos y traducción en el navegador</h2>
 <p>Pega un enlace o abre un archivo: directos de Twitch o Kick, vídeos, podcasts y libros, subtitulados o traducidos en local con Whisper, Silero VAD y ONNX/WebGPU, sin servidores. En directo, retardo fijo de 15,3 s y desfase mediano de 0–40 ms.</p>
 <ul class="projectChips"><li>Whisper</li><li>Silero VAD</li><li>WebGPU</li><li>Privado</li></ul>
-<p class="projectLinks"><a href="https://subany.site/" target="_blank" rel="noopener noreferrer">Abrir subany.site</a><a href="/en/blog/2026/11/09/how-subany-video-works/">Cómo funciona</a></p>
+<p class="projectLinks"><a href="https://subany.site/" target="_blank" rel="noopener noreferrer">Abrir subany.site</a><a href="/en/blog/2026/11/09/how-subany-video-works/">Blog: cómo funciona</a></p>
 </div>
 </section>
 
@@ -40,6 +41,7 @@ Primero, mi trabajo principal: visión artificial para control de calidad indust
 <p class="projectDate">2026-10</p>
 <h2>CleanYourPhone</h2>
 <p>Limpieza reversible de Android sin root: desactiva aplicaciones del sistema y permite devolver el dispositivo a su estado original.</p>
+{{< repo-stats "cleanyourphone" >}}
 <ul class="projectChips"><li>Android</li><li>Sin root</li></ul>
 <p class="projectLinks"><a href="https://www.cleanyourphone.org/" target="_blank" rel="noopener noreferrer">Abrir CleanYourPhone</a></p>
 </div>
@@ -51,6 +53,7 @@ Primero, mi trabajo principal: visión artificial para control de calidad indust
 <p class="projectDate">2026-10</p>
 <h2>CleanYourMail</h2>
 <p>Limpieza reversible del buzón de correo: organiza y elimina mensajes antiguos sin perder el hilo de las conversaciones.</p>
+{{< repo-stats "cleanyourmail" >}}
 <ul class="projectChips"><li>Email</li><li>Python</li></ul>
 <p class="projectLinks"><a href="https://www.cleanyourmail.org/" target="_blank" rel="noopener noreferrer">Abrir CleanYourMail</a></p>
 </div>
@@ -73,6 +76,7 @@ Primero, mi trabajo principal: visión artificial para control de calidad indust
 <p class="projectDate">2026-05</p>
 <h2>DocFlow — control documental</h2>
 <p>SaaS interno construido de principio a fin: backend FastAPI con 21 routers y 24 servicios, frontend React con 24 pantallas, firmas con DocuSign y despliegue con Docker + CI. El repositorio público es DocFlow Lite.</p>
+{{< repo-stats "docflow" >}}
 <ul class="projectChips"><li>FastAPI</li><li>React</li><li>DocuSign</li><li>Privado</li></ul>
 <p class="projectLinks"><a href="https://github.com/jparedesDS/docflow" target="_blank" rel="noopener noreferrer">DocFlow Lite en GitHub</a></p>
 </div>
@@ -84,8 +88,9 @@ Primero, mi trabajo principal: visión artificial para control de calidad indust
 <p class="projectDate">2025-04</p>
 <h2>Detección de armas en CS2</h2>
 <p>Detector de 19 clases de armas en Counter-Strike 2 con YOLO12m y modelo publicado en Hugging Face.</p>
+{{< repo-stats "cs2-yolo12m-weapon-detection" >}}
 <ul class="projectChips"><li>YOLO12m</li><li>CS2</li><li>Hugging Face</li></ul>
-<p class="projectLinks"><a href="/en/blog/2026/11/29/cs2-weapon-detection/">Artículo</a><a href="https://github.com/jparedesDS/cs2-yolo12m-weapon-detection" target="_blank" rel="noopener noreferrer">Código en GitHub</a><a href="https://huggingface.co/jparedesDS/cs2-yolo12m-weapon-detection" target="_blank" rel="noopener noreferrer">Modelo en Hugging Face</a></p>
+<p class="projectLinks"><a href="/en/blog/2026/11/29/cs2-weapon-detection/">Blog</a><a href="https://github.com/jparedesDS/cs2-yolo12m-weapon-detection" target="_blank" rel="noopener noreferrer">Código en GitHub</a><a href="https://huggingface.co/jparedesDS/cs2-yolo12m-weapon-detection" target="_blank" rel="noopener noreferrer">Modelo en Hugging Face</a></p>
 </div>
 </section>
 
@@ -94,7 +99,8 @@ Primero, mi trabajo principal: visión artificial para control de calidad indust
 <div class="projectBody">
 <p class="projectDate">2024-09</p>
 <h2>ERP industrial de escritorio</h2>
-<p>ERP de escritorio para Windows de una empresa industrial: un único sistema para el trabajo diario de todos los departamentos, con acceso por roles y trazabilidad de cada proceso. Interfaz PyQt6 sobre una base de datos PostgreSQL, con informes en Excel, Word y PDF y envío de correos. Desarrollado por <a href="https://github.com/e-serrano" target="_blank" rel="noopener noreferrer">e-serrano</a>, con quien trabajo; yo gestiono parte de la base de datos.</p>
+<p>ERP de escritorio para Windows de una empresa industrial: un único sistema para el trabajo diario de todos los departamentos, con acceso por roles y trazabilidad de cada proceso. Interfaz PyQt6 sobre una base de datos PostgreSQL, con informes en Excel, Word y PDF y envío de correos. Desarrollado por <a href="https://github.com/e-serrano" target="_blank" rel="noopener noreferrer">e-serrano</a>.</p>
+{{< repo-stats name="ERP_EIPSA" lang="Python" >}}
 <ul class="projectChips"><li>Python</li><li>PyQt6</li><li>PostgreSQL</li></ul>
 <p class="projectLinks"><a href="https://github.com/jparedesDS/ERP_EIPSA" target="_blank" rel="noopener noreferrer">Código en GitHub</a></p>
 </div>
@@ -106,6 +112,7 @@ Primero, mi trabajo principal: visión artificial para control de calidad indust
 <p class="projectDate">2024-09</p>
 <h2>HLTV Team &amp; Player Stats Scraper</h2>
 <p>Scraping y análisis de estadísticas de equipos y jugadores de CS2 a partir de HLTV.</p>
+{{< repo-stats "hltv-scraper" >}}
 <ul class="projectChips"><li>Python</li><li>Scraping</li><li>CS2</li></ul>
 <p class="projectLinks"><a href="https://github.com/jparedesDS/hltv-scraper" target="_blank" rel="noopener noreferrer">Código en GitHub</a></p>
 </div>
@@ -117,6 +124,7 @@ Primero, mi trabajo principal: visión artificial para control de calidad indust
 <p class="projectDate">2024-05</p>
 <h2>Extracción de datos en planos DXF</h2>
 <p>Deep learning para identificar entidades en planos técnicos DXF y automatizar su documentación.</p>
+{{< repo-stats "extract-data-dxf" >}}
 <ul class="projectChips"><li>Deep Learning</li><li>DXF</li><li>OCR</li></ul>
 <p class="projectLinks"><a href="https://github.com/jparedesDS/extract-data-dxf" target="_blank" rel="noopener noreferrer">Código en GitHub</a></p>
 </div>

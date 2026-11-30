@@ -666,6 +666,44 @@ body {
   color: var(--text-2);
 }
 
+/* Language, stars and forks, as on the GitHub pin cards. The line links
+   to the repository. */
+.projectBody .projectStats {
+  margin: 0 0 0.5rem;
+  font-size: 0.82rem;
+}
+
+.projectStats a {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--card-dim);
+  text-decoration: none;
+}
+
+.projectStats a:hover {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.psLang,
+.psStat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.psDot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+}
+
+.psStat svg {
+  fill: #79ff97;
+}
+
 .projectChips {
   display: flex;
   flex-wrap: wrap;
