@@ -854,10 +854,22 @@ body {
   gap: 0.8rem;
 }
 
-/* The profile card takes one column of the same grid as the repository
-   cards below, so it is the same size. */
+/* The profile card is as wide as one repository card below, centred. */
+.repoGridProfile {
+  display: flex;
+  justify-content: center;
+}
+
 .repoGridProfile .repoCard {
-  width: 100%;
+  width: calc((100% - 1.6rem) / 3);
+  min-width: min(100%, 19rem);
+}
+
+/* One repository card per row on narrow screens: full width too. */
+@media (max-width: 680px) {
+  .repoGridProfile .repoCard {
+    width: 100%;
+  }
 }
 
 .repoGrid .repoExtra,
