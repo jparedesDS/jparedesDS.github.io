@@ -715,7 +715,8 @@ body {
   z-index: 1;
 }
 
-.projectLinks a:not(:first-child) {
+.projectLinks a:not(:first-child),
+.projectBody p:not(.projectLinks) a {
   position: relative;
   z-index: 2;
 }

@@ -94,7 +94,7 @@ First, my main work: computer vision for industrial quality control. Then the re
 <div class="projectBody">
 <p class="projectDate">2024-09</p>
 <h2>Industrial desktop ERP</h2>
-<p>Windows desktop ERP for an industrial company: one system for the daily work of every department, with role-based access and traceability of every process. PyQt6 interface over a PostgreSQL database, with Excel, Word and PDF reports and email.</p>
+<p>Windows desktop ERP for an industrial company: one system for the daily work of every department, with role-based access and traceability of every process. PyQt6 interface over a PostgreSQL database, with Excel, Word and PDF reports and email. Developed by <a href="https://github.com/e-serrano" target="_blank" rel="noopener noreferrer">e-serrano</a>, with whom I work; I manage part of the database.</p>
 <ul class="projectChips"><li>Python</li><li>PyQt6</li><li>PostgreSQL</li></ul>
 <p class="projectLinks"><a href="https://github.com/jparedesDS/ERP_EIPSA" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
 </div>

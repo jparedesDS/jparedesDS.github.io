@@ -94,7 +94,7 @@ Primero, mi trabajo principal: visión artificial para control de calidad indust
 <div class="projectBody">
 <p class="projectDate">2024-09</p>
 <h2>ERP industrial de escritorio</h2>
-<p>ERP de escritorio para Windows de una empresa industrial: un único sistema para el trabajo diario de todos los departamentos, con acceso por roles y trazabilidad de cada proceso. Interfaz PyQt6 sobre una base de datos PostgreSQL, con informes en Excel, Word y PDF y envío de correos.</p>
+<p>ERP de escritorio para Windows de una empresa industrial: un único sistema para el trabajo diario de todos los departamentos, con acceso por roles y trazabilidad de cada proceso. Interfaz PyQt6 sobre una base de datos PostgreSQL, con informes en Excel, Word y PDF y envío de correos. Desarrollado por <a href="https://github.com/e-serrano" target="_blank" rel="noopener noreferrer">e-serrano</a>, con quien trabajo; yo gestiono parte de la base de datos.</p>
 <ul class="projectChips"><li>Python</li><li>PyQt6</li><li>PostgreSQL</li></ul>
 <p class="projectLinks"><a href="https://github.com/jparedesDS/ERP_EIPSA" target="_blank" rel="noopener noreferrer">Código en GitHub</a></p>
 </div>
