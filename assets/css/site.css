@@ -631,9 +631,10 @@ body {
 }
 
 /* Each image keeps its own shape (2:1 or 16:9): no crop and no
-   letterbox bars. */
+   letterbox bars. It sits centred against the text beside it. */
 .projectRow img {
   display: block;
+  align-self: center;
   box-sizing: border-box;
   width: 100%;
   height: auto;
