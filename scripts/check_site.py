@@ -513,15 +513,13 @@ PROJECT_IMAGES = {
         "vision-welding-thumb.jpg",
         "case-subany.png", "cleanyourphone-thumb.png", "cleanyourmail.png",
         "propov-cs2.png", "case-docflow-es.svg",
-        "cs2-weapons.svg", "hltv-dark.png", "mydxf.png",
-        "docucontrol.png",
+        "cs2-weapons.svg", "erp-desktop.svg", "hltv-dark.png", "mydxf.png",
     ),
     "/en/projects/": (
         "vision-welding-thumb.jpg",
         "case-subany.png", "cleanyourphone-thumb.png", "cleanyourmail.png",
         "propov-cs2.png", "case-docflow.svg",
-        "cs2-weapons.svg", "hltv-dark.png", "mydxf.png",
-        "docucontrol.png",
+        "cs2-weapons.svg", "erp-desktop.svg", "hltv-dark.png", "mydxf.png",
     ),
 }
 PROJECT_FEATURED_LABEL = {"/projects/": "Trabajo principal",
@@ -530,10 +528,13 @@ PROJECT_FEATURED_LABEL = {"/projects/": "Trabajo principal",
 # first, then newest first.
 PROJECT_DATES = (
     "2024-11", "2026-11", "2026-10", "2026-10", "2026-09", "2026-05",
-    "2025-04", "2024-09", "2024-05",
+    "2025-04", "2024-09", "2024-09", "2024-05",
 )
 # Cards past the dated ones (DocuControl) carry no date at all: an
 # "Unknown date" label read as an error on the page.
+# The ERP card links its repository, whose name carries the client's
+# name; the visible text never does.
+ERP_REPO = "https://github.com/jparedesDS/ERP_EIPSA"
 PROJECT_URLS = (
     "https://huggingface.co/jparedesDS",
     "https://github.com/jparedesDS/object-detection-models",
@@ -549,6 +550,7 @@ PROJECT_URLS = (
     "https://github.com/jparedesDS/hltv-scraper",
     "https://github.com/jparedesDS/extract-data-dxf",
     "https://github.com/jparedesDS/cs2-yolo12m-weapon-detection",
+    ERP_REPO,
 )
 HOW_IT_WORKS = "/en/blog/2026/11/09/how-subany-video-works/"
 # The featured card links the two industrial write-ups (English pages
@@ -563,7 +565,9 @@ PROJECT_GONE = ("https://github.com/jparedesDS/polymarket-autobetting",
                 # CS2 VRS Predictions and ClutchBot.ai left the page
                 # (2026-11-30); HLTV uses its dark-background thumbnail.
                 "cs2-vrs.svg", "cs2ai.svg", "myhltv.png",
-                "CS2 VRS Predictions", "ClutchBot")
+                "CS2 VRS Predictions", "ClutchBot",
+                # DocuControl gave its place to the ERP (2026-12-01).
+                "docucontrol.png", "DocuControl")
 PROJECT_LEGACY = ("caseList", "caseMedia", "caseChips", "class=case",
                   "class=\"case\"")
 DEAD_OCR_REPO = "https://github.com/jparedesDS/OCR-Identification-CS2-Weapons"
@@ -646,7 +650,8 @@ def check_projects():
                                     % (index + 1, date_match.group(1).strip(),
                                        expected_date))
         private_label = "privado" if route == "/projects/" else "private"
-        if len(re.findall(private_label, text, re.I)) < 6:
+        # subany.site, Pro POV CS2 and DocFlow are private (chip + text).
+        if len(re.findall(private_label, text, re.I)) < 5:
             failures.append("private/internal projects are not labelled")
         for url in PROJECT_URLS + PROJECT_WRITEUPS:
             # English pages send readers to the English articles.
@@ -662,7 +667,7 @@ def check_projects():
         if not _href_present(text, LIVE_WEAPON_REPO):
             failures.append("live weapon-detection link missing")
         main = _main_html(text) or ""
-        if "EIPSA" in main:
+        if "EIPSA" in main.replace(ERP_REPO, ""):
             failures.append("client name present in the Projects page")
         lowered = text.casefold()
         for legacy in PROJECT_LEGACY:
@@ -2784,7 +2789,7 @@ def check_ui():
         text, _ = _parse(route)
         failures = []
         main = _main_html(text or "")
-        if "EIPSA" in main:
+        if "EIPSA" in main.replace(ERP_REPO, ""):
             failures.append("client name present in the Projects page")
         dead_repo = "https://github.com/jparedesDS/OCR-Identification-CS2-Weapons"
         live_repo = "https://github.com/jparedesDS/cs2-yolo12m-weapon-detection"

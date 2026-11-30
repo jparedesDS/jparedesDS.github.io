@@ -90,6 +90,17 @@ Primero, mi trabajo principal: visión artificial para control de calidad indust
 </section>
 
 <section class="projectRow">
+<img src="/images/erp-desktop.svg" alt="Esquema de la ventana del ERP de escritorio: una barra lateral con una sección por rol y una tabla de pedidos con su estado." width="320" height="160" loading="lazy">
+<div class="projectBody">
+<p class="projectDate">2024-09</p>
+<h2>ERP industrial de escritorio</h2>
+<p>ERP de escritorio para Windows de una empresa industrial: un único sistema para el trabajo diario de todos los departamentos, con acceso por roles y trazabilidad de cada proceso. Interfaz PyQt6 sobre una base de datos PostgreSQL, con informes en Excel, Word y PDF y envío de correos.</p>
+<ul class="projectChips"><li>Python</li><li>PyQt6</li><li>PostgreSQL</li></ul>
+<p class="projectLinks"><a href="https://github.com/jparedesDS/ERP_EIPSA" target="_blank" rel="noopener noreferrer">Código en GitHub</a></p>
+</div>
+</section>
+
+<section class="projectRow">
 <img src="/images/hltv-dark.png" alt="Logotipo de HLTV.org: el scraper lee de HLTV las estadísticas de equipos y jugadores." width="320" height="160" loading="lazy">
 <div class="projectBody">
 <p class="projectDate">2024-09</p>
@@ -108,16 +119,6 @@ Primero, mi trabajo principal: visión artificial para control de calidad indust
 <p>Deep learning para identificar entidades en planos técnicos DXF y automatizar su documentación.</p>
 <ul class="projectChips"><li>Deep Learning</li><li>DXF</li><li>OCR</li></ul>
 <p class="projectLinks"><a href="https://github.com/jparedesDS/extract-data-dxf" target="_blank" rel="noopener noreferrer">Código en GitHub</a></p>
-</div>
-</section>
-
-<section class="projectRow">
-<img src="/images/docucontrol.png" alt="Interfaz de DocuControl para el control documental y los informes del ERP." width="320" height="180" loading="lazy">
-<div class="projectBody">
-<h2>DocuControl</h2>
-<p>Automatización de informes y control documental a partir de los datos exportados por el ERP y generación de informes visuales.</p>
-<ul class="projectChips"><li>Python</li><li>ERP</li><li>Privado</li></ul>
-<p class="projectLinks"><span>Sin enlace público</span></p>
 </div>
 </section>
 

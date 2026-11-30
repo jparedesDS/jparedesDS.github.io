@@ -90,6 +90,17 @@ First, my main work: computer vision for industrial quality control. Then the re
 </section>
 
 <section class="projectRow">
+<img src="/images/erp-desktop.svg" alt="Sketch of the ERP desktop window: a sidebar with one section per role and a table of orders with their status." width="320" height="160" loading="lazy">
+<div class="projectBody">
+<p class="projectDate">2024-09</p>
+<h2>Industrial desktop ERP</h2>
+<p>Windows desktop ERP for an industrial company: one system for the daily work of every department, with role-based access and traceability of every process. PyQt6 interface over a PostgreSQL database, with Excel, Word and PDF reports and email.</p>
+<ul class="projectChips"><li>Python</li><li>PyQt6</li><li>PostgreSQL</li></ul>
+<p class="projectLinks"><a href="https://github.com/jparedesDS/ERP_EIPSA" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
+</div>
+</section>
+
+<section class="projectRow">
 <img src="/images/hltv-dark.png" alt="The HLTV.org logo: the scraper reads its team and player statistics from HLTV." width="320" height="160" loading="lazy">
 <div class="projectBody">
 <p class="projectDate">2024-09</p>
@@ -108,16 +119,6 @@ First, my main work: computer vision for industrial quality control. Then the re
 <p>Deep learning to identify entities in DXF technical drawings and automate their documentation.</p>
 <ul class="projectChips"><li>Deep Learning</li><li>DXF</li><li>OCR</li></ul>
 <p class="projectLinks"><a href="https://github.com/jparedesDS/extract-data-dxf" target="_blank" rel="noopener noreferrer">Code on GitHub</a></p>
-</div>
-</section>
-
-<section class="projectRow">
-<img src="/images/docucontrol.png" alt="The DocuControl interface for document control and ERP reporting." width="320" height="180" loading="lazy">
-<div class="projectBody">
-<h2>DocuControl</h2>
-<p>Automation of reports and document control from ERP exports, with advanced visual reporting.</p>
-<ul class="projectChips"><li>Python</li><li>ERP</li><li>Private</li></ul>
-<p class="projectLinks"><span>No public link</span></p>
 </div>
 </section>
 
