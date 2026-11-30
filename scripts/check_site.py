@@ -1104,7 +1104,7 @@ def check_contact():
                 failures.append("no link to %s" % url)
         if "contactProject" in main:
             failures.append("project cards are back on the contact page")
-        if not _href_present(text, "https://buymeacoffee.com/joseparedes"):
+        if not _href_present(text, "https://buymeacoffee.com/jparedesds"):
             failures.append("Buy me a coffee link missing")
         if not _href_present(text, "https://ko-fi.com/jparedesds"):
             failures.append("Ko-fi link missing")
@@ -2844,12 +2844,12 @@ def check_ui():
         else:
             if "footerContact" not in text or "footerName" not in text:
                 failures.append("footer contact block missing")
-            if not _href_present(text, "https://buymeacoffee.com/joseparedes"):
+            if not _href_present(text, "https://buymeacoffee.com/jparedesds"):
                 failures.append("Buy me a coffee missing from footer")
             if not _href_present(text, "https://ko-fi.com/jparedesds"):
                 failures.append("Ko-fi missing from footer")
             elif (text.find("https://ko-fi.com/jparedesds")
-                  > text.find("https://buymeacoffee.com/joseparedes")):
+                  > text.find("https://buymeacoffee.com/jparedesds")):
                 failures.append("Ko-fi should come before Buy me a coffee")
         checks.append(("ui footer contact " + route, failures))
 
@@ -2857,7 +2857,7 @@ def check_ui():
     failures = []
     if blog_text is None or "profileSocial" not in blog_text:
         failures.append("blog social row is missing the shared icon list")
-    if blog_text and "buymeacoffee.com/joseparedes" not in blog_text:
+    if blog_text and "buymeacoffee.com/jparedesds" not in blog_text:
         failures.append("blog social row lacks Buy me a coffee")
     if blog_text and "ko-fi.com/jparedesds" not in blog_text:
         failures.append("blog social row lacks Ko-fi")

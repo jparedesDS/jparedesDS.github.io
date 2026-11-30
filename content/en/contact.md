@@ -16,7 +16,7 @@ showMetadata = false
 - X: [x.com/xhitoCS](https://x.com/xhitoCS)
 - Instagram: [instagram.com/xhitoCS](https://www.instagram.com/xhitoCS/)
 - Ko-fi: [ko-fi.com/jparedesds](https://ko-fi.com/jparedesds)
-- Buy me a coffee: [buymeacoffee.com/joseparedes](https://buymeacoffee.com/joseparedes)
+- Buy me a coffee: [buymeacoffee.com/jparedesds](https://buymeacoffee.com/jparedesds)
 
 Supporters on Ko-fi or Buy Me a Coffee get access to my private Hugging Face models.
 
