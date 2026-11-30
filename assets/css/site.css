@@ -833,7 +833,11 @@ body {
 .reposRule {
   border: 0;
   border-top: 1px solid var(--line-soft);
-  margin: 2rem 0;
+  margin: 1.5rem 0 0;
+}
+
+.reposRule + .reposColumns > .reposSection:first-child {
+  margin-top: 1.25rem;
 }
 
 /* GitHub and Hugging Face stacked, three cards per row: the pin SVGs are
@@ -850,14 +854,10 @@ body {
   gap: 0.8rem;
 }
 
-.repoGridProfile {
-  display: flex;
-  justify-content: center;
-}
-
+/* The profile card takes one column of the same grid as the repository
+   cards below, so it is the same size. */
 .repoGridProfile .repoCard {
   width: 100%;
-  max-width: 28rem;
 }
 
 .repoGrid .repoExtra,
