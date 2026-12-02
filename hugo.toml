@@ -184,6 +184,10 @@ url = "/en/blog/index.xml"
 aria = "Blog RSS"
 
 [[params.activeProjects]]
+name = "aprovamossos.cat"
+url = "https://aprovamossos.cat/"
+
+[[params.activeProjects]]
 name = "subany.site"
 url = "https://subany.site/"
 
