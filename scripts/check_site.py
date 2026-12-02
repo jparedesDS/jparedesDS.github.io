@@ -504,19 +504,19 @@ def check_hiring():
     return checks
 
 
-# Task 4: visual projects gallery. One column of nine uniform cards,
+# Task 4: visual projects gallery. One column of eleven uniform cards,
 # each with a local image, alt text and live links, in both languages.
 # The main work (industrial vision) leads as a featured card; the rest
 # follow newest first. The Polymarket bot is no longer listed.
 PROJECT_IMAGES = {
     "/projects/": (
-        "vision-welding-thumb.jpg",
+        "vision-welding-thumb.jpg", "aprovamossos.png",
         "case-subany.png", "cleanyourphone-thumb.png", "cleanyourmail.png",
         "propov-cs2.png", "case-docflow-es.svg",
         "cs2-weapons.svg", "erp-desktop.svg", "hltv-dark.png", "mydxf.png",
     ),
     "/en/projects/": (
-        "vision-welding-thumb.jpg",
+        "vision-welding-thumb.jpg", "aprovamossos.png",
         "case-subany.png", "cleanyourphone-thumb.png", "cleanyourmail.png",
         "propov-cs2.png", "case-docflow.svg",
         "cs2-weapons.svg", "erp-desktop.svg", "hltv-dark.png", "mydxf.png",
@@ -527,7 +527,7 @@ PROJECT_FEATURED_LABEL = {"/projects/": "Trabajo principal",
 # Repository creation dates as shown on each card: the featured card
 # first, then newest first.
 PROJECT_DATES = (
-    "2024-11", "2026-11", "2026-10", "2026-10", "2026-09", "2026-05",
+    "2024-11", "2026-11", "2026-11", "2026-10", "2026-10", "2026-09", "2026-05",
     "2025-04", "2024-09", "2024-09", "2024-05",
 )
 # Cards past the dated ones (DocuControl) carry no date at all: an
@@ -539,6 +539,7 @@ PROJECT_URLS = (
     "https://huggingface.co/jparedesDS",
     "https://github.com/jparedesDS/object-detection-models",
     "https://github.com/jparedesDS/docflow",
+    "https://aprovamossos.cat/",
     "https://subany.site/",
     "https://github.com/jparedesDS",
     "/en/blog/2026/11/09/how-subany-video-works/",
@@ -599,8 +600,8 @@ def check_projects():
         rows = re.findall(
             r'<section\b[^>]*\bclass=(?:"projectRow[^"]*"|projectRow(?=[\s>]))'
             r'[\s\S]*?</section>', text)
-        if len(rows) != 10:
-            failures.append("expected 10 project rows, found %d" % len(rows))
+        if len(rows) != 11:
+            failures.append("expected 11 project rows, found %d" % len(rows))
         if rows and "projectFeatured" not in rows[0].split(">", 1)[0]:
             failures.append("the first card is not the featured one")
         if sum("projectFeatured" in r.split(">", 1)[0] for r in rows) != 1:
@@ -650,8 +651,8 @@ def check_projects():
                                     % (index + 1, date_match.group(1).strip(),
                                        expected_date))
         private_label = "privado" if route == "/projects/" else "private"
-        # subany.site, Pro POV CS2 and DocFlow are private (chip + text).
-        if len(re.findall(private_label, text, re.I)) < 5:
+        # Aprova Mossos, subany.site, Pro POV CS2 and DocFlow are private.
+        if len(re.findall(private_label, text, re.I)) < 6:
             failures.append("private/internal projects are not labelled")
         for url in PROJECT_URLS + PROJECT_WRITEUPS:
             # English pages send readers to the English articles.
@@ -879,7 +880,8 @@ PAGE_DESCRIPTIONS = {
                 "visión artificial para inspección industrial en EIPSA y "
                 "productos de IA local-first."),
     "/projects/": ("Proyectos de Jose Paredes: detectores YOLO para "
-                   "inspección de soldadura y penetrantes, subany.site, "
+                   "inspección de soldadura y penetrantes, Aprova Mossos, "
+                   "subany.site, "
                    "CleanYourMail, CleanYourPhone, Pro POV CS2 y DocFlow."),
     "/repositories/": ("Todos los repositorios públicos de GitHub y los "
                        "modelos de visión artificial en Hugging Face de "
@@ -897,7 +899,8 @@ PAGE_DESCRIPTIONS = {
                    "industrial inspection models at EIPSA, local-first AI "
                    "products and the stack behind them."),
     "/en/projects/": ("Projects by Jose Paredes: YOLO detectors for weld and "
-                      "penetrant inspection, subany.site, CleanYourMail, "
+                      "penetrant inspection, Aprova Mossos, subany.site, "
+                      "CleanYourMail, "
                       "CleanYourPhone, Pro POV CS2 and DocFlow."),
     "/en/repositories/": ("Every public GitHub repository and computer "
                           "vision model on Hugging Face by Jose Paredes, in "

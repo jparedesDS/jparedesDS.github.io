@@ -1,6 +1,6 @@
 +++
 title = "Proyectos"
-metaDescription = "Proyectos de Jose Paredes: detectores YOLO para inspección de soldadura y penetrantes, subany.site, CleanYourMail, CleanYourPhone, Pro POV CS2 y DocFlow."
+metaDescription = "Proyectos de Jose Paredes: detectores YOLO para inspección de soldadura y penetrantes, Aprova Mossos, subany.site, CleanYourMail, CleanYourPhone, Pro POV CS2 y DocFlow."
 translationKey = "projects"
 user = "proyectos"
 showMetadata = false
@@ -21,6 +21,17 @@ Primero, mi trabajo principal: visión artificial para control de calidad indust
 {{< repo-stats "object-detection-models" >}}
 <ul class="projectChips"><li>YOLO11</li><li>Hugging Face</li><li>Producción</li></ul>
 <p class="projectLinks"><a href="/en/blog/2026/11/23/welding-defects-detection/">Blog: soldadura</a><a href="/en/blog/2026/11/25/fluorescent-penetrant-inspection/">Blog: penetrantes</a><a href="https://huggingface.co/jparedesDS" target="_blank" rel="noopener noreferrer">Modelos en Hugging Face</a><a href="https://github.com/jparedesDS/object-detection-models" target="_blank" rel="noopener noreferrer">Código</a></p>
+</div>
+</section>
+
+<section class="projectRow">
+<img src="/images/aprovamossos.png" alt="Portada de Aprova Mossos: el botón del test gratis y el entrenamiento del día con psicotécnicos, un tema del temario y el repaso de errores." width="320" height="130" loading="lazy">
+<div class="projectBody">
+<p class="projectDate">2026-11</p>
+<h2>Aprova Mossos — oposiciones a Mossos d'Esquadra</h2>
+<p>App de entrenamiento para las oposiciones a Mossos d'Esquadra: psicotécnicos al ritmo real del examen, el temario con preguntas oficiales y un plan diario que te dice qué toca. En catalán, en la web y en Android, con beta abierta hasta el 31 de diciembre.</p>
+<ul class="projectChips"><li>Activo</li><li>Astro</li><li>Preact</li><li>Cloudflare D1</li><li>Privado</li></ul>
+<p class="projectLinks"><a href="https://aprovamossos.cat/" target="_blank" rel="noopener noreferrer">Abrir Aprova Mossos</a></p>
 </div>
 </section>
 

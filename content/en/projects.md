@@ -1,6 +1,6 @@
 +++
 title = "Projects"
-metaDescription = "Projects by Jose Paredes: YOLO detectors for weld and penetrant inspection, subany.site, CleanYourMail, CleanYourPhone, Pro POV CS2 and DocFlow."
+metaDescription = "Projects by Jose Paredes: YOLO detectors for weld and penetrant inspection, Aprova Mossos, subany.site, CleanYourMail, CleanYourPhone, Pro POV CS2 and DocFlow."
 translationKey = "projects"
 user = "projects"
 showMetadata = false
@@ -21,6 +21,17 @@ First, my main work: computer vision for industrial quality control. Then the re
 {{< repo-stats "object-detection-models" >}}
 <ul class="projectChips"><li>YOLO11</li><li>Hugging Face</li><li>Production</li></ul>
 <p class="projectLinks"><a href="/en/blog/2026/11/23/welding-defects-detection/?lang=en">Blog: welding</a><a href="/en/blog/2026/11/25/fluorescent-penetrant-inspection/?lang=en">Blog: penetrant</a><a href="https://huggingface.co/jparedesDS" target="_blank" rel="noopener noreferrer">Models on Hugging Face</a><a href="https://github.com/jparedesDS/object-detection-models" target="_blank" rel="noopener noreferrer">Code</a></p>
+</div>
+</section>
+
+<section class="projectRow">
+<img src="/images/aprovamossos.png" alt="The Aprova Mossos home page: the free test button and today's training plan with psychometrics, a syllabus topic and a review of mistakes." width="320" height="130" loading="lazy">
+<div class="projectBody">
+<p class="projectDate">2026-11</p>
+<h2>Aprova Mossos — Mossos d'Esquadra exam prep</h2>
+<p>Training app for the Mossos d'Esquadra police exams: psychometric tests at the real exam pace, the syllabus with official questions and a daily plan that tells you what to study. In Catalan, on the web and Android, with an open beta until 31 December.</p>
+<ul class="projectChips"><li>Active</li><li>Astro</li><li>Preact</li><li>Cloudflare D1</li><li>Private</li></ul>
+<p class="projectLinks"><a href="https://aprovamossos.cat/" target="_blank" rel="noopener noreferrer">Open Aprova Mossos</a></p>
 </div>
 </section>
 

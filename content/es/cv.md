@@ -107,6 +107,7 @@ showMetadata = false
 <ul>
   <li><strong>Modelos de detección de objetos</strong> — catálogo de 14 detectores YOLO para inspección industrial, esports y visión en tiempo real.</li>
   <li><strong>DocFlow</strong> — SaaS documental multiempresa construido con desarrollo asistido por IA, en producción en EIPSA.</li>
+  <li><strong>Aprova Mossos</strong> — app de preparación de las oposiciones a Mossos d'Esquadra (Astro, Preact, Cloudflare Pages + D1), en la web y en Android.</li>
   <li><strong>subany.site</strong> — subtítulos y traducción de directos, vídeos, podcasts y libros completamente en el navegador con Whisper, ONNX y WebGPU.</li>
   <li><strong>Detección de penetrantes y defectos de soldadura</strong> — modelos YOLO11 para control de calidad metalúrgica.</li>
   <li><strong>Extracción DXF</strong> — deep learning y parseo CAD de planos técnicos.</li>

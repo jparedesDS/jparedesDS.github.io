@@ -16,6 +16,7 @@ Idiomas: español nativo · inglés B2
 
 <h2>Proyectos</h2>
 
+- [Aprova Mossos](https://aprovamossos.cat/) — app de entrenamiento para las oposiciones a Mossos d'Esquadra: psicotécnicos, temario y un plan de estudio diario, en catalán en la web y en Android.
 - [subany.site](https://subany.site/) — pega un enlace o abre un archivo y míralo o léelo en tu idioma: directos, vídeos, podcasts y libros, subtitulados o traducidos en el navegador con Whisper y ONNX sobre WebGPU, sin pasar por ningún servidor.
 - [CleanYourMail](https://www.cleanyourmail.org/) — limpia tu buzón de Gmail en local, sin entregar tu correo a nadie.
 - [CleanYourPhone](https://www.cleanyourphone.org/) — la misma idea para el móvil: inspecciónalo y límpialo en local.
