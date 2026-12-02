@@ -192,6 +192,10 @@ name = "aprovamossos.cat"
 url = "https://aprovamossos.cat/"
 
 [[params.activeProjects]]
+name = "Pro POV CS2"
+url = "https://propovcs2.com/"
+
+[[params.activeProjects]]
 name = "cleanyourphone.org"
 url = "https://www.cleanyourphone.org/"
 
@@ -199,6 +203,3 @@ url = "https://www.cleanyourphone.org/"
 name = "cleanyourmail.org"
 url = "https://www.cleanyourmail.org/"
 
-[[params.activeProjects]]
-name = "Pro POV CS2"
-url = "https://propovcs2.com/"
