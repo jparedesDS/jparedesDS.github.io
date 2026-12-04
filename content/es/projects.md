@@ -54,7 +54,7 @@ Primero, mi trabajo principal: visión artificial para control de calidad indust
 <p>Limpieza reversible de Android sin root: desactiva aplicaciones del sistema y permite devolver el dispositivo a su estado original.</p>
 {{< repo-stats "cleanyourphone" >}}
 <ul class="projectChips"><li>Android</li><li>Sin root</li></ul>
-<p class="projectLinks"><a href="https://www.cleanyourphone.org/" target="_blank" rel="noopener noreferrer">Abrir CleanYourPhone</a></p>
+<p class="projectLinks"><a href="https://www.cleanyourphone.org/" target="_blank" rel="noopener noreferrer">Abrir CleanYourPhone</a><a href="/en/blog/2026/12/04/cleanyourphone-reversible-debloat/">Blog</a></p>
 </div>
 </section>
 

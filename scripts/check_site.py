@@ -42,6 +42,8 @@ BLOG_POSTS = {
         "Detección de indicaciones de penetrantes con YOLO11l",
     "/en/blog/2026/11/29/cs2-weapon-detection/":
         "Un mAP de 0,993 que demuestra menos de lo que parece: detección de armas de CS2 con YOLO12m",
+    "/en/blog/2026/12/04/cleanyourphone-reversible-debloat/":
+        "Quitar el bloatware de Android sin root, con la seguridad suficiente para dejárselo a un agente",
     "/en/blog/2026/12/06/madrid-traffic-accidents/":
         "Predecir la gravedad de los accidentes de tráfico en Madrid con datos abiertos",
     "/en/blog/2026/12/13/dxf-round-trip/":
@@ -1522,6 +1524,8 @@ ARTICLE_IMAGES = {
     "/en/blog/2026/11/25/fluorescent-penetrant-inspection/":
         "/images/penetrant-val-labels.jpg",
     "/en/blog/2026/11/29/cs2-weapon-detection/": "/images/cs2-weapons-pred.jpg",
+    "/en/blog/2026/12/04/cleanyourphone-reversible-debloat/":
+        "/images/cleanyourphone-app-review.png",
     "/en/blog/2026/12/27/lol-minimap-tracking/": "/images/lol-minimap-pred.jpg",
 }
 

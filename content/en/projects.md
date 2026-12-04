@@ -54,7 +54,7 @@ First, my main work: computer vision for industrial quality control. Then the re
 <p>Reversible Android debloat without root: disables system apps and lets you restore the device to its original state.</p>
 {{< repo-stats "cleanyourphone" >}}
 <ul class="projectChips"><li>Android</li><li>No root</li></ul>
-<p class="projectLinks"><a href="https://www.cleanyourphone.org/" target="_blank" rel="noopener noreferrer">Open CleanYourPhone</a></p>
+<p class="projectLinks"><a href="https://www.cleanyourphone.org/" target="_blank" rel="noopener noreferrer">Open CleanYourPhone</a><a href="/en/blog/2026/12/04/cleanyourphone-reversible-debloat/?lang=en">Blog</a></p>
 </div>
 </section>
 
