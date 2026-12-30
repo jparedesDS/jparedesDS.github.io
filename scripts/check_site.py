@@ -53,9 +53,11 @@ BLOG_POSTS = {
     "/en/blog/2026/12/27/lol-minimap-tracking/":
         "Seguimiento de campeones de League of Legends en el minimapa con YOLO11m",
     "/en/blog/2026/12/30/propovcs2-lab/":
-        "PROPOVCS2 LAB: un mapa de calentamiento para CS2, sobre los hitbox reales",
-    "/en/blog/2026/12/30/he-tennis-cs2/":
+        "PROPOVCS2 LAB: un mapa de puntería para CS2, sobre los hitbox reales",
+    "/en/blog/2026/12/30/he-tennis/":
         "he_tennis en CS2: un clásico de Counter-Strike 1.6, reconstruido a partir de su .bsp",
+    "/en/blog/2026/12/30/he-tennis-cs2/":
+        "he_tennis_cs2: el clásico de 1.6, en una azotea al atardecer",
 }
 
 
@@ -521,6 +523,9 @@ MODS = (
     {"image": "he-tennis-cs2.jpg", "date": "2026-12",
      "links": ("/en/blog/2026/12/30/he-tennis-cs2/",
                "https://propovcs2.com/")},
+    {"image": "he-tennis.jpg", "date": "2026-12",
+     "links": ("/en/blog/2026/12/30/he-tennis/",
+               "https://propovcs2.com/")},
     {"image": "propovcs2-lab-night.png", "date": "2026-12",
      "links": ("/en/blog/2026/12/30/propovcs2-lab/",
                "https://steamcommunity.com/sharedfiles/filedetails/"
@@ -528,7 +533,19 @@ MODS = (
                "https://propovcs2.com/")},
 )
 PRIVATE_MOD_REPOS = ("github.com/jparedesDS/propovcs2-lab",
-                     "github.com/jparedesDS/he_tennis")
+                     "github.com/jparedesDS/he_tennis",
+                     "github.com/jparedesDS/he_tennis_cs2")
+# Home page (2026-12-30): a "Mods" chip row under the active projects,
+# with the same markup, one chip per mod linked to its blog post.
+HOME_MODS = {
+    "/": ("Mods", ""),
+    "/en/": ("Mods", "?lang=en"),
+}
+HOME_MOD_LINKS = (
+    ("PROPOVCS2 LAB", "/en/blog/2026/12/30/propovcs2-lab/"),
+    ("he_tennis", "/en/blog/2026/12/30/he-tennis/"),
+    ("he_tennis_cs2", "/en/blog/2026/12/30/he-tennis-cs2/"),
+)
 
 
 def check_mods():
@@ -599,6 +616,34 @@ def check_mods():
         if nav is None or not _href_present(nav.group(0), want):
             failures.append("%s: ~/mods does not link %s" % (route, want))
     checks.append(("mods menu entry", failures))
+
+    for route, (label, suffix) in HOME_MODS.items():
+        failures = []
+        text, _ = _parse(route)
+        if text is None:
+            checks.append(("home mods row " + route, ["missing page"]))
+            continue
+        blocks = re.findall(
+            r'<div\b[^>]*\bclass=(?:"activeProjects"|activeProjects(?=[\s>]))'
+            r'[\s\S]*?</div>\s*</div>', text)
+        if len(blocks) != 2:
+            failures.append("expected 2 chip rows, found %d" % len(blocks))
+        else:
+            row = blocks[1]
+            found = re.search(r'class=(?:"activeProjectsLabel"|activeProjectsLabel)'
+                              r'[^>]*>([^<]*)<', row)
+            if found is None or found.group(1).strip() != label:
+                failures.append("second row label is not %r" % label)
+            anchors = re.findall(r'<a\b[^>]*\bhref=("[^"]*"|[^\s>]+)[^>]*>([^<]*)<',
+                                 row)
+            got = [(name.strip(), href.strip('"').replace("&amp;", "&"))
+                   for href, name in anchors]
+            want = [(name, url + suffix) for name, url in HOME_MOD_LINKS]
+            if got != want:
+                failures.append("mod chips %r, want %r" % (got, want))
+            if "target=" in row:
+                failures.append("mod chips open a new tab")
+        checks.append(("home mods row " + route, failures))
 
     failures = []
     for path in (ROOT / "dist").rglob("*.html"):
@@ -992,10 +1037,10 @@ PAGE_DESCRIPTIONS = {
                    "inspección de soldadura y penetrantes, Aprova Mossos, "
                    "subany.site, "
                    "CleanYourMail, CleanYourPhone, Pro POV CS2 y DocFlow."),
-    "/mods/": ("Mods y mapas de Jose Paredes para videojuegos: he_tennis, "
-               "el clásico de CS 1.6 reconstruido para CS2, y PROPOVCS2 "
-               "LAB, un mapa gratuito de calentamiento de puntería en la "
-               "workshop de Steam."),
+    "/mods/": ("Mods y mapas de Jose Paredes para Counter-Strike 2: "
+               "PROPOVCS2 LAB, un mapa gratuito de puntería en la workshop "
+               "de Steam, y he_tennis y he_tennis_cs2, el clásico de CS 1.6 "
+               "reconstruido."),
     "/repositories/": ("Todos los repositorios públicos de GitHub y los "
                        "modelos de visión artificial en Hugging Face de "
                        "Jose Paredes, en un solo lugar."),
@@ -1017,10 +1062,10 @@ PAGE_DESCRIPTIONS = {
                       "penetrant inspection, Aprova Mossos, subany.site, "
                       "CleanYourMail, "
                       "CleanYourPhone, Pro POV CS2 and DocFlow."),
-    "/en/mods/": ("Mods and maps for video games by Jose Paredes: "
-                  "he_tennis, the CS 1.6 classic rebuilt for CS2, and "
-                  "PROPOVCS2 LAB, a free aim warm-up map on the Steam "
-                  "Workshop."),
+    "/en/mods/": ("Mods and maps for Counter-Strike 2 by Jose Paredes: "
+                  "PROPOVCS2 LAB, a free aim map on the Steam Workshop, and "
+                  "he_tennis and he_tennis_cs2, the CS 1.6 classic "
+                  "rebuilt."),
     "/en/repositories/": ("Every public GitHub repository and computer "
                           "vision model on Hugging Face by Jose Paredes, in "
                           "one place."),
@@ -1647,6 +1692,7 @@ ARTICLE_IMAGES = {
         "/images/cleanyourphone-app-review.png",
     "/en/blog/2026/12/27/lol-minimap-tracking/": "/images/lol-minimap-pred.jpg",
     "/en/blog/2026/12/30/propovcs2-lab/": "/images/propovcs2-lab-night.png",
+    "/en/blog/2026/12/30/he-tennis/": "/images/he-tennis.jpg",
     "/en/blog/2026/12/30/he-tennis-cs2/": "/images/he-tennis-cs2.jpg",
 }
 

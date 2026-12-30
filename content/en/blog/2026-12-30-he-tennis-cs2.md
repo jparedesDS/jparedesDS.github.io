@@ -1,169 +1,187 @@
 ---
-title: "he_tennis in CS2: a Counter-Strike 1.6 classic, rebuilt from its .bsp"
-title_es: "he_tennis en CS2: un clásico de Counter-Strike 1.6, reconstruido a partir de su .bsp"
-date: 2026-12-30T03:00:00+01:00
+title: "he_tennis_cs2: the 1.6 classic, on a rooftop at sunset"
+title_es: "he_tennis_cs2: el clásico de 1.6, en una azotea al atardecer"
+date: 2026-12-30T06:00:00+01:00
 draft: false
 lang: en
 locale: en_US
-description: "How the CS 1.6 community map he_tennis was rebuilt for Counter-Strike 2 by reading the planes, brushes and entities of the original .bsp: one glass wall, 68 HE grenades, a 1:1 scale and light fitted to the original lightmaps."
-description_es: "Cómo se reconstruyó para Counter-Strike 2 el mapa de la comunidad de CS 1.6 he_tennis leyendo los planos, los sólidos y las entidades del .bsp original: un cristal, 68 granadas HE, escala 1:1 y la luz ajustada a los lightmaps del original."
-summary: "The second map in Mods: he_tennis, the grenade-tennis classic of CS 1.6, rebuilt for CS2 by a generator that reads the original .bsp instead of measuring it by eye. What is the same, what had to change and what is still missing."
-summary_es: "El segundo mapa de Mods: he_tennis, el clásico del tenis con granadas de CS 1.6, reconstruido para CS2 con un generador que lee el .bsp original en lugar de medirlo a ojo. Qué es igual, qué ha tenido que cambiar y qué falta todavía."
-readTime: 5
-tags: [cs2, counter-strike, mods, source-2, goldsrc, python]
+description: "he_tennis_cs2 puts the exact measurements of the CS 1.6 map he_tennis inside a glass padel court on a rooftop at sunset, for Counter-Strike 2: the same solids, a sun from the side that blinds neither team and reflections drawn by code."
+description_es: "he_tennis_cs2 lleva las medidas exactas del mapa de CS 1.6 he_tennis a una pista de pádel de cristal en una azotea al atardecer, para Counter-Strike 2: los mismos sólidos, un sol de lado que no ciega a ningún equipo y reflejos dibujados por código."
+summary: "The third map in Mods: he_tennis with a modern look. A glass padel court on a rooftop at sunset, built on the same solids as the exact copy, with a test that fails if anything you can touch moves a single unit."
+summary_es: "El tercer mapa de Mods: he_tennis con un aspecto actual. Una pista de pádel de cristal en una azotea al atardecer, sobre los mismos sólidos que la copia exacta, con un test que falla si algo que puedes tocar se mueve una sola unidad."
+readTime: 4
+tags: [cs2, counter-strike, mods, source-2, python]
 slug: "he-tennis-cs2"
 images: ["/images/he-tennis-cs2.jpg"]
 ---
 
 {{< lang-panel en >}}
-**Two teams, one glass wall, 68 grenades.** `he_tennis` is a community classic of Counter-Strike 1.6: a closed room cut in two by a sheet of glass, with HE grenades all over the floor. This is a rebuild for Counter-Strike 2, made from the original `.bsp`: the same room, the same glass, the same grenades on the floor and the same hidden AWPs. It is part of [propovcs2.com](https://propovcs2.com/), like [PROPOVCS2 LAB](/en/blog/2026/12/30/propovcs2-lab/).
+**The 1.6 classic, on a rooftop at sunset.** Two teams, one glass wall and 68 grenades: the measurements of the original `he_tennis`, inside a glass padel court high above the city. It is the sibling of [he_tennis](/en/blog/2026/12/30/he-tennis/), the exact copy, and part of [propovcs2.com](https://propovcs2.com/).
 
-The code is private and the map is not on the Steam Workshop yet, so this post is the tour: how it plays, what is the same as in 1.6 and what had to change.
+The code is private and the map is not on the Steam Workshop yet, so this post is the tour: how it plays, what is new and what does not change. Every picture is from the game.
 
-![Top: he_tennis in Counter-Strike 1.6, a screenshot from GameMaps. Bottom: the copy in CS2, from the same camera](/images/he-tennis-comparison.jpg)
-
-Top: the original in Counter-Strike 1.6. Bottom: the copy in CS2, from the same camera.
+![The blue court behind the glass, with the sun setting behind the city](/images/he-tennis-cs2-court.jpg)
 
 ## How to play
 
 1. **Pick up a grenade.** Nobody starts with one: they are on the floor, 30 on each side.
-2. **Throw it over the glass.** The glass works like a tennis net: it does not break, and a low throw comes back to you.
+2. **Throw it over the glass.** The glass works like a tennis net: it does not break, and a low throw comes back to you. The line of light on top shows you how high to throw.
 3. **Climb for the AWP.** Three invisible ladders on the side wall of each court take you up to a ledge with an AWP and four more grenades.
 
 There is no buying, no bomb and no hostages. Every weapon is back in its place on the next round.
 
-![Left: a low grenade bounces off the glass. Right: a high one goes over it](/images/he-tennis-grenades.jpg)
+![The court from the eyes of a T player: the glass net, the blue floor and the CT ledge](/images/he-tennis-cs2-player.jpg)
 
-## Read, not measured
+## What is new
 
-Nothing was measured by eye. The generator reads the planes, the brushes and the entities of the original map and writes them again in Source 2, in the same units.
+| Part | What you see |
+|---|---|
+| **Glass court** | Glass instead of concrete on the four sides, held by a steel frame like a padel court |
+| **Rooftop** | A wooden deck, palm trees and hedges, with a city and mountains behind them |
+| **Sunset** | A low sun with real shadows. It comes in from the side, so it blinds neither team |
+| **Court** | Painted blue concrete with lines and a fine grain, and reflections made for this room |
+| **Light** | Four floodlights with their beams, and a white line on top of the glass |
+| **Team colors** | Amber line on the T ledge, blue line on the CT ledge |
+| **Radar** | The court, the glass, the ledges and the terrace, with the PRO POV icon behind them |
 
-| Part | Original and copy |
+![The court from above, on the rooftop, with the city around it](/images/he-tennis-cs2-city.jpg)
+
+![The line of light on top of the glass and the CT ledge, with its blue line](/images/he-tennis-cs2-light.jpg)
+
+The sun and the lamps stay out of the line between the two teams, so nobody plays against the glare.
+
+![The radar: the blue court, the glass, the ledges in the color of each team and the palm trees](/images/he-tennis-cs2-radar.png)
+
+The radar is drawn from the same solids as the map, and like in `he_tennis` it does not show the ladders or the AWPs.
+
+## What does not change
+
+Everything you can touch is where it was in 1.6. A test compares the map with `he_tennis`, which is read from the original map, and fails if a single unit moves.
+
+| Part | Original and this map |
 |---|---|
 | **Room** | 1536 × 640 × 688 units, one court on each side |
 | **Glass** | 32 units thick, 144 high, wall to wall, unbreakable |
 | **Grenades** | 60 on the floor and 8 on the ledges |
 | **AWP** | 2, one on each ledge |
-| **Ledges** | T side at 446 units, CT side at 448 |
+| **Ledges** | T side at 446 units, CT side at 448, like the original |
 | **Ladders** | 3 on each side, invisible |
 | **Players** | 5 spawns for each team, in their original positions |
 
-The ledges are the best example of why it reads the file. The original is not symmetrical, the T ledge is two units lower than the CT one, and a copy made by eye would have made them equal. This one keeps the difference.
+The frame, the lamps, the lines and the city are only there to look at: grenades and players go through them, or never reach them. The glass on the sides works like the old concrete walls, so grenades bounce off it in the same places, and a throw from `he_tennis` lands in the same place here.
 
-The look follows the same rule: the light was fitted to the lightmaps of the original, and the colours to a 1.6 screenshot taken from the same camera.
+![The same camera in Counter-Strike 1.6, in he_tennis and in he_tennis_cs2](/images/he-tennis-cs2-comparison.jpg)
 
-## What is different
+The same camera in Counter-Strike 1.6, in `he_tennis` and in `he_tennis_cs2`.
 
-- **Grenades fly like in CS2.** The physics belong to the game, so your 1.6 throws will not land in the same place.
-- **CTs look at the glass when they spawn.** In the original they looked at the wall.
-- **Ladders are solid in CS2.** Right against the wall you cannot grab them with a jump: take a short run.
-- **A small propovcs2.com logo** at the bottom of each back wall. It is the only thing that was not in the original.
+## Two looks, one set of measurements
 
-![The back wall of the T court, with the small propovcs2.com logo near the floor](/images/he-tennis-wall.jpg)
+It comes from the same generator as `he_tennis`, and Hammer was not needed here either. The measurements are shared, and on top of them there are two looks: `classic`, as dark as in 1.6, and `cs2`, this one.
 
-## A map made from code
+- **One tool builds the glass, the frame, the rooftop, the city and the sun.**
+- **Another one paints the court** and adds the lines of light, the lamps and the textures.
+- **The reflections of the room are drawn by code too,** without a graphics card with ray tracing.
+- **The radar comes from the same solids** as the map.
 
-Hammer was not needed: the room, the textures and the lights are all generated by code, most of it Python, in four steps:
-
-1. **Reference.** It reads the original map from the `.zip` you download and checks that it is the same version, and it takes Valve's empty map from the installed Workshop Tools as a skeleton. Neither file is in the repository.
-2. **Build.** It turns the original into solids, weapons and spawns, and writes the Source 2 map with its lights, its sky and new textures.
-3. **Install.** It copies the addon, and it refuses to touch a folder it did not create.
-4. **Compile.** It compiles the map, and it stops if CS2 did not let it replace the map that is loaded.
-
-61 tests check the measurements against the original `.bsp`, that every solid is closed, that no weapon or player is inside a wall, that both courts get the same light and that the logo reads the right way round. The light tool and its tests come from PROPOVCS2 LAB.
+93 tests, 89 in Python and 4 in Node, check that nothing you can touch has moved from the original, that both teams get the same light, that the sun comes in from the side, that no light needs baking and that every texture the map uses is written.
 
 ## Known limits
 
-- It only runs from the CS2 Workshop Tools for now.
-- All the lights are dynamic, because baking them needs a graphics card with ray tracing.
-- The radar is empty: it has no picture of the room yet.
-- The far end of the floor is a little darker than in the original.
-- It has been tested on a local game with bots, not on a remote server.
+- It has only been tested from the Workshop Tools, on a local game with bots, not on a remote server.
+- All the lights are dynamic, because baking them needs a graphics card with ray tracing. It asks more of your graphics card than the dark version.
+- Ladders are solid in CS2. Right against the wall you cannot grab them with a jump: take a short run.
 
-## What comes next
-
-This post is about `he_tennis`, the exact copy, which is finished. `he_tennis_cs2`, the same map with a modern look, is in development. Neither is on the Steam Workshop yet; when they are, the links will be in [Mods](/en/mods/).
+It is at version 1.1.0, with its radar. It is not on the Steam Workshop yet; when it is, the link will be in [Mods](/en/mods/).
 
 ## Credits
 
-`he_tennis` is a community map for Counter-Strike 1.6, and it belongs to its author. The copy used as a reference comes from [GameMaps 12445](https://www.gamemaps.com/details/12445), and its files do not name who made it. If you know, [get in touch](/en/contact/) and the credit goes here. The top half of the comparison above is a screenshot of the original from that same page.
+`he_tennis` is a community map for Counter-Strike 1.6, and it belongs to its author. The copy used as a reference comes from [GameMaps 12445](https://www.gamemaps.com/details/12445), and its files do not name who made it. If you know, [get in touch](/en/contact/) and the credit goes here. The first picture of the comparison is a screenshot of the original from that same page. The city, the mountains, the palm trees, the hedges, the sky and the wood are Valve's, and come with CS2.
 
 Counter-Strike and Steam are trademarks of Valve Corporation, and this project is not affiliated with Valve.
 
 {{< /lang-panel >}}
 
 {{< lang-panel es >}}
-**Dos equipos, un cristal y 68 granadas.** `he_tennis` es un clásico de la comunidad de Counter-Strike 1.6: una sala cerrada partida en dos por un cristal, con granadas HE por todo el suelo. Esta es una reconstrucción para Counter-Strike 2 hecha a partir del `.bsp` original: la misma sala, el mismo cristal, las mismas granadas en el suelo y las mismas AWP escondidas. Es parte de [propovcs2.com](https://propovcs2.com/), igual que [PROPOVCS2 LAB](/en/blog/2026/12/30/propovcs2-lab/).
+**El clásico de 1.6, en una azotea al atardecer.** Dos equipos, un cristal y 68 granadas: las medidas del `he_tennis` original, dentro de una pista de pádel de cristal sobre la ciudad. Es el hermano de [he_tennis](/en/blog/2026/12/30/he-tennis/), la copia exacta, y es parte de [propovcs2.com](https://propovcs2.com/).
 
-El código es privado y el mapa todavía no está en la workshop de Steam, así que esta entrada es la visita guiada: cómo se juega, qué es igual que en 1.6 y qué ha tenido que cambiar.
+El código es privado y el mapa todavía no está en la workshop de Steam, así que esta entrada es la visita guiada: cómo se juega, qué hay nuevo y qué no cambia. Todas las imágenes son del juego.
 
-![Arriba, he_tennis en Counter-Strike 1.6, captura de GameMaps. Abajo, la copia en CS2, desde la misma cámara](/images/he-tennis-comparison.jpg)
-
-Arriba, el original en Counter-Strike 1.6. Abajo, la copia en CS2, desde la misma cámara.
+![La pista azul detrás del cristal, con el sol poniéndose tras la ciudad](/images/he-tennis-cs2-court.jpg)
 
 ## Cómo se juega
 
 1. **Coge una granada.** Nadie empieza con una: están en el suelo, 30 en cada lado.
-2. **Lánzala por encima del cristal.** Hace de red de tenis: no se rompe, y un tiro bajo vuelve hacia ti.
+2. **Lánzala por encima del cristal.** Hace de red de tenis: no se rompe, y un tiro bajo vuelve hacia ti. La línea de luz de arriba te dice a qué altura tirar.
 3. **Sube a por la AWP.** Tres escaleras invisibles en la pared lateral de cada campo llevan a una repisa con una AWP y cuatro granadas más.
 
 No hay compra, bomba ni rehenes. Todas las armas vuelven a su sitio en la ronda siguiente.
 
-![Izquierda: una granada baja rebota en el cristal. Derecha: una alta pasa por encima](/images/he-tennis-grenades.jpg)
+![La pista desde los ojos de un jugador T: la red de cristal, el suelo azul y la repisa de los CT](/images/he-tennis-cs2-player.jpg)
 
-## Leído, no medido
+## Qué hay nuevo
 
-Nada está medido a ojo. El generador lee los planos, los sólidos y las entidades del mapa original y los vuelve a escribir en Source 2, en las mismas unidades.
+| Parte | Qué se ve |
+|---|---|
+| **Pista de cristal** | Cristal en lugar de hormigón en los cuatro lados, con una estructura de acero como la de una pista de pádel |
+| **Azotea** | Tarima de madera, palmeras y setos, con una ciudad y montañas al fondo |
+| **Atardecer** | Un sol bajo con sombras de verdad. Entra de lado, así que no ciega a ningún equipo |
+| **Pista** | Hormigón pintado de azul, con líneas y grano fino, y reflejos hechos para esta sala |
+| **Luz** | Cuatro focos con sus haces y una línea blanca sobre el cristal |
+| **Colores de equipo** | Línea ámbar en la repisa de T y azul en la de CT |
+| **Radar** | La pista, el cristal, las repisas y la terraza, con el icono de PRO POV detrás |
 
-| Parte | Original y copia |
+![La pista desde arriba, en la azotea, con la ciudad alrededor](/images/he-tennis-cs2-city.jpg)
+
+![La línea de luz sobre el cristal y la repisa de los CT, con su línea azul](/images/he-tennis-cs2-light.jpg)
+
+El sol y los focos quedan fuera de la línea entre los dos equipos, así que nadie juega deslumbrado.
+
+![El radar: la pista azul, el cristal, las repisas con el color de cada equipo y las palmeras](/images/he-tennis-cs2-radar.png)
+
+El radar se dibuja con los mismos sólidos que el mapa y, como en `he_tennis`, no enseña las escaleras ni las AWP.
+
+## Qué no cambia
+
+Todo lo que puedes tocar está donde estaba en 1.6. Un test compara el mapa con `he_tennis`, que sale del mapa original, y falla si se mueve una sola unidad.
+
+| Parte | Original y este mapa |
 |---|---|
 | **Sala** | 1536 × 640 × 688 unidades, un campo a cada lado |
 | **Cristal** | 32 unidades de grosor, 144 de alto, de pared a pared, irrompible |
 | **Granadas** | 60 en el suelo y 8 en las repisas |
 | **AWP** | 2, una en cada repisa |
-| **Repisas** | La de T a 446 unidades y la de CT a 448 |
+| **Repisas** | La de T a 446 unidades y la de CT a 448, como en el original |
 | **Escaleras** | 3 en cada lado, invisibles |
 | **Jugadores** | 5 apariciones por equipo, en sus posiciones originales |
 
-Las repisas son el mejor ejemplo de por qué se lee el archivo. El original no es simétrico, la repisa de T está dos unidades más baja que la de CT, y una copia a ojo las habría dejado iguales. Esta conserva la diferencia.
+La estructura, los focos, las líneas y la ciudad son solo para mirar: las granadas y los jugadores los atraviesan, o nunca llegan a ellos. El cristal de los lados hace lo mismo que las antiguas paredes de hormigón, así que las granadas rebotan en los mismos sitios, y un tiro de `he_tennis` cae aquí en el mismo sitio.
 
-El aspecto sigue la misma regla: la luz está ajustada a los lightmaps del original, y los colores, a una captura de 1.6 hecha desde la misma cámara.
+![La misma cámara en Counter-Strike 1.6, en he_tennis y en he_tennis_cs2](/images/he-tennis-cs2-comparison.jpg)
 
-## Qué cambia
+La misma cámara en Counter-Strike 1.6, en `he_tennis` y en `he_tennis_cs2`.
 
-- **Las granadas vuelan como en CS2.** La física es la del juego, así que tus tiros de 1.6 no caerán en el mismo sitio.
-- **Los CT miran al cristal al aparecer.** En el original miraban a la pared.
-- **Las escaleras son sólidas en CS2.** Pegado a la pared no te agarras saltando: coge algo de carrerilla.
-- **Un logo pequeño de propovcs2.com** al pie de cada pared del fondo. Es lo único que no estaba en el original.
+## Dos aspectos, unas mismas medidas
 
-![La pared del fondo del campo T, con el logo pequeño de propovcs2.com cerca del suelo](/images/he-tennis-wall.jpg)
+Sale del mismo generador que `he_tennis`, y aquí tampoco hizo falta Hammer. Las medidas son compartidas y, encima de ellas, hay dos aspectos: `classic`, tan oscuro como en 1.6, y `cs2`, este.
 
-## Un mapa hecho con código
+- **Una herramienta levanta el cristal, la estructura, la azotea, la ciudad y el sol.**
+- **Otra pinta la pista** y pone las líneas de luz, los focos y las texturas.
+- **Los reflejos de la sala también se dibujan por código,** sin una gráfica con trazado de rayos.
+- **El radar sale de los mismos sólidos** que el mapa.
 
-No hizo falta Hammer: la sala, las texturas y las luces se generan por código, casi todo en Python, en cuatro pasos:
-
-1. **Referencia.** Lee el mapa original del `.zip` que descargas y comprueba que es la misma versión, y toma como esqueleto el mapa vacío de Valve de las Workshop Tools instaladas. Ninguno de los dos archivos está en el repositorio.
-2. **Generación.** Convierte el original en sólidos, armas y apariciones, y escribe el mapa de Source 2 con sus luces, su cielo y texturas nuevas.
-3. **Instalación.** Copia el addon, y no toca ninguna carpeta que no haya creado.
-4. **Compilación.** Compila el mapa, y se detiene si CS2 no le ha dejado sustituir el que está cargado.
-
-61 tests comprueban las medidas contra el `.bsp` original, que cada sólido esté cerrado, que ningún arma ni jugador quede dentro de una pared, que los dos campos reciban la misma luz y que el logo no salga del revés. La herramienta de la luz y sus tests vienen de PROPOVCS2 LAB.
+93 tests, 89 de Python y 4 de Node, comprueban que nada de lo que puedes tocar se ha movido respecto al original, que los dos equipos reciben la misma luz, que el sol entra de lado, que ninguna luz necesita hornearse y que se escriben todas las texturas que usa el mapa.
 
 ## Límites conocidos
 
-- De momento solo se abre desde las Workshop Tools de CS2.
-- Todas las luces son dinámicas, porque hornearlas exige una gráfica con trazado de rayos.
-- El radar sale vacío: aún no tiene imagen de la sala.
-- El suelo del fondo queda algo más oscuro que en el original.
-- Está probado en una partida local con bots, no en un servidor remoto.
+- Solo está probado desde las Workshop Tools, en una partida local con bots, no en un servidor remoto.
+- Todas las luces son dinámicas, porque hornearlas exige una gráfica con trazado de rayos. Pide más a tu gráfica que la versión oscura.
+- Las escaleras son sólidas en CS2. Pegado a la pared no te agarras saltando: coge algo de carrerilla.
 
-## Lo que viene
-
-Esta entrada trata de `he_tennis`, la copia exacta, que está terminada. `he_tennis_cs2`, el mismo mapa con un aspecto actual, está en desarrollo. Ninguno está todavía en la workshop de Steam; cuando lo estén, los enlaces estarán en [Mods](/mods/).
+Va por la versión 1.1.0, con su radar. Todavía no está en la workshop de Steam; cuando lo esté, el enlace estará en [Mods](/mods/).
 
 ## Créditos
 
-`he_tennis` es un mapa de la comunidad de Counter-Strike 1.6, y es de su autor. La copia de referencia viene de [GameMaps 12445](https://www.gamemaps.com/details/12445), y sus archivos no dicen quién lo hizo. Si lo sabes, [escríbeme](/contact/) y el crédito aparecerá aquí. La mitad de arriba de la comparación es una captura del original de esa misma página.
+`he_tennis` es un mapa de la comunidad de Counter-Strike 1.6, y es de su autor. La copia de referencia viene de [GameMaps 12445](https://www.gamemaps.com/details/12445), y sus archivos no dicen quién lo hizo. Si lo sabes, [escríbeme](/contact/) y el crédito aparecerá aquí. La primera imagen de la comparación es una captura del original de esa misma página. La ciudad, las montañas, las palmeras, los setos, el cielo y la madera son de Valve y vienen con CS2.
 
 Counter-Strike y Steam son marcas de Valve Corporation, y este proyecto no está afiliado a Valve.
 

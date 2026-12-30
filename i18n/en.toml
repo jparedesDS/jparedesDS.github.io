@@ -92,6 +92,9 @@
 [active_projects]
     other = "Active projects"
 
+[active_mods]
+    other = "Mods"
+
 # Bilingual 404 page (Task 8). The English block is rendered with i18n;
 # the Spanish block reads i18n/es.toml, because Hugo's i18n function
 # only resolves the language of the page being built.

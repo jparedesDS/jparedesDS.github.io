@@ -207,3 +207,18 @@ url = "https://www.cleanyourphone.org/"
 name = "cleanyourmail.org"
 url = "https://www.cleanyourmail.org/"
 
+# Home page, under the active projects: one chip per mod, linked to its
+# blog post (the repositories are private). The English home adds
+# ?lang=en so the post opens in English.
+[[params.activeMods]]
+name = "PROPOVCS2 LAB"
+url = "/en/blog/2026/12/30/propovcs2-lab/"
+
+[[params.activeMods]]
+name = "he_tennis"
+url = "/en/blog/2026/12/30/he-tennis/"
+
+[[params.activeMods]]
+name = "he_tennis_cs2"
+url = "/en/blog/2026/12/30/he-tennis-cs2/"
+

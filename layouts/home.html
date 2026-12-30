@@ -40,6 +40,18 @@
                         </div>
                     </div>
                     {{ end }}
+                    {{ with .Site.Params.activeMods }}
+                    <div class="activeProjects">
+                        <p class="activeProjectsLabel">{{ i18n "active_mods" }}</p>
+                        <div class="activeProjectsLinks">
+                            {{ range . }}
+                            {{ $url := .url }}
+                            {{ if and (eq $.Site.Language.Lang "en") (hasPrefix $url "/en/blog/") }}{{ $url = printf "%s?lang=en" $url }}{{ end }}
+                            <a href="{{ $url }}">{{ .name }} <span aria-hidden="true">↗</span></a>
+                            {{ end }}
+                        </div>
+                    </div>
+                    {{ end }}
                 </div>
             </main>
         </div>
