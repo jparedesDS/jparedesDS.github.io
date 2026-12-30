@@ -78,16 +78,20 @@ defaultContentLanguageInSubdir = false
     weight = 1
     url = "projects/"
   [[menu.header]]
-    name = "repos"
+    name = "mods"
     weight = 2
+    url = "mods/"
+  [[menu.header]]
+    name = "repos"
+    weight = 3
     url = "repositories/"
   [[menu.header]]
     name = "blog"
-    weight = 3
+    weight = 4
     url = "blog/"
   [[menu.header]]
     name = "contact"
-    weight = 4
+    weight = 5
     url = "contact/"
 
 [params]

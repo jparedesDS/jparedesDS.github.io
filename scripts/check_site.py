@@ -52,6 +52,8 @@ BLOG_POSTS = {
         "Un solo número para un jugador de CS2: un score de rendimiento con estadísticas de HLTV",
     "/en/blog/2026/12/27/lol-minimap-tracking/":
         "Seguimiento de campeones de League of Legends en el minimapa con YOLO11m",
+    "/en/blog/2026/12/30/propovcs2-lab/":
+        "PROPOVCS2 LAB: un mapa de calentamiento para CS2, sobre los hitbox reales",
 }
 
 
@@ -66,10 +68,10 @@ PUBLISHED_POSTS = [r for r in BLOG_POSTS if _post_is_due(r)]
 
 ROUTES = [
     # Spanish is the default language and lives at the root; English at /en/.
-    "/", "/about/", "/projects/", "/contact/", "/privacy/",
+    "/", "/about/", "/projects/", "/mods/", "/contact/", "/privacy/",
     "/repositories/", "/cv/",
-    "/en/", "/en/about/", "/en/projects/", "/en/contact/", "/en/privacy/",
-    "/en/repositories/", "/en/cv/",
+    "/en/", "/en/about/", "/en/projects/", "/en/mods/", "/en/contact/",
+    "/en/privacy/", "/en/repositories/", "/en/cv/",
     # The blog only exists in English.
     "/en/blog/", "/en/blog/search/", "/en/blog/tags/", "/en/blog/tags/hls/",
     "/en/blog/archives/", "/en/blog/faq/",
@@ -103,6 +105,7 @@ PAGE_PAIRS = [
     ("/", "/en/"),
     ("/about/", "/en/about/"),
     ("/projects/", "/en/projects/"),
+    ("/mods/", "/en/mods/"),
     ("/contact/", "/en/contact/"),
     ("/privacy/", "/en/privacy/"),
     ("/repositories/", "/en/repositories/"),
@@ -506,6 +509,101 @@ def check_hiring():
     return checks
 
 
+# Mods section (2026-12-30): one gallery card per mod, with the same
+# card markup as Projects. The mod repositories are private, so each
+# card links its blog post and its public page (Steam Workshop), and no
+# page may link a private mod repository.
+MOD_ROUTES = {"/mods/": "es", "/en/mods/": "en"}
+MODS = (
+    {"image": "propovcs2-lab-night.png", "date": "2026-12",
+     "links": ("/en/blog/2026/12/30/propovcs2-lab/",
+               "https://steamcommunity.com/sharedfiles/filedetails/"
+               "?id=3866184653",
+               "https://propovcs2.com/")},
+)
+PRIVATE_MOD_REPOS = ("github.com/jparedesDS/propovcs2-lab",)
+
+
+def check_mods():
+    """Mods gallery, menu entry and private-repo assertions."""
+    checks = []
+    for route, lang in MOD_ROUTES.items():
+        failures = []
+        text, _ = _parse(route)
+        if text is None:
+            checks.append(("mods " + route, ["missing page"]))
+            continue
+        if _class_pos(text, "projectGallery") == -1:
+            failures.append("no .projectGallery markup")
+        if not re.search(r'<main\b[^>]*class="main mainWide"', text):
+            failures.append("does not use the wide container")
+        rows = re.findall(
+            r'<section\b[^>]*\bclass=(?:"projectRow[^"]*"|projectRow(?=[\s>]))'
+            r'[\s\S]*?</section>', text)
+        if len(rows) != len(MODS):
+            failures.append("expected %d mod rows, found %d"
+                            % (len(MODS), len(rows)))
+        for index, (row, mod) in enumerate(zip(rows, MODS)):
+            tags = re.findall(r"<img\b[^>]*>", row)
+            if len(tags) != 1:
+                failures.append("row %d has %d images" % (index + 1, len(tags)))
+            else:
+                src = _attr(tags[0], "src") or ""
+                if src != "/images/" + mod["image"]:
+                    failures.append("row %d image %r" % (index + 1, src))
+                elif not (ROOT / "dist" / src.lstrip("/")).is_file():
+                    failures.append("row %d image missing: %s"
+                                    % (index + 1, src))
+                if not (_attr(tags[0], "alt") or "").strip():
+                    failures.append("row %d image lacks alt text" % (index + 1))
+            for name in ("projectBody", "projectChips", "projectLinks"):
+                if _class_pos(row, name) == -1:
+                    failures.append("row %d lacks .%s" % (index + 1, name))
+            date_match = re.search(
+                r'<p\b[^>]*\bclass=(?:"projectDate"|projectDate(?=[\s>]))'
+                r'[^>]*>([^<]*)</p>', row)
+            if date_match is None or date_match.group(1).strip() != mod["date"]:
+                failures.append("row %d date is not %s" % (index + 1, mod["date"]))
+            for url in mod["links"]:
+                if lang == "en" and url.startswith("/en/blog/"):
+                    url += "?lang=en"
+                if not _href_present(row, url):
+                    failures.append("row %d misses link %s" % (index + 1, url))
+            private = "Privado" if lang == "es" else "Private"
+            if "<li>%s</li>" % private not in row:
+                failures.append("row %d is not labelled %s"
+                                % (index + 1, private))
+        checks.append(("mods " + route, failures))
+
+    # Every page with the site header lists ~/mods between ~/projects
+    # and ~/repos, pointing at the mods page of its language.
+    failures = []
+    for route in MENU_ROUTES:
+        text, _ = _parse(route)
+        if text is None:
+            failures.append("%s: missing page" % route)
+            continue
+        nav = re.search(r'<nav\b[^>]*\bid=(?:"site-menu"|site-menu)[\s\S]*?</nav>',
+                        text)
+        labels = re.findall(r">~/([a-z]+)<", nav.group(0)) if nav else []
+        if labels[:3] != ["about", "projects", "mods"] or "repos" not in labels:
+            failures.append("%s: menu order %r" % (route, labels))
+        want = "/en/mods/" if route.startswith("/en/") else "/mods/"
+        if nav is None or not _href_present(nav.group(0), want):
+            failures.append("%s: ~/mods does not link %s" % (route, want))
+    checks.append(("mods menu entry", failures))
+
+    failures = []
+    for path in (ROOT / "dist").rglob("*.html"):
+        body = path.read_text(encoding="utf-8", errors="replace")
+        for repo in PRIVATE_MOD_REPOS:
+            if repo in body:
+                failures.append("%s links the private repo %s"
+                                % (path.relative_to(ROOT), repo))
+    checks.append(("mods private repos not linked", failures))
+    return checks
+
+
 # Task 4: visual projects gallery. One column of eleven uniform cards,
 # each with a local image, alt text and live links, in both languages.
 # The main work (industrial vision) leads as a featured card; the rest
@@ -885,6 +983,9 @@ PAGE_DESCRIPTIONS = {
                    "inspección de soldadura y penetrantes, Aprova Mossos, "
                    "subany.site, "
                    "CleanYourMail, CleanYourPhone, Pro POV CS2 y DocFlow."),
+    "/mods/": ("Mods y mapas de Jose Paredes para videojuegos: PROPOVCS2 "
+               "LAB, un mapa gratuito de calentamiento de puntería para "
+               "Counter-Strike 2 en la workshop de Steam."),
     "/repositories/": ("Todos los repositorios públicos de GitHub y los "
                        "modelos de visión artificial en Hugging Face de "
                        "Jose Paredes, en un solo lugar."),
@@ -904,6 +1005,9 @@ PAGE_DESCRIPTIONS = {
                       "penetrant inspection, Aprova Mossos, subany.site, "
                       "CleanYourMail, "
                       "CleanYourPhone, Pro POV CS2 and DocFlow."),
+    "/en/mods/": ("Mods and maps for video games by Jose Paredes: "
+                  "PROPOVCS2 LAB, a free aim warm-up map for "
+                  "Counter-Strike 2 on the Steam Workshop."),
     "/en/repositories/": ("Every public GitHub repository and computer "
                           "vision model on Hugging Face by Jose Paredes, in "
                           "one place."),
@@ -1180,6 +1284,8 @@ OG_TITLES = {
     "/en/about/": "About",
     "/projects/": "Proyectos",
     "/en/projects/": "Projects",
+    "/mods/": "Mods",
+    "/en/mods/": "Mods",
     "/contact/": "Contacto",
     "/en/contact/": "Contact",
     "/privacy/": "Privacidad",
@@ -1527,6 +1633,7 @@ ARTICLE_IMAGES = {
     "/en/blog/2026/12/04/cleanyourphone-reversible-debloat/":
         "/images/cleanyourphone-app-review.png",
     "/en/blog/2026/12/27/lol-minimap-tracking/": "/images/lol-minimap-pred.jpg",
+    "/en/blog/2026/12/30/propovcs2-lab/": "/images/propovcs2-lab-night.png",
 }
 
 
@@ -3007,6 +3114,14 @@ def main():
         else:
             print("PASS " + label)
             project_passed += 1
+    mods_checks = check_mods()
+    mods_passed = 0
+    for label, failures in mods_checks:
+        if failures:
+            print("FAIL %s: %s" % (label, "; ".join(failures)))
+        else:
+            print("PASS " + label)
+            mods_passed += 1
     about_checks = check_about()
     about_passed = 0
     for label, failures in about_checks:
@@ -3099,6 +3214,7 @@ def main():
     if (passed == total and i18n_passed == len(i18n_checks)
             and hire_passed == len(hire_checks)
             and project_passed == len(project_checks)
+            and mods_passed == len(mods_checks)
             and about_passed == len(about_checks)
             and positioning_passed == len(positioning_checks)
             and contact_passed == len(contact_checks)
