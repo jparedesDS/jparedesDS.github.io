@@ -15,7 +15,13 @@
   } catch (error) {}
   if (lang !== 'es') return;
   document.documentElement.lang = 'es';
-  /* The welcome block of the blog index. */
+  window.blogSiteLanguage('es');
+  /* The tab title follows the translated heading (Archive, Tags). */
+  var heading = document.querySelector('.page-header h1[data-text-es]');
+  if (heading) {
+    document.title = document.title.replace(heading.textContent, heading.getAttribute('data-text-es'));
+  }
+  /* Blog menu, headings, months, pager and the welcome block. */
   document.querySelectorAll('[data-text-es]').forEach(function (el) {
     el.textContent = el.getAttribute('data-text-es');
   });
@@ -39,6 +45,8 @@
     if (title) {
       var target = item.querySelector('.entry-header h2, .archive-entry-title') || item;
       target.textContent = title;
+      var link = item.querySelector('.entry-link');
+      if (link) link.setAttribute('aria-label', 'enlace a la entrada ' + title);
     }
     var summary = item.getAttribute('data-summary-es');
     if (summary) {

@@ -1,4 +1,4 @@
-{{- define "title" }}Blog | {{ .Site.Params.author.name }}{{ end }}
+{{- define "title" }}Blog{{ with .Paginate .RegularPages.ByDate.Reverse }}{{ if gt .PageNumber 1 }} · {{ .PageNumber }}{{ end }}{{ end }} | {{ .Site.Params.author.name }}{{ end }}
 
 {{- define "main" }}
 
@@ -38,10 +38,10 @@
 <footer class="page-footer">
   <nav class="pagination">
     {{- if $paginator.HasPrev }}
-    <a class="prev" href="{{ $paginator.Prev.URL | absURL }}">«&nbsp;Prev</a>
+    <a class="prev" href="{{ $paginator.Prev.URL | absURL }}" data-text-es="«&nbsp;Anterior">«&nbsp;Prev</a>
     {{- end }}
     {{- if $paginator.HasNext }}
-    <a class="next" href="{{ $paginator.Next.URL | absURL }}">Next&nbsp;»</a>
+    <a class="next" href="{{ $paginator.Next.URL | absURL }}" data-text-es="Siguiente&nbsp;»">Next&nbsp;»</a>
     {{- end }}
   </nav>
 </footer>

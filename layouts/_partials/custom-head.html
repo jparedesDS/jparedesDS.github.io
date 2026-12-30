@@ -1,6 +1,5 @@
 <link rel="stylesheet" href="/consent.css">
-<script defer src="/consent.js?v=3" data-ga="G-Y85VJ3E6W4" data-privacy="{{ "privacy/" | relLangURL }}"></script>
-<script defer src="https://pulse.subtitleme.workers.dev/t.js" data-site="pk_42a58793b14cbd7af3c6"></script>
+<script defer src="/consent.js?v=4" data-ga="G-Y85VJ3E6W4" data-privacy="{{ "privacy/" | relLangURL }}"></script>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -56,7 +55,7 @@
 <meta property="og:site_name" content="{{ .Site.Title }}">
 <meta property="og:title" content="{{ $ogTitle }}">
 <meta property="og:description" content="{{ $ogDesc }}">
-<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:url" content="{{ partial "page-url.html" . }}">
 <meta property="og:locale" content="{{ if eq .Site.Language.Lang "es" }}es_ES{{ else }}en_US{{ end }}">
 {{- end }}
 {{- /* Social card image on every page (Task 7). The card itself is

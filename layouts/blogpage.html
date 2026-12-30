@@ -16,4 +16,15 @@
 
 </div>
 
+<script>
+(function () {
+  /* English content: English links unless the reader came in Spanish. */
+  var lang = 'en';
+  try {
+    lang = new URLSearchParams(window.location.search).get('lang') || localStorage.getItem('blog-lang') || 'en';
+  } catch (error) {}
+  window.blogSiteLanguage(lang === 'es' ? 'es' : 'en');
+})();
+</script>
+
 {{- end }}{{/* end main */ -}}

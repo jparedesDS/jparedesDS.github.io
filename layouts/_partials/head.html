@@ -1,8 +1,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{{- /* Override of the theme's head.html: identical, except that bilingual
-       blog articles describe themselves in Spanish, the language they
-       render first (see custom-head.html). Site pages set their SEO
+{{- /* Override of the theme's head.html. Bilingual blog articles describe
+       themselves in Spanish, the language they render first (see
+       custom-head.html). Site pages set their SEO
        description as `metaDescription`, not `description`: the theme's
        single.html would also print `description` under the h1. */ -}}
 {{- $description := .Description | default .Params.metaDescription | default .Site.Params.sitedescription }}
@@ -13,10 +13,14 @@
 
 {{ hugo.Generator }}
 
-<link rel="canonical" href="{{ .Permalink }}">
-{{- with .OutputFormats.Get "RSS" }}
+<link rel="canonical" href="{{ partial "page-url.html" . }}">
+{{- /* The feed Hugo makes for the home page lists Contact, CV and Privacy:
+       the home announces the blog feed instead. */ -}}
+{{- if .IsHome }}
+<link href="{{ "en/blog/index.xml" | absURL }}" rel="alternate" type="application/rss+xml" title="{{ .Site.Title }} · Blog">
+{{- else }}{{ with .OutputFormats.Get "RSS" }}
 <link href="{{ .Permalink }}" rel="alternate" type="application/rss+xml" title="{{ $.Site.Title }}">
-{{- end }}
+{{- end }}{{ end }}
 
 {{ $vars := dict
   "color" (or site.Params.styles.color "blue")

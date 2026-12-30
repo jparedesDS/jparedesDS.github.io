@@ -6,3 +6,30 @@
   <a href="/en/blog/archives/"{{ if eq $p "/en/blog/archives/" }} class="active" aria-current="page"{{ end }} data-text-en="Archive" data-text-es="Archivo">Archive</a>
   <a href="/en/blog/faq/"{{ if eq $p "/en/blog/faq/" }} class="active" aria-current="page"{{ end }} data-text-en="FAQ" data-text-es="Preguntas">FAQ</a>
 </nav>
+<script>
+/* The blog lives only under /en/, so its header, footer and consent
+   banner are those of the English site. For a reader in Spanish they
+   must lead back to the Spanish one: every site page has the same path
+   without the /en prefix. The language scripts of the blog call this. */
+window.blogSiteLanguage = function (lang) {
+  function apply() {
+    document.querySelectorAll('.headerWrapper a, .footerMeta a').forEach(function (link) {
+      var href = link.getAttribute('data-href-en') || link.getAttribute('href');
+      if (href.indexOf('/en/') !== 0) return;
+      link.setAttribute('data-href-en', href);
+      link.setAttribute('href', lang !== 'es' ? href :
+        href.indexOf('/en/blog/') === 0 ? '/en/blog/' : href.slice(3));
+    });
+    /* The FAQ exists only in English: there, just the links change. */
+    if (document.documentElement.lang !== lang) return;
+    document.querySelectorAll('.footerMeta [data-text-es]').forEach(function (el) {
+      el.textContent = el.getAttribute('data-text-' + lang);
+    });
+    var consent = document.querySelector('script[data-privacy]');
+    if (consent) consent.setAttribute('data-privacy', lang === 'es' ? '/privacy/' : '/en/privacy/');
+  }
+  apply();
+  /* The footer comes after this script. */
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
+};
+</script>

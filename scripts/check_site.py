@@ -149,7 +149,7 @@ REFRESH_TARGETS = {
 
 # Preserved standalone app pages (final review): they ship their own
 # markup, not the rebuilt dark shell, so they are exempt from the
-# social-tag, menu, consent, footer and pulse assertions — but they are
+# social-tag, menu, consent and footer assertions — but they are
 # still routes that must exist and render <main>.
 STANDALONE_PAGES = {
     "/cs2pov/",
@@ -2298,25 +2298,20 @@ def check_menu():
 # the footer. The consent script carries a language-aware data-privacy
 # attribute (/privacy/ EN, /es/privacy/ ES); the footer keeps the
 # existing copyright/built-with line and appends a localized
-# Privacy/Privacidad link. Pulse (first-party, cookieless) is
-# disclose-only per the controller ruling: it must keep loading
-# untouched, so the checks prove its tag survives and the consent
-# script never references it. The copy may only use the verified facts:
-# no legal entity, VAT number or retention claims.
+# Privacy/Privacidad link. The Pulse tracker was retired on 2026-12-30
+# (its Worker answers 404): neither its tag nor its disclosure may come
+# back. The copy may only use the verified facts: no legal entity, VAT
+# number or retention claims.
 PRIVACY_PAGES = ("/privacy/", "/en/privacy/")
 PRIVACY_LABELS = {"en": "Privacy", "es": "Privacidad"}
 PRIVACY_EMAIL = "jparedescolmenarejo@gmail.com"
 PRIVACY_GA_ID = "G-Y85VJ3E6W4"
-PULSE_SRC = "https://pulse.subtitleme.workers.dev/t.js"
-PULSE_SITE = "pk_42a58793b14cbd7af3c6"
 PRIVACY_FACTS = {
     "/en/privacy/": [
         ("Jose Paredes",), ("Madrid",),
         ("Google Analytics",), ("G-Y85VJ3E6W4",), ("_ga",),
         ("consent",),
-        ("pulse.subtitleme.workers.dev/t.js",), ("cookieless",),
-        ("localStorage",), ("pulse_vid",), ("sessionStorage",),
-        ("Do Not Track",),
+        ("localStorage",),
         ("ga_consent_v1",),
         (PRIVACY_EMAIL,),
     ],
@@ -2324,9 +2319,7 @@ PRIVACY_FACTS = {
         ("Jose Paredes",), ("Madrid",),
         ("Google Analytics",), ("G-Y85VJ3E6W4",), ("_ga",),
         ("consentimiento",),
-        ("pulse.subtitleme.workers.dev/t.js",), ("sin cookies",),
-        ("localStorage",), ("pulse_vid",), ("sessionStorage",),
-        ("Do Not Track",),
+        ("localStorage",),
         ("ga_consent_v1",),
         (PRIVACY_EMAIL,),
     ],
@@ -2339,8 +2332,7 @@ PRIVACY_BANNED = (r"\bVAT\b", r"\bCIF\b", r"\bNIF\b", r"\bS\.L\.",
 # Task 10 review: the required disclosures are asserted as whole
 # polarity-sensitive phrases on the normalized visible text, not as
 # bare keywords — deleting "If you decline, it never loads", dropping
-# the revocation steps or reversing the Do Not Track sentence must
-# fail. "banned" lists the reversed polarities explicitly.
+# the revocation steps must fail. "banned" lists the reversed polarities explicitly.
 PRIVACY_DISCLOSURES = {
     "/en/privacy/": {
         "required": [
@@ -2352,13 +2344,9 @@ PRIVACY_DISCLOSURES = {
             "reload the page",
             "the banner will appear again",
             "declining keeps google analytics off",
-            "page views, engagement and outbound clicks",
-            "respects the do not track",
-            "with do not track enabled, it does not track you",
         ],
         "banned": [
-            "does not respect the do not track",
-            "ignores do not track",
+            "pulse",
             "loads before you accept",
             "without your consent",
         ],
@@ -2381,13 +2369,9 @@ PRIVACY_DISCLOSURES = {
             "recarga la página",
             "el banner volverá a aparecer",
             "rechazar mantiene google analytics desactivado",
-            "páginas vistas, interacción y clics hacia sitios externos",
-            "respeta la señal do not track",
-            "si la tienes activada, no te rastrea",
         ],
         "banned": [
-            "no respeta la señal do not track",
-            "ignora do not track",
+            "pulse",
             "se carga antes de que aceptes",
             "sin tu consentimiento",
         ],
@@ -2401,12 +2385,10 @@ PRIVACY_DISCLOSURES = {
         ],
     },
 }
-# The consent and pulse tags must stay functionally identical (defer,
-# same URLs/attributes, nothing added): the full ordered attribute list
+# The consent tag must stay functionally identical (defer, same
+# URL/attributes, nothing added): the full ordered attribute list
 # is pinned, quoted and minified-bare forms alike.
-CONSENT_SRC = "/consent.js?v=3"
-PULSE_ATTRS = [("defer", None), ("src", PULSE_SRC),
-               ("data-site", PULSE_SITE)]
+CONSENT_SRC = "/consent.js?v=4"
 
 
 def _norm_text(html):
@@ -2488,7 +2470,7 @@ def check_privacy():
                 failures.append("missing disclosure: %r" % phrase)
         for phrase in PRIVACY_DISCLOSURES[route]["banned"]:
             if phrase in normalized:
-                failures.append("reversed disclosure present: %r" % phrase)
+                failures.append("banned disclosure present: %r" % phrase)
         for phrase in PRIVACY_DISCLOSURES[route]["unverified"]:
             if phrase in normalized:
                 failures.append("unverified promise present: %r" % phrase)
@@ -2553,31 +2535,6 @@ def check_privacy():
             failures.append("footer privacy link labelled %r, want %r"
                             % (links[0][1].strip(), label))
         checks.append(("footer privacy " + route, failures))
-
-    # Pulse is disclose-only (controller ruling): the complete tag
-    # (defer, same src/data-site, nothing added) must survive untouched
-    # on every shell page, and the consent script must not gate it.
-    for route in MENU_ROUTES:
-        failures = []
-        text, _ = _parse(route)
-        if text is None:
-            checks.append(("pulse untouched " + route, ["missing page"]))
-            continue
-        tags = [t for t in _script_tags(text)
-                if (_attr(t, "src") or "") == PULSE_SRC]
-        if len(tags) != 1:
-            failures.append("expected 1 pulse script tag, found %d"
-                            % len(tags))
-        else:
-            attrs = _tag_attrs(tags[0])
-            if attrs != PULSE_ATTRS:
-                failures.append("pulse tag attrs are %r, want %r"
-                                % (attrs, PULSE_ATTRS))
-        checks.append(("pulse untouched " + route, failures))
-    consent_js = (ROOT / "static" / "consent.js").read_text(encoding="utf-8")
-    checks.append(("consent.js does not touch pulse",
-                   ["consent.js references pulse"]
-                   if "pulse" in consent_js.lower() else []))
 
     return checks
 
@@ -3103,6 +3060,90 @@ def check_ui():
     if "update_repositories.py" not in workflow:
         failures.append("deploy workflow does not refresh repository data")
     checks.append(("ui auto refresh", failures))
+    checks.extend(_check_regressions())
+    return checks
+
+
+def _check_regressions():
+    """Bugs found by the 2026-12-30 review, kept from coming back."""
+    checks = []
+
+    # An id used twice makes #anchor links land on the wrong element
+    # (both language panels of a post can share a heading). No page loads
+    # the retired Pulse tracker either: its Worker no longer exists.
+    repeated, pulse = [], []
+    for page in sorted((ROOT / "dist").rglob("*.html")):
+        name = page.relative_to(ROOT / "dist").as_posix()
+        text = page.read_text(encoding="utf-8")
+        if "pulse.subtitleme" in text:
+            pulse.append(name)
+        ids = re.findall(r"""<[a-z][^>]*?\sid=(?:"([^"]*)"|([^\s">]+))""",
+                         re.sub(r"<script\b.*?</script>", "", text,
+                                flags=re.S))
+        ids = [a or b for a, b in ids]
+        twice = sorted({i for i in ids if ids.count(i) > 1})
+        if twice:
+            repeated.append("%s: %s" % (name, ", ".join(twice)))
+    checks.append(("ui unique ids", repeated))
+    checks.append(("ui no dead tracker", pulse))
+
+    # Page 2 onwards of the blog lists other posts than page 1, so each
+    # one is its own canonical URL and has its own title.
+    failures = []
+    titles = set()
+    pages = sorted((ROOT / "dist/en/blog/page").glob("*/index.html"))
+    for page in pages:
+        number = page.parent.name
+        if number == "1":
+            continue
+        route = "/en/blog/page/%s/" % number
+        text, parser = _parse(route)
+        if _norm(parser.canonical or "") != route:
+            failures.append("%s canonical is %r" % (route, parser.canonical))
+        title = re.search(r"<title>(.*?)</title>", text, re.S).group(1)
+        if title in titles or title == "Blog | Jose Paredes":
+            failures.append("%s repeats the title %r" % (route, title))
+        titles.add(title)
+    checks.append(("ui blog pagination urls", failures))
+
+    # The home page announces the blog feed, not a feed of site pages.
+    for route in ("/", "/en/"):
+        text, _ = _parse(route)
+        feeds = [_attr(t, "href") for t in re.findall(r"<link\b[^>]*>", text)
+                 if "application/rss+xml" in t]
+        checks.append(("ui home feed " + route,
+                       [] if [_norm(f) for f in feeds]
+                       == ["/en/blog/index.xml"] else ["feeds: %r" % feeds]))
+
+    # The CV sidebar offers the same sections as the header menu, and its
+    # blog link skips the /blog/ redirect and keeps the language.
+    for route, mods, blog in (
+            ("/cv/", "/mods/", "/en/blog/"),
+            ("/en/cv/", "/en/mods/", "/en/blog/?lang=en")):
+        text, _ = _parse(route)
+        side = re.search(r"cvSideSite.*?</nav>", text, re.S).group(0)
+        failures = ["no sidebar link to " + href for href in (mods, blog)
+                    if not re.search(r'href="?%s(?=["\s>])'
+                                     % re.escape(href), side)]
+        checks.append(("ui cv sidebar " + route, failures))
+
+    # The blog lives under /en/: every one of its pages must point its
+    # header and footer back to the Spanish site for readers in Spanish.
+    failures = []
+    for route in ("/en/blog/", "/en/blog/search/", "/en/blog/tags/",
+                  "/en/blog/tags/hls/", "/en/blog/archives/",
+                  "/en/blog/faq/", *PUBLISHED_POSTS):
+        text, _ = _parse(route)
+        if (text or "").count("blogSiteLanguage") < 2:
+            failures.append(route + " keeps the English header links")
+    checks.append(("ui blog header language", failures))
+
+    # Whoever already chose must be able to choose again.
+    consent = (ROOT / "static/consent.js").read_text(encoding="utf-8")
+    checks.append(("ui consent reset", []
+                   if -1 < consent.find("window.gaConsentReset =")
+                   < consent.find("if (choice === 'granted')")
+                   else ["gaConsentReset is defined after the early return"]))
     return checks
 
 

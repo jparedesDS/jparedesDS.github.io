@@ -3,7 +3,7 @@
 {{- if and (not .Params.user) (hasPrefix .RelPermalink "/blog") -}}{{- $user = "blog" -}}{{- end -}}
 {{- $current := .RelPermalink -}}
 {{- $onBlog := or (hasPrefix $current "/blog") (hasPrefix $current "/en/blog") -}}
-<a class="skipLink" href="#main">{{ i18n "skip_link" }}</a>
+<a class="skipLink" href="#main" data-text-en="Skip to content" data-text-es="Saltar al contenido">{{ i18n "skip_link" }}</a>
 <header class="headerWrapper">
     <div class="header">
         <div class="headerBrand">
@@ -70,6 +70,12 @@
                 setOpen(false);
             }
         });
+        {{- if not (or $onBlog (eq .Kind "404")) }}
+        /* The blog opens in the language of the site page read before it. */
+        try {
+            localStorage.setItem('blog-lang', '{{ .Site.Language.Lang }}');
+        } catch (error) {}
+        {{- end }}
         mobile.addEventListener('change', function () {
             setOpen(button.getAttribute('aria-expanded') === 'true');
         });

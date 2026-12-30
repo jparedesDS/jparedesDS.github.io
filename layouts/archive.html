@@ -6,10 +6,11 @@
 {{ partial "blog-nav.html" . }}
 
 <header class="page-header">
-  <h1>{{ .Title }}</h1>
+  <h1 data-text-es="Archivo">{{ .Title }}</h1>
 </header>
 
 {{- $pages := where site.RegularPages "Section" "blog" }}
+{{- $monthsEs := dict "January" "Enero" "February" "Febrero" "March" "Marzo" "April" "Abril" "May" "Mayo" "June" "Junio" "July" "Julio" "August" "Agosto" "September" "Septiembre" "October" "Octubre" "November" "Noviembre" "December" "Diciembre" }}
 
 {{- range $pages.GroupByPublishDate "2006" }}
 {{- if ne .Key "0001" }}
@@ -22,7 +23,7 @@
   {{- range .Pages.GroupByDate "January" }}
   <div class="archive-month">
     <h3 class="archive-month-header" id="{{ $year }}-{{ .Key }}">
-      <a class="archive-header-link" href="#{{ $year }}-{{ .Key }}">{{ .Key }}</a>
+      <a class="archive-header-link" href="#{{ $year }}-{{ .Key }}" data-text-es="{{ index $monthsEs .Key }}">{{ .Key }}</a>
       <sup class="archive-count">&nbsp;{{ len .Pages }}</sup>
     </h3>
     <div class="archive-posts">

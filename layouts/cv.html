@@ -43,8 +43,10 @@
               <a href="{{ "/" | relLangURL }}">~/home</a>
               <a href="{{ "about/" | relLangURL }}">~/about</a>
               <a href="{{ "projects/" | relLangURL }}">~/projects</a>
+              <a href="{{ "mods/" | relLangURL }}">~/mods</a>
               <a href="{{ "repositories/" | relLangURL }}">~/repos</a>
-              <a href="{{ "blog/" | relLangURL }}">~/blog</a>
+              {{- /* Same direct link as the header menu (see header.html). */}}
+              <a href="/en/blog/{{ if eq .Lang "en" }}?lang=en{{ end }}">~/blog</a>
               <a href="{{ "contact/" | relLangURL }}">~/contact</a>
             </nav>
           </aside>
@@ -71,6 +73,10 @@
             active = section;
           }
         });
+        /* The last sections are too short to reach the marker. */
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+          active = sections[sections.length - 1];
+        }
         if (!active) return;
         links.forEach(function (link) {
           link.classList.toggle('active', link.getAttribute('href') === '#' + active.id);

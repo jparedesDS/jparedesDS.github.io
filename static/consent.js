@@ -81,6 +81,20 @@
     });
   }
 
+  // Defined before the early returns below: only visitors who already
+  // chose need it. The cookie goes too, or it would restore the choice.
+  window.gaConsentReset = function () {
+    try {
+      localStorage.removeItem(KEY);
+    } catch (e) {
+      /* ignore */
+    }
+    var expired = 'ga_consent=; Max-Age=0; Path=/; SameSite=Lax';
+    document.cookie = expired;
+    if (cookieDomain) document.cookie = expired + '; Domain=' + cookieDomain;
+    window.location.reload();
+  };
+
   if (choice === 'granted') {
     load();
     return;
@@ -145,13 +159,4 @@
 
   if (document.body) build();
   else document.addEventListener('DOMContentLoaded', build);
-
-  window.gaConsentReset = function () {
-    try {
-      localStorage.removeItem(KEY);
-    } catch (e) {
-      /* ignore */
-    }
-    window.location.reload();
-  };
 })();

@@ -14,10 +14,6 @@ El sitio usa Google Analytics 4 (ID de medición `G-Y85VJ3E6W4`) para saber cóm
 
 Cuando aceptas, Google Analytics instala cookies `_ga` en tu navegador para distinguir visitantes y sesiones. Google trata los datos en mi nombre.
 
-## Analítica sin cookies (Pulse)
-
-El sitio también ejecuta un script de analítica propio y sin cookies (`pulse.subtitleme.workers.dev/t.js`). Guarda un identificador aleatorio de visitante en el `localStorage` de tu navegador (clave `pulse_vid`) y un identificador de sesión en `sessionStorage`, y registra páginas vistas, interacción y clics hacia sitios externos. No instala cookies y respeta la señal Do Not Track del navegador: si la tienes activada, no te rastrea.
-
 ## Tu elección de consentimiento y cómo cambiarla
 
 Tu elección del banner se guarda en el `localStorage` de tu navegador con la clave `ga_consent_v1` (y se copia en una cookie `ga_consent`). No hay cuenta.

@@ -125,7 +125,7 @@ The tests, fired from the console with the Glock, no spread and recoil on:
 
 Of the other three shots in the first test, one was aimed at 1.1 radii and the bullet still passed inside, and two coincide with a client stall. What is not measured yet matters just as much: shots by a person at a moving ball, since every shot above was fired from the console, and play on a remote server with latency.
 
-## X1 … X10
+## X1 … X10 {#x1-to-x10}
 
 Hits in a row take you up from **X1** to **X2**, **X3**, **X5**, **X7** and **X10**: three hits for each of the first two steps and five for each of the rest, so X10 comes at 21. A miss takes you back to X1, and so does a ball you let go in REFLEX. In SPRAY, each stray bullet takes you down one step.
 
@@ -297,7 +297,7 @@ Las pruebas, por consola, con la Glock, sin dispersión y con el retroceso activ
 
 De los otros tres tiros de la primera prueba, uno se apuntó a 1,1 radios y la bala aun así pasó por dentro, y dos coinciden con una parada del cliente. Lo que todavía no está medido importa igual: los tiros de una persona a una pelota en movimiento, porque todos los de arriba se dispararon por consola, y jugar en un servidor remoto con latencia.
 
-## X1 … X10
+## X1 … X10 {#x1-a-x10}
 
 Con aciertos seguidos subes de **X1** a **X2**, **X3**, **X5**, **X7** y **X10**: tres aciertos para cada uno de los dos primeros escalones y cinco para cada uno de los demás, así que X10 llega con 21. Un fallo te devuelve a X1, y también una pelota que dejas escapar en REFLEX. En SPRAY, cada bala suelta te baja un escalón.
 

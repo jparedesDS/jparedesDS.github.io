@@ -43,13 +43,13 @@
     {{- with $prev }}
     <a class="prev" href="{{ .Permalink }}">
       <span class="title">«</span>
-      <span>{{ .Title }}</span>
+      <span data-text-en="{{ .Title }}" data-text-es="{{ .Params.title_es | default .Title }}">{{ if $.HasShortcode "lang-panel" }}{{ .Params.title_es | default .Title }}{{ else }}{{ .Title }}{{ end }}</span>
     </a>
     {{- end }}
     {{- with $next }}
     <a class="next" href="{{ .Permalink }}">
       <span class="title">»</span>
-      <span>{{ .Title }}</span>
+      <span data-text-en="{{ .Title }}" data-text-es="{{ .Params.title_es | default .Title }}">{{ if $.HasShortcode "lang-panel" }}{{ .Params.title_es | default .Title }}{{ else }}{{ .Title }}{{ end }}</span>
     </a>
     {{- end }}
   </nav>
@@ -70,6 +70,18 @@
   if (!panels.length || !buttons.length || !title) return;
   var author = "{{ .Site.Params.author.name }}";
 
+  /* Language of the section a #anchor points at ('' when there is none). */
+  function anchorLanguage() {
+    try {
+      var id = decodeURIComponent(window.location.hash.slice(1));
+      var target = id && document.getElementById(id);
+      var panel = target && target.closest('.langPanel');
+      return panel ? panel.getAttribute('data-lang') : '';
+    } catch (error) {
+      return '';
+    }
+  }
+
   function setLanguage(lang) {
     panels.forEach(function (panel) {
       panel.hidden = panel.getAttribute('data-lang') !== lang;
@@ -80,7 +92,8 @@
       button.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
     document.documentElement.lang = lang;
-    /* Blog menu labels (blog-nav.html). */
+    window.blogSiteLanguage(lang);
+    /* Blog menu labels (blog-nav.html) and the previous/next titles. */
     document.querySelectorAll('[data-text-en]').forEach(function (el) {
       var text = el.getAttribute('data-text-' + lang);
       if (text) el.textContent = text;
@@ -132,6 +145,8 @@
       } else {
         url.searchParams.set('lang', lang);
       }
+      /* An anchor of the language just hidden would bring it back. */
+      if (anchorLanguage() && anchorLanguage() !== lang) url.hash = '';
       window.history.replaceState(null, '', url);
       localStorage.setItem('blog-lang', lang);
     } catch (error) {}
@@ -148,7 +163,7 @@
 
   var initial = 'es';
   try {
-    initial = new URLSearchParams(window.location.search).get('lang') || localStorage.getItem('blog-lang') || 'es';
+    initial = new URLSearchParams(window.location.search).get('lang') || anchorLanguage() || localStorage.getItem('blog-lang') || 'es';
   } catch (error) {}
   setLanguage(initial === 'en' ? 'en' : 'es');
 })();

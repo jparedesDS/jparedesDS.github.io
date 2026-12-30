@@ -1,0 +1,10 @@
+{{- /* Public URL of the document being rendered. On page 2 onwards of the
+       blog index .Permalink is still the URL of page 1; those pages list
+       other posts, so each one is its own canonical. The .Paginate call
+       must match the one in blog/list.html: Hugo keeps the first. */ -}}
+{{- $url := .Permalink -}}
+{{- if and (eq .Kind "section") (eq .Section "blog") -}}
+  {{- $paginator := .Paginate .RegularPages.ByDate.Reverse -}}
+  {{- if gt $paginator.PageNumber 1 }}{{ $url = $paginator.URL | absURL }}{{ end -}}
+{{- end -}}
+{{- return $url -}}

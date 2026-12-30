@@ -43,9 +43,16 @@
     if (query) localStorage.setItem('blog-lang', lang);
   } catch (error) {}
   document.documentElement.lang = lang;
+  window.blogSiteLanguage(lang);
   var pageHeading = document.querySelector('.page-header h1');
   if (pageHeading) pageHeading.textContent = lang === 'es' ? 'Buscar' : 'Search';
-  if (lang === 'es') document.title = "Buscar | {{ .Site.Params.author.name }}";
+  if (lang === 'es') {
+    document.title = "Buscar | {{ .Site.Params.author.name }}";
+    /* Blog menu labels (blog-nav.html). */
+    document.querySelectorAll('[data-text-es]').forEach(function (el) {
+      el.textContent = el.getAttribute('data-text-es');
+    });
+  }
 
   var copy = lang === 'es' ? {
     placeholder: 'Buscar entradas…',
@@ -87,13 +94,15 @@
   }
 
   function render() {
-    var query = normalize(input.value.trim());
+    /* Every word must appear, in any order. */
+    var words = normalize(input.value).split(/\s+/).filter(Boolean);
     results.textContent = '';
 
     var matches = posts.filter(function (post) {
-      if (!query) return true;
-      var haystack = [post.title, post.title_es, post.summary, post.summary_es, (post.tags || []).join(' ')].join(' ');
-      return normalize(haystack).indexOf(query) !== -1;
+      var haystack = normalize([post.title, post.title_es, post.summary, post.summary_es, (post.tags || []).join(' ')].join(' '));
+      return words.every(function (word) {
+        return haystack.indexOf(word) !== -1;
+      });
     });
 
     status.textContent = matches.length === 0 ? copy.none : (matches.length === 1 ? copy.one : copy.many(matches.length));

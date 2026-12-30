@@ -7,7 +7,7 @@
 
 {{- if .Title }}
 <header class="page-header">
-  <h1>{{ .Title }}</h1>
+  <h1{{ if eq .Data.Plural "tags" }} data-text-es="Etiquetas"{{ end }}>{{ .Title }}</h1>
   {{- if .Description }}
   <div class="post-description">{{ .Description }}</div>
   {{- end }}
@@ -21,6 +21,8 @@
   </li>
   {{- end }}
 </ul>
+
+{{ partial "blog-list-lang.html" . }}
 
 </div>
 
