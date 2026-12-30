@@ -80,6 +80,11 @@
       button.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
     document.documentElement.lang = lang;
+    /* Blog menu labels (blog-nav.html). */
+    document.querySelectorAll('[data-text-en]').forEach(function (el) {
+      var text = el.getAttribute('data-text-' + lang);
+      if (text) el.textContent = text;
+    });
     document.querySelectorAll('.metaLabel').forEach(function (label) {
       var text = label.getAttribute('data-label-' + lang);
       if (text) label.textContent = text;

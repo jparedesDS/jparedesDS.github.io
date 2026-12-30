@@ -20,4 +20,4 @@ showMetadata = false
 
 Supporters on Ko-fi or Buy Me a Coffee get access to my private Hugging Face models.
 
-My CV is on the [CV](/en/cv/) page and as a [PDF](/resume.pdf). Projects are on [Projects](/en/projects/), and the code and models on [Repositories](/en/repositories/).
+My CV is on the [CV](/en/cv/) page and as a [PDF](/resume.pdf). Projects are on [Projects](/en/projects/), the mods on [Mods](/en/mods/), and the code and models on [Repositories](/en/repositories/).

@@ -7,7 +7,7 @@ user = "about"
 showMetadata = false
 +++
 
-I am a computer vision and ML engineer based in Madrid. At [EIPSA](https://www.eipsa.es/) I build computer vision systems and data automation for industrial engineering, from inspection models on the production line to the tooling that surrounds them. Outside of work I build local-first AI products: tools that run on your own machine and keep your data there.
+I am a computer vision and ML engineer based in Madrid. At [EIPSA](https://www.eipsa.es/) I build computer vision systems and data automation for industrial engineering, from inspection models on the production line to the tools built around them. Outside of work I build local-first AI products: tools that run on your own machine and keep your data there.
 
 Resume: [PDF](/resume.pdf)
 
@@ -19,13 +19,14 @@ Languages: Spanish (native) · English (B2)
 
 - [Aprova Mossos](https://aprovamossos.cat/) — a training app for the Mossos d'Esquadra police exams: psychometric tests, the syllabus and a daily study plan, in Catalan on the web and Android.
 - [subany.site](https://subany.site/) — paste a link or open a file and watch or read it in your language: live streams, videos, podcasts and books, subtitled or translated in the browser with Whisper and ONNX on WebGPU, with no server round-trip.
-- [CleanYourMail](https://www.cleanyourmail.org/) — a local-first way to clean up a Gmail inbox without handing over your mail.
-- [CleanYourPhone](https://www.cleanyourphone.org/) — the same idea for your phone: inspect and clean it locally.
+- [CleanYourMail](https://www.cleanyourmail.org/) — a local-first way to clean up your inbox without handing over your mail.
+- [CleanYourPhone](https://www.cleanyourphone.org/) — the same idea for Android: disable the preinstalled apps you do not need, with no root and every change reversible.
 - [DocFlow](https://github.com/jparedesDS/docflow) — document automation for industrial teams.
-- [Pro POV CS2](https://propovcs2.com/) — a computer-vision project for Counter-Strike 2 POV clips.
+- [Pro POV CS2](https://propovcs2.com/) — an automated Counter-Strike 2 channel that records pro players' POVs and publishes them on social media.
+- [Mods](/en/mods/) — maps for Counter-Strike 2: PROPOVCS2 LAB and he_tennis.
 - [GitHub](https://github.com/jparedesDS) — the rest of the code, including the models published on Hugging Face.
 
-## Open projects
+## Open source
 
 Every repository and model is listed on the dedicated **[Repositories](/en/repositories/)** page.
 
@@ -76,7 +77,7 @@ Every repository and model is listed on the dedicated **[Repositories](/en/repos
 <div class="resumeBlock">
   <div class="resumeHead"><h3>Data Analyst &amp; AI Engineer</h3><span class="resumeDate">2024 — Now</span></div>
   <p class="resumeOrg">EIPSA · Madrid</p>
-  <p>Computer vision for metallurgy inspection and data automation: YOLO models for defect detection, annotation and evaluation pipelines, and the internal tools that put them to work. DocFlow, an internal SaaS in production: 21 API routers, 24 service layers and 24 frontend screens, with DocuSign, JWT and Docker + CI. Built with AI-assisted development using Claude. DXF technical-drawing extraction: 80% less manual processing time. Email→ERP automation: 500+ incoming documents per month. Tableau dashboards for project documentation tracking.</p>
+  <p>Computer vision for metallurgical inspection and data automation: YOLO models for defect detection, annotation and evaluation pipelines, and the internal tools that put them to work. DocFlow, an internal SaaS in production: 21 API routers, 24 service layers and 24 frontend screens, with DocuSign, JWT and Docker + CI. Built with AI-assisted development using Claude. DXF technical-drawing extraction: 80% less manual processing time. Email→ERP automation: 500+ incoming documents per month. Tableau dashboards for project documentation tracking.</p>
 </div>
 
 <div class="resumeBlock">

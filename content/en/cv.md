@@ -46,7 +46,7 @@ showMetadata = false
   <div class="cvBody">
     <h4>Freelance Data Analyst</h4>
     <h5>Freelance</h5>
-    <p>Prepared and cleaned data for a SQLite database with a Flask visualisation layer, including category and level rankings for CrossFit competitions.</p>
+    <p>Prepared and cleaned data for a SQLite database with a Flask visualization layer, including category and level rankings for CrossFit competitions.</p>
   </div>
 </div>
 
@@ -109,13 +109,13 @@ showMetadata = false
   <li><strong>DocFlow</strong> — multi-tenant document SaaS built with AI-assisted development, in production at EIPSA.</li>
   <li><strong>Aprova Mossos</strong> — exam-prep app for the Mossos d'Esquadra police exams (Astro, Preact, Cloudflare Pages + D1), on the web and Android.</li>
   <li><strong>subany.site</strong> — subtitles and translation for live streams, videos, podcasts and books, entirely in the browser with Whisper, ONNX and WebGPU.</li>
-  <li><strong>Penetrant and welding defect detection</strong> — YOLO11 models for metallurgy quality control.</li>
+  <li><strong>Penetrant and welding defect detection</strong> — YOLO11 models for metallurgical quality control.</li>
   <li><strong>DXF extraction</strong> — deep learning and CAD parsing for technical drawings.</li>
   <li><strong>Email MAPI automation</strong> — Outlook/IMAP ingestion into Excel and ERP.</li>
   <li><strong>HLTV scraper</strong> — CS2 team and player statistics.</li>
   <li><strong>Real-time audio translator</strong> — ASR plus Hugging Face translation models.</li>
   <li><strong>ResNet152 image classification</strong> — Kaggle competition on Futurama frames.</li>
-  <li><strong>Twitter sentiment analysis</strong> — sentiment study with TensorFlow.</li>
+  <li><strong>Twitter sentiment analysis</strong> — a study with TensorFlow.</li>
 </ul>
 </div>
 

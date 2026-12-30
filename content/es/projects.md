@@ -17,7 +17,7 @@ Primero, mi trabajo principal: visión artificial para control de calidad indust
 <div class="projectBody">
 <p class="projectDate">2024-11 · Trabajo principal</p>
 <h2>Visión artificial industrial</h2>
-<p>Detectores YOLO11 para indicaciones de penetrantes y defectos de soldadura, publicados como 10+ modelos en Hugging Face y utilizados en inspección real.</p>
+<p>Detectores YOLO11 para indicaciones de penetrantes y defectos de soldadura, con más de 10 modelos publicados en Hugging Face y usados en inspección real.</p>
 {{< repo-stats "object-detection-models" >}}
 <ul class="projectChips"><li>YOLO11</li><li>Hugging Face</li><li>Producción</li></ul>
 <p class="projectLinks"><a href="/en/blog/2026/11/23/welding-defects-detection/">Blog: soldadura</a><a href="/en/blog/2026/11/25/fluorescent-penetrant-inspection/">Blog: penetrantes</a><a href="https://huggingface.co/jparedesDS" target="_blank" rel="noopener noreferrer">Modelos en Hugging Face</a><a href="https://github.com/jparedesDS/object-detection-models" target="_blank" rel="noopener noreferrer">Código</a></p>
@@ -63,9 +63,9 @@ Primero, mi trabajo principal: visión artificial para control de calidad indust
 <div class="projectBody">
 <p class="projectDate">2026-10</p>
 <h2>CleanYourMail</h2>
-<p>Limpieza reversible del buzón de correo: organiza y elimina mensajes antiguos sin perder el hilo de las conversaciones.</p>
+<p>Limpieza reversible del buzón: ordena en carpetas el correo antiguo y los boletines, y te ayuda a darte de baja, sin borrar nunca nada.</p>
 {{< repo-stats "cleanyourmail" >}}
-<ul class="projectChips"><li>Email</li><li>Python</li></ul>
+<ul class="projectChips"><li>Correo</li><li>Python</li></ul>
 <p class="projectLinks"><a href="https://www.cleanyourmail.org/" target="_blank" rel="noopener noreferrer">Abrir CleanYourMail</a></p>
 </div>
 </section>
@@ -75,7 +75,7 @@ Primero, mi trabajo principal: visión artificial para control de calidad indust
 <div class="projectBody">
 <p class="projectDate">2026-09</p>
 <h2>Pro POV CS2</h2>
-<p>Pipeline autónomo de contenido de esports para Counter-Strike 2: clips, resúmenes y publicación en redes. El motor es privado.</p>
+<p>Canal automático de Counter-Strike 2: busca partidas de profesionales en FACEIT y HLTV, graba el POV del jugador y lo publica en YouTube, TikTok e Instagram. El motor es privado.</p>
 <ul class="projectChips"><li>CS2</li><li>Esports</li><li>Automatización</li><li>Privado</li></ul>
 <p class="projectLinks"><a href="https://propovcs2.com/" target="_blank" rel="noopener noreferrer">Abrir Pro POV</a><a href="https://www.youtube.com/@Pro.POV.CS2" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://www.tiktok.com/@propov_cs2" target="_blank" rel="noopener noreferrer">TikTok</a></p>
 </div>
@@ -86,7 +86,7 @@ Primero, mi trabajo principal: visión artificial para control de calidad indust
 <div class="projectBody">
 <p class="projectDate">2026-05</p>
 <h2>DocFlow — control documental</h2>
-<p>SaaS interno construido de principio a fin: backend FastAPI con 21 routers y 24 servicios, frontend React con 24 pantallas, firmas con DocuSign y despliegue con Docker + CI. El repositorio público es DocFlow Lite.</p>
+<p>SaaS interno desarrollado de principio a fin: backend FastAPI con 21 routers y 24 servicios, frontend React con 24 pantallas, firmas con DocuSign y despliegue con Docker + CI. El repositorio público es DocFlow Lite.</p>
 {{< repo-stats "docflow" >}}
 <ul class="projectChips"><li>FastAPI</li><li>React</li><li>DocuSign</li><li>Privado</li></ul>
 <p class="projectLinks"><a href="https://github.com/jparedesDS/docflow" target="_blank" rel="noopener noreferrer">DocFlow Lite en GitHub</a></p>
@@ -98,7 +98,7 @@ Primero, mi trabajo principal: visión artificial para control de calidad indust
 <div class="projectBody">
 <p class="projectDate">2025-04</p>
 <h2>Detección de armas en CS2</h2>
-<p>Detector de 19 clases de armas en Counter-Strike 2 con YOLO12m y modelo publicado en Hugging Face.</p>
+<p>Detector de 19 tipos de armas de Counter-Strike 2 con YOLO12m, con el modelo publicado en Hugging Face.</p>
 {{< repo-stats "cs2-yolo12m-weapon-detection" >}}
 <ul class="projectChips"><li>YOLO12m</li><li>CS2</li><li>Hugging Face</li></ul>
 <p class="projectLinks"><a href="/en/blog/2026/11/29/cs2-weapon-detection/">Blog</a><a href="https://github.com/jparedesDS/cs2-yolo12m-weapon-detection" target="_blank" rel="noopener noreferrer">Código en GitHub</a><a href="https://huggingface.co/jparedesDS/cs2-yolo12m-weapon-detection" target="_blank" rel="noopener noreferrer">Modelo en Hugging Face</a></p>
@@ -121,8 +121,8 @@ Primero, mi trabajo principal: visión artificial para control de calidad indust
 <img src="/images/hltv-dark.png" alt="Logotipo de HLTV.org: el scraper lee de HLTV las estadísticas de equipos y jugadores." width="320" height="160" loading="lazy">
 <div class="projectBody">
 <p class="projectDate">2024-09</p>
-<h2>HLTV Team &amp; Player Stats Scraper</h2>
-<p>Scraping y análisis de estadísticas de equipos y jugadores de CS2 a partir de HLTV.</p>
+<h2>Scraper de estadísticas de HLTV</h2>
+<p>Extracción y análisis de las estadísticas de equipos y jugadores de CS2 que publica HLTV.</p>
 {{< repo-stats "hltv-scraper" >}}
 <ul class="projectChips"><li>Python</li><li>Scraping</li><li>CS2</li></ul>
 <p class="projectLinks"><a href="https://github.com/jparedesDS/hltv-scraper" target="_blank" rel="noopener noreferrer">Código en GitHub</a></p>

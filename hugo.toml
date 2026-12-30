@@ -32,7 +32,7 @@ defaultContentLanguageInSubdir = false
   resumeUrl = "/resume-es.pdf"
   # Localized positioning: every ES page inherits this description
   # instead of the English one.
-  sitedescription = "Ingeniero de Computer Vision y ML en Madrid. Control de calidad industrial y productos de IA local-first."
+  sitedescription = "Ingeniero de visión artificial y machine learning en Madrid. Control de calidad industrial y productos de IA que funcionan en local."
 
 [module]
   [module.hugoVersion]
@@ -105,7 +105,7 @@ showReadingTime = true
 showTags = true
 showAuthors = false
 showCategories = false
-sitedescription = "Ingeniero de Computer Vision y ML en Madrid. Control de calidad industrial y productos de IA local-first."
+sitedescription = "Ingeniero de visión artificial y machine learning en Madrid. Control de calidad industrial y productos de IA que funcionan en local."
 # Public on GitHub, but kept off the Repositories page (client-internal).
 hiddenRepos = ["ERP_EIPSA"]
 # Hugging Face tags never shown on the model cards (also skipped by

@@ -1,14 +1,14 @@
 +++
 title = "Contacto"
-metaDescription = "Contacta con Jose Paredes, ingeniero de Computer Vision y ML en Madrid: email, LinkedIn, GitHub y Hugging Face. Abierto a proyectos de IA."
+metaDescription = "Contacta con Jose Paredes, ingeniero de visión artificial y machine learning en Madrid: correo, LinkedIn, GitHub y Hugging Face. Abierto a proyectos de IA."
 translationKey = "contact"
 user = "contacto"
 showMetadata = false
 +++
 
-**Madrid · Abierto a oportunidades.** Estoy disponible para proyectos selectos de IA, visión por computador y productos local-first.
+**Madrid · Abierto a oportunidades.** Estoy abierto a proyectos de IA, de visión artificial y de productos que funcionan en local.
 
-- Email: [jparedescolmenarejo@gmail.com](mailto:jparedescolmenarejo@gmail.com?subject=Oportunidad%20CV%20/%20ML)
+- Correo: [jparedescolmenarejo@gmail.com](mailto:jparedescolmenarejo@gmail.com?subject=Oportunidad%20CV%20/%20ML)
 - LinkedIn: [linkedin.com/in/jparedesDS](https://www.linkedin.com/in/jparedesDS/)
 - GitHub: [github.com/jparedesDS](https://github.com/jparedesDS)
 - Hugging Face: [huggingface.co/jparedesDS](https://huggingface.co/jparedesDS)
@@ -20,4 +20,4 @@ showMetadata = false
 
 Quien apoya en Ko-fi o Buy Me a Coffee recibe acceso a mis modelos privados de Hugging Face.
 
-Mi CV está en la página [CV](/cv/) y en [PDF](/resume-es.pdf). Los proyectos, en [Proyectos](/projects/), y el código y los modelos, en [Repositorios](/repositories/).
+Mi CV está en la página [CV](/cv/) y en [PDF](/resume-es.pdf). Los proyectos, en [Proyectos](/projects/); los mods, en [Mods](/mods/), y el código y los modelos, en [Repositorios](/repositories/).

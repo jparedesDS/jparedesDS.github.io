@@ -17,7 +17,7 @@ First, my main work: computer vision for industrial quality control. Then the re
 <div class="projectBody">
 <p class="projectDate">2024-11 · Main work</p>
 <h2>Industrial computer vision</h2>
-<p>YOLO11 detectors for fluorescent penetrant indications and welding defects, published as 10+ models on Hugging Face and used in real inspection work.</p>
+<p>YOLO11 detectors for fluorescent penetrant indications and welding defects, with 10+ models published on Hugging Face and used in real inspection work.</p>
 {{< repo-stats "object-detection-models" >}}
 <ul class="projectChips"><li>YOLO11</li><li>Hugging Face</li><li>Production</li></ul>
 <p class="projectLinks"><a href="/en/blog/2026/11/23/welding-defects-detection/?lang=en">Blog: welding</a><a href="/en/blog/2026/11/25/fluorescent-penetrant-inspection/?lang=en">Blog: penetrant</a><a href="https://huggingface.co/jparedesDS" target="_blank" rel="noopener noreferrer">Models on Hugging Face</a><a href="https://github.com/jparedesDS/object-detection-models" target="_blank" rel="noopener noreferrer">Code</a></p>
@@ -63,7 +63,7 @@ First, my main work: computer vision for industrial quality control. Then the re
 <div class="projectBody">
 <p class="projectDate">2026-10</p>
 <h2>CleanYourMail</h2>
-<p>Reversible inbox cleanup: organises and removes old messages without losing the thread of a conversation.</p>
+<p>Reversible inbox cleanup: it files old mail and newsletters into folders and helps you unsubscribe, and it never deletes anything for good.</p>
 {{< repo-stats "cleanyourmail" >}}
 <ul class="projectChips"><li>Email</li><li>Python</li></ul>
 <p class="projectLinks"><a href="https://www.cleanyourmail.org/" target="_blank" rel="noopener noreferrer">Open CleanYourMail</a></p>
@@ -75,7 +75,7 @@ First, my main work: computer vision for industrial quality control. Then the re
 <div class="projectBody">
 <p class="projectDate">2026-09</p>
 <h2>Pro POV CS2</h2>
-<p>Autonomous esports content pipeline for Counter-Strike 2: clips, summaries and publishing across social networks. The engine is private.</p>
+<p>An automated Counter-Strike 2 channel: it finds pro matches on FACEIT and HLTV, records the player's POV and publishes it to YouTube, TikTok and Instagram. The engine is private.</p>
 <ul class="projectChips"><li>CS2</li><li>Esports</li><li>Automation</li><li>Private</li></ul>
 <p class="projectLinks"><a href="https://propovcs2.com/" target="_blank" rel="noopener noreferrer">Open Pro POV</a><a href="https://www.youtube.com/@Pro.POV.CS2" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://www.tiktok.com/@propov_cs2" target="_blank" rel="noopener noreferrer">TikTok</a></p>
 </div>
@@ -98,7 +98,7 @@ First, my main work: computer vision for industrial quality control. Then the re
 <div class="projectBody">
 <p class="projectDate">2025-04</p>
 <h2>CS2 Weapon Detection</h2>
-<p>Detector for 19 classes of weapons in Counter-Strike 2 with YOLO12m and a model published on Hugging Face.</p>
+<p>A 19-class weapon detector for Counter-Strike 2, built on YOLO12m, with the model published on Hugging Face.</p>
 {{< repo-stats "cs2-yolo12m-weapon-detection" >}}
 <ul class="projectChips"><li>YOLO12m</li><li>CS2</li><li>Hugging Face</li></ul>
 <p class="projectLinks"><a href="/en/blog/2026/11/29/cs2-weapon-detection/?lang=en">Blog</a><a href="https://github.com/jparedesDS/cs2-yolo12m-weapon-detection" target="_blank" rel="noopener noreferrer">Code on GitHub</a><a href="https://huggingface.co/jparedesDS/cs2-yolo12m-weapon-detection" target="_blank" rel="noopener noreferrer">Model on Hugging Face</a></p>

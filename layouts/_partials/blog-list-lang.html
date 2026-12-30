@@ -15,6 +15,10 @@
   } catch (error) {}
   if (lang !== 'es') return;
   document.documentElement.lang = 'es';
+  /* The welcome block of the blog index. */
+  document.querySelectorAll('[data-text-es]').forEach(function (el) {
+    el.textContent = el.getAttribute('data-text-es');
+  });
   document.querySelectorAll('.metaLabel').forEach(function (label) {
     var text = label.getAttribute('data-label-es');
     if (text) label.textContent = text;

@@ -20,7 +20,7 @@ trade-offs behind them and the parts that were hard to get right.
 ## Can I use the code?
 
 Yes. The snippets are there to be reused; if a post links to a repository, check that
-repository's licence first. Attribution is appreciated but not required.
+repository's license first. Attribution is appreciated but not required.
 
 ## How can I contact you?
 

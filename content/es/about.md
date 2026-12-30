@@ -1,12 +1,12 @@
 +++
 title = "Sobre mí"
-metaDescription = "Jose Paredes, ingeniero de Computer Vision y ML en Madrid: visión artificial para inspección industrial en EIPSA y productos de IA local-first."
+metaDescription = "Jose Paredes, ingeniero de visión artificial y machine learning en Madrid: inspección industrial en EIPSA y productos de IA que funcionan en local."
 translationKey = "about"
 user = "sobre-mi"
 showMetadata = false
 +++
 
-Soy ingeniero de computer vision y ML y vivo en Madrid. En [EIPSA](https://www.eipsa.es/) construyo sistemas de visión artificial y automatización de datos para ingeniería industrial: desde modelos de inspección en la línea de producción hasta las herramientas que los rodean. Fuera del trabajo desarrollo productos de IA local-first: herramientas que se ejecutan en tu propia máquina y mantienen tus datos ahí.
+Soy ingeniero de visión artificial y machine learning, y vivo en Madrid. En [EIPSA](https://www.eipsa.es/) desarrollo sistemas de visión artificial y automatización de datos para ingeniería industrial: desde modelos de inspección para la línea de producción hasta las herramientas con las que se usan. Fuera del trabajo hago productos de IA que funcionan en local: herramientas que se ejecutan en tu propio equipo y no sacan tus datos de él.
 
 Currículum: [PDF](/resume-es.pdf)
 
@@ -18,21 +18,22 @@ Idiomas: español nativo · inglés B2
 
 - [Aprova Mossos](https://aprovamossos.cat/) — app de entrenamiento para las oposiciones a Mossos d'Esquadra: psicotécnicos, temario y un plan de estudio diario, en catalán en la web y en Android.
 - [subany.site](https://subany.site/) — pega un enlace o abre un archivo y míralo o léelo en tu idioma: directos, vídeos, podcasts y libros, subtitulados o traducidos en el navegador con Whisper y ONNX sobre WebGPU, sin pasar por ningún servidor.
-- [CleanYourMail](https://www.cleanyourmail.org/) — limpia tu buzón de Gmail en local, sin entregar tu correo a nadie.
-- [CleanYourPhone](https://www.cleanyourphone.org/) — la misma idea para el móvil: inspecciónalo y límpialo en local.
+- [CleanYourMail](https://www.cleanyourmail.org/) — limpia tu bandeja de entrada en local, sin entregar tu correo a nadie.
+- [CleanYourPhone](https://www.cleanyourphone.org/) — la misma idea para Android: desactiva las apps preinstaladas que sobran, sin root y pudiendo deshacerlo todo.
 - [DocFlow](https://github.com/jparedesDS/docflow) — automatización documental para equipos industriales.
-- [Pro POV CS2](https://propovcs2.com/) — un proyecto de visión artificial para clips POV de Counter-Strike 2.
+- [Pro POV CS2](https://propovcs2.com/) — un canal automático de Counter-Strike 2 que graba el POV de los profesionales y lo publica en redes.
+- [Mods](/mods/) — mapas para Counter-Strike 2: PROPOVCS2 LAB y he_tennis.
 - [GitHub](https://github.com/jparedesDS) — el resto del código, incluidos los modelos publicados en Hugging Face.
 
-## Proyectos abiertos
+## Código abierto
 
 Todos mis repositorios y modelos están en la página **[Repositorios](/repositories/)**.
 
 - {{< gh-stat repos >}} repositorios públicos en [GitHub](https://github.com/jparedesDS) y {{< gh-stat followers >}} seguidores.
 - {{< gh-stat models >}} modelos de visión artificial en [Hugging Face](https://huggingface.co/jparedesDS) (YOLO v9–v12).
-- Kaggle: medalla de bronce en clasificación multilabel de imágenes (ResNet152).
+- Kaggle: medalla de bronce en clasificación de imágenes multietiqueta (ResNet152).
 
-## Stack
+## Tecnologías
 
 <ul class="stackList">
   <li>Python</li>
@@ -66,7 +67,7 @@ Todos mis repositorios y modelos están en la página **[Repositorios](/reposito
   <li>ONNX</li>
   <li>FFmpeg</li>
   <li>Claude</li>
-  <li>AI agents</li>
+  <li>Agentes de IA</li>
   <li>Local-first</li>
 </ul>
 
@@ -75,7 +76,7 @@ Todos mis repositorios y modelos están en la página **[Repositorios](/reposito
 <div class="resumeBlock">
   <div class="resumeHead"><h3>Analista de datos e ingeniero de IA</h3><span class="resumeDate">2024 — actualidad</span></div>
   <p class="resumeOrg">EIPSA · Madrid</p>
-  <p>Visión artificial para inspección metalúrgica y automatización de datos: modelos YOLO para detección de defectos, pipelines de anotación y evaluación, y las herramientas internas que los ponen a trabajar. DocFlow, un SaaS interno en producción: 21 routers de API, 24 capas de servicio y 24 pantallas, con DocuSign, JWT y Docker + CI. Desarrollo asistido por IA con Claude. Extracción de datos de planos técnicos DXF: un 80% menos de tiempo de procesado manual. Automatización correo→ERP: 500+ documentos entrantes al mes. Cuadros de mando en Tableau para el seguimiento de la documentación de proyectos.</p>
+  <p>Visión artificial para inspección metalúrgica y automatización de datos: modelos YOLO para detección de defectos, flujos de anotación y evaluación, y las herramientas internas que los ponen a trabajar. DocFlow, un SaaS interno en producción: 21 routers de API, 24 capas de servicio y 24 pantallas, con DocuSign, JWT y Docker + CI. Desarrollo asistido por IA con Claude. Extracción de datos de planos técnicos DXF: un 80% menos de tiempo de procesado manual. Automatización correo→ERP: 500+ documentos entrantes al mes. Cuadros de mando en Tableau para el seguimiento de la documentación de proyectos.</p>
 </div>
 
 <div class="resumeBlock">
@@ -95,7 +96,7 @@ Todos mis repositorios y modelos están en la página **[Repositorios](/reposito
 <div class="resumeBlock">
   <div class="resumeHead"><h3>Bootcamp de Data Science</h3><span class="resumeDate">2021 — 2022</span></div>
   <p class="resumeOrg">The Bridge · Madrid</p>
-  <p>Aprendizaje supervisado y no supervisado, deep learning, NLP, visión artificial y despliegue con Flask.</p>
+  <p>Aprendizaje supervisado y no supervisado, deep learning, procesamiento del lenguaje natural, visión artificial y despliegue con Flask.</p>
 </div>
 
 <div class="resumeBlock">

@@ -356,7 +356,7 @@ def check_i18n():
 HIRE_COPY = {
     "/": {
         "lang": "es",
-        "role": "Ingeniero de Computer Vision y ML",
+        "role": "Ingeniero de visión artificial y machine learning",
         "bio": ("Construyo sistemas de visión artificial para control de "
                 "calidad industrial y productos de IA que se ejecutan en "
                 "local."),
@@ -839,12 +839,12 @@ ABOUT_SCOPE_FACTS = {
             ("50+",),
             ("95%+", "al menos el 95%"),
         ],
-        "Proyectos abiertos": [
+        "Código abierto": [
             (LIVE_TOTALS[0] + " repositorios públicos",),
             (LIVE_TOTALS[1] + " seguidores",),
             (LIVE_TOTALS[2] + " modelos",),
             ("Kaggle",),
-            ("medalla de bronce en clasificación multilabel de imágenes",),
+            ("medalla de bronce en clasificación de imágenes multietiqueta",),
             ("ResNet152",),
         ],
     },
@@ -863,7 +863,7 @@ ABOUT_SCOPE_FACTS = {
             ("50+",),
             ("95%+",),
         ],
-        "Open projects": [
+        "Open source": [
             (LIVE_TOTALS[0] + " public repositories",),
             (LIVE_TOTALS[1] + " followers",),
             (LIVE_TOTALS[2] + " computer-vision models",),
@@ -874,9 +874,9 @@ ABOUT_SCOPE_FACTS = {
     },
 }
 ABOUT_SECTIONS = {
-    "/about/": ("Proyectos", "Proyectos abiertos", "Stack", "Experiencia",
+    "/about/": ("Proyectos", "Código abierto", "Tecnologías", "Experiencia",
                 "Formación"),
-    "/en/about/": ("Projects", "Open projects", "Stack", "Experience",
+    "/en/about/": ("Projects", "Open source", "Stack", "Experience",
                    "Education"),
 }
 ABOUT_BANNED = ("four years", "4 years", "cuatro años", "4 años",
@@ -959,13 +959,15 @@ def check_about():
 SITE_DESCRIPTIONS = {
     "en": ("Computer Vision & ML Engineer in Madrid. Industrial quality "
            "control and local-first AI products."),
-    "es": ("Ingeniero de Computer Vision y ML en Madrid. Control de "
-           "calidad industrial y productos de IA local-first."),
+    "es": ("Ingeniero de visión artificial y machine learning en Madrid. "
+           "Control de calidad industrial y productos de IA que funcionan "
+           "en local."),
 }
 POSITIONING_OLD = ("data scientist and ai engineer",
                    "científico de datos e ingeniero de ia")
 POSITIONING_INTROS = {
-    "/about/": "Soy ingeniero de computer vision y ML y vivo en Madrid.",
+    "/about/": ("Soy ingeniero de visión artificial y machine learning, y "
+                "vivo en Madrid."),
     "/en/about/": "I am a computer vision and ML engineer based in Madrid.",
     "/en/blog/faq/": "a computer vision and ML engineer in Madrid",
 }
@@ -983,9 +985,9 @@ DESCRIPTION_ROUTES = {
 # from its front matter (articles use their description_es, checked
 # through the BlogPosting JSON-LD in check_seo).
 PAGE_DESCRIPTIONS = {
-    "/about/": ("Jose Paredes, ingeniero de Computer Vision y ML en Madrid: "
-                "visión artificial para inspección industrial en EIPSA y "
-                "productos de IA local-first."),
+    "/about/": ("Jose Paredes, ingeniero de visión artificial y machine "
+                "learning en Madrid: inspección industrial en EIPSA y "
+                "productos de IA que funcionan en local."),
     "/projects/": ("Proyectos de Jose Paredes: detectores YOLO para "
                    "inspección de soldadura y penetrantes, Aprova Mossos, "
                    "subany.site, "
@@ -997,11 +999,13 @@ PAGE_DESCRIPTIONS = {
     "/repositories/": ("Todos los repositorios públicos de GitHub y los "
                        "modelos de visión artificial en Hugging Face de "
                        "Jose Paredes, en un solo lugar."),
-    "/contact/": ("Contacta con Jose Paredes, ingeniero de Computer Vision "
-                  "y ML en Madrid: email, LinkedIn, GitHub y Hugging Face. "
+    "/contact/": ("Contacta con Jose Paredes, ingeniero de visión artificial "
+                  "y machine learning en Madrid: correo, LinkedIn, GitHub y "
+                  "Hugging Face. "
                   "Abierto a proyectos de IA."),
-    "/cv/": ("CV de Jose Paredes Colmenarejo, ingeniero de Computer Vision "
-             "y ML: experiencia en EIPSA, formación, habilidades, proyectos "
+    "/cv/": ("CV de Jose Paredes Colmenarejo, ingeniero de visión artificial "
+             "y machine learning: experiencia en EIPSA, formación, "
+             "habilidades, proyectos "
              "y premios. Descarga en PDF."),
     "/privacy/": ("Privacidad en jparedesds.com: qué datos se recogen al "
                   "visitar el sitio, Google Analytics solo con tu "
@@ -1097,8 +1101,8 @@ CONTACT_COPY = {
     "/contact/": {
         "lang": "es",
         "availability": "Madrid · Abierto a oportunidades",
-        "intro": ("proyectos selectos de IA, visión por computador y "
-                  "productos local-first"),
+        "intro": ("proyectos de IA, de visión artificial y de productos que "
+                  "funcionan en local"),
     },
     "/en/contact/": {
         "lang": "en",
@@ -1281,7 +1285,7 @@ SHARING_ROUTES = [r for r in ROUTES
                   if r.endswith("/") and r not in REDIRECT_STUBS
                   and r not in STANDALONE_PAGES]
 HOME_TITLES = {
-    "/": "Jose Paredes — Ingeniero de Computer Vision y ML (Madrid)",
+    "/": "Jose Paredes — Ingeniero de visión artificial y machine learning (Madrid)",
     "/en/": "Jose Paredes — Computer Vision & ML Engineer (Madrid)",
 }
 # Expected og:title per non-stub page (final review): the home pages
@@ -1314,7 +1318,7 @@ OG_TITLES = {
 }
 ARTICLE_ROUTES = set(PUBLISHED_POSTS)
 PERSON_JOBTITLES = {
-    "/": "Ingeniero de Computer Vision y ML",
+    "/": "Ingeniero de visión artificial y machine learning",
     "/en/": "Computer Vision & ML Engineer",
 }
 PERSON_KNOWSABOUT = ("Computer Vision", "YOLO", "PyTorch", "FastAPI",
@@ -2326,7 +2330,7 @@ PRIVACY_DISCLOSURES = {
             "solo después de que aceptes",
             "si lo rechazas, no se carga nunca",
             "la base legal es tu consentimiento",
-            "para entender cómo se usa el sitio",
+            "para saber cómo se usa",
             "elimina las cookies y los datos de sitio",
             "recarga la página",
             "el banner volverá a aparecer",
@@ -2597,14 +2601,14 @@ CV_FACTS = {
     ],
     "es": [
         ("Jose Paredes Colmenarejo",),
-        ("Ingeniero de Computer Vision y ML",),
+        ("Ingeniero de visión artificial y machine learning",),
         ("Visión artificial",),
         ("Madrid",),
         ("jparedescolmenarejo@gmail.com",),
         ("linkedin.com/in/jparedesDS",),
         ("github.com/jparedesDS",),
         ("jparedesds.com",),
-        ("local-first",),
+        ("funcionan en local",),
         ("EIPSA",),
         ("Analista de datos e ingeniero de IA",),
         ("01/2024",), ("actualidad",),
@@ -2640,7 +2644,7 @@ CV_FACTS = {
         ("35+",), ("290+",), ("15+",),
         ("Hugging Face",), ("v9",), ("v12",),
         ("Kaggle",),
-        ("medalla de bronce en clasificación multilabel de imágenes",),
+        ("medalla de bronce en clasificación de imágenes multietiqueta",),
         ("ResNet152",),
     ],
 }

@@ -116,11 +116,11 @@ The figures in these screenshots come from automated runs: nobody reacts that fa
 
 Four small buttons sit under the two big ones, and the map remembers them:
 
-- **LEVEL 1 to 5** and **BALL 1 to 8**, with a dot that changes the colour of the balls: there are five.
+- **LEVEL 1 to 5** and **BALL 1 to 8**, with a dot that changes the color of the balls: there are five.
 - **SPREAD ON / OFF**: real weapon spread, or none.
 - **GUN**: twelve guns from both teams. You start with the USP-S.
 
-Above the logo there are icons to reset every setting, hide the CS2 HUD, mute the game while you are in the map and switch between three looks: NIGHT, DAY and FLUX. FLUX is a warm paper tone for long sessions: in every colour, blue stays below a fifth of the red, and a test checks it.
+Above the logo there are icons to reset every setting, hide the CS2 HUD, mute the game while you are in the map and switch between three looks: NIGHT, DAY and FLUX. FLUX is a warm paper tone for long sessions: in every color, blue stays below a fifth of the red, and a test checks it.
 
 There is a separate record for each mode, gun, level, ball and spread setting. If you change the gun or the spread halfway, that run does not count.
 
