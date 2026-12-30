@@ -10,7 +10,7 @@ description_es: "he_tennis_cs2 lleva las medidas exactas del mapa de CS 1.6 he_t
 summary: "The third map in Mods: he_tennis with a modern look. A glass padel court on a rooftop at sunset, built on the same solids as the exact copy, with a test that fails if anything you can touch moves a single unit."
 summary_es: "El tercer mapa de Mods: he_tennis con un aspecto actual. Una pista de pádel de cristal en una azotea al atardecer, sobre los mismos sólidos que la copia exacta, con un test que falla si algo que puedes tocar se mueve una sola unidad."
 readTime: 4
-tags: [cs2, counter-strike, mods, source-2, python]
+tags: [cs2, counter-strike, mods, steam-workshop, source-2, python]
 slug: "he-tennis-cs2"
 images: ["/images/he-tennis-cs2.jpg"]
 ---
@@ -18,7 +18,7 @@ images: ["/images/he-tennis-cs2.jpg"]
 {{< lang-panel en >}}
 **The 1.6 classic, on a rooftop at sunset.** Two teams, one glass wall and 68 grenades: the measurements of the original `he_tennis`, inside a glass padel court high above the city. It is the sibling of [he_tennis](/en/blog/2026/12/30/he-tennis/), the exact copy, and part of [propovcs2.com](https://propovcs2.com/).
 
-The code is private and the map is not on the Steam Workshop yet, so this post is the tour: how it plays, what is new and what does not change. Every picture is from the game.
+The map is free on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866268084). The code is private, so this post is the tour: how it plays, what is new and what does not change. Every picture is from the game.
 
 ![The blue court behind the glass, with the sun setting behind the city](/images/he-tennis-cs2-court.jpg)
 
@@ -29,6 +29,8 @@ The code is private and the map is not on the Steam Workshop yet, so this post i
 3. **Climb for the AWP.** Three invisible ladders on the side wall of each court take you up to a ledge with an AWP and four more grenades.
 
 There is no buying, no bomb and no hostages. Every weapon is back in its place on the next round.
+
+The map opens with the rules of 1.6: no bots, no warm-up and no time limit. You start with a knife and a pistol, you can carry one grenade at a time, and the last team standing wins the round. To play with bots, type `bot_add` in the console.
 
 ![The court from the eyes of a T player: the glass net, the blue floor and the CT ledge](/images/he-tennis-cs2-player.jpg)
 
@@ -83,15 +85,22 @@ It comes from the same generator as `he_tennis`, and Hammer was not needed here 
 - **The reflections of the room are drawn by code too,** without a graphics card with ray tracing.
 - **The radar comes from the same solids** as the map.
 
-93 tests, 89 in Python and 4 in Node, check that nothing you can touch has moved from the original, that both teams get the same light, that the sun comes in from the side, that no light needs baking and that every texture the map uses is written.
+102 tests, 98 in Python and 4 in Node, check that nothing you can touch has moved from the original, the rules of the match, that both teams get the same light, that the sun comes in from the side, that no light needs baking and that every texture the map uses is written.
 
 ## Known limits
 
-- It has only been tested from the Workshop Tools, on a local game with bots, not on a remote server.
+- It has only been tested on a local game, not on a remote server.
+- In 1.6 a round went on after the clock reached zero. CS2 calls it a draw.
+- If a rival joins once the round has started, that round goes to whoever was waiting.
 - All the lights are dynamic, because baking them needs a graphics card with ray tracing. It asks more of your graphics card than the dark version.
 - Ladders are solid in CS2. Right against the wall you cannot grab them with a jump: take a short run.
 
-It is at version 1.1.0, with its radar. It is not on the Steam Workshop yet; when it is, the link will be in [Mods](/en/mods/).
+## Play it
+
+1. Open [he_tennis_cs2 on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866268084) and press **Subscribe**.
+2. In CS2, go to **Play → Workshop Maps**, choose it and press **Go**.
+
+The other maps are in [Mods](/en/mods/).
 
 ## Credits
 
@@ -104,7 +113,7 @@ Counter-Strike and Steam are trademarks of Valve Corporation, and this project i
 {{< lang-panel es >}}
 **El clásico de 1.6, en una azotea al atardecer.** Dos equipos, un cristal y 68 granadas: las medidas del `he_tennis` original, dentro de una pista de pádel de cristal sobre la ciudad. Es el hermano de [he_tennis](/en/blog/2026/12/30/he-tennis/), la copia exacta, y es parte de [propovcs2.com](https://propovcs2.com/).
 
-El código es privado y el mapa todavía no está en la workshop de Steam, así que esta entrada es la visita guiada: cómo se juega, qué hay nuevo y qué no cambia. Todas las imágenes son del juego.
+El mapa es gratis y está en la [workshop de Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3866268084). El código es privado, así que esta entrada es la visita guiada: cómo se juega, qué hay nuevo y qué no cambia. Todas las imágenes son del juego.
 
 ![La pista azul detrás del cristal, con el sol poniéndose tras la ciudad](/images/he-tennis-cs2-court.jpg)
 
@@ -115,6 +124,8 @@ El código es privado y el mapa todavía no está en la workshop de Steam, así 
 3. **Sube a por la AWP.** Tres escaleras invisibles en la pared lateral de cada campo llevan a una repisa con una AWP y cuatro granadas más.
 
 No hay compra, bomba ni rehenes. Todas las armas vuelven a su sitio en la ronda siguiente.
+
+El mapa se abre con las reglas de 1.6: sin bots, sin calentamiento y sin límite de tiempo. Empiezas con cuchillo y pistola, llevas una granada como mucho y la ronda es del último equipo en pie. Para jugar con bots, escribe `bot_add` en la consola.
 
 ![La pista desde los ojos de un jugador T: la red de cristal, el suelo azul y la repisa de los CT](/images/he-tennis-cs2-player.jpg)
 
@@ -169,15 +180,22 @@ Sale del mismo generador que `he_tennis`, y aquí tampoco hizo falta Hammer. Las
 - **Los reflejos de la sala también se dibujan por código,** sin una gráfica con trazado de rayos.
 - **El radar sale de los mismos sólidos** que el mapa.
 
-93 tests, 89 de Python y 4 de Node, comprueban que nada de lo que puedes tocar se ha movido respecto al original, que los dos equipos reciben la misma luz, que el sol entra de lado, que ninguna luz necesita hornearse y que se escriben todas las texturas que usa el mapa.
+102 tests, 98 de Python y 4 de Node, comprueban que nada de lo que puedes tocar se ha movido respecto al original, las reglas de la partida, que los dos equipos reciben la misma luz, que el sol entra de lado, que ninguna luz necesita hornearse y que se escriben todas las texturas que usa el mapa.
 
 ## Límites conocidos
 
-- Solo está probado desde las Workshop Tools, en una partida local con bots, no en un servidor remoto.
+- Solo está probado en una partida local, no en un servidor remoto.
+- En 1.6, la ronda seguía con el reloj a cero. CS2 la da por empatada.
+- Si un rival entra con la ronda empezada, esa ronda se la lleva quien estaba esperando.
 - Todas las luces son dinámicas, porque hornearlas exige una gráfica con trazado de rayos. Pide más a tu gráfica que la versión oscura.
 - Las escaleras son sólidas en CS2. Pegado a la pared no te agarras saltando: coge algo de carrerilla.
 
-Va por la versión 1.1.0, con su radar. Todavía no está en la workshop de Steam; cuando lo esté, el enlace estará en [Mods](/mods/).
+## Jugarlo
+
+1. Abre [he_tennis_cs2 en la workshop de Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3866268084) y pulsa **Suscribirse**.
+2. En CS2, entra en **Jugar → Mapas del Workshop**, elígelo y pulsa **Iniciar**.
+
+Los otros mapas están en [Mods](/mods/).
 
 ## Créditos
 

@@ -1,6 +1,6 @@
 +++
 title = "Mods"
-metaDescription = "Mods and maps for Counter-Strike 2 by Jose Paredes: PROPOVCS2 LAB, a free aim map on the Steam Workshop, and he_tennis and he_tennis_cs2, the CS 1.6 classic rebuilt."
+metaDescription = "Maps for Counter-Strike 2 by Jose Paredes, free on the Steam Workshop: PROPOVCS2 LAB, to train your aim, and the CS 1.6 classics he_tennis and scoutzknivez_gravity_v2."
 translationKey = "mods"
 user = "mods"
 showMetadata = false
@@ -8,9 +8,20 @@ showMetadata = false
 wide = true
 +++
 
-Mods and maps I make for video games. The code is private, so each mod has its own blog post, with screenshots, how it plays and how it is made.
+Mods and maps I make for video games, free on the Steam Workshop. The code is private, so each mod has its own blog post, with screenshots, how it plays and how it is made.
 
 <div class="projectGallery">
+
+<section class="projectRow">
+<img src="/images/scoutzknivez-gravity-v2.jpg" alt="scoutzknivez_gravity_v2 in CS2: the brick tower above the walkway, with the red canyon behind it." width="320" height="180" loading="lazy">
+<div class="projectBody">
+<p class="projectDate">2026-12</p>
+<h2>scoutzknivez_gravity_v2 — scouts, knives and the gravity of 1.6</h2>
+<p>One scout, one knife and almost no gravity: you jump 450 units high in your base. The walls, the textures and the shadows come from the original .bsp, and the jumps, the damage and the falls were measured in the game against 1.6.</p>
+<ul class="projectChips"><li>Counter-Strike 2</li><li>Source 2</li><li>Python</li><li>Private</li></ul>
+<p class="projectLinks"><a href="/en/blog/2026/12/30/scoutzknivez-gravity-v2/?lang=en">Blog</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866585646" target="_blank" rel="noopener noreferrer">Steam Workshop</a><a href="https://propovcs2.com/" target="_blank" rel="noopener noreferrer">propovcs2.com</a></p>
+</div>
+</section>
 
 <section class="projectRow">
 <img src="/images/he-tennis-cs2.jpg" alt="he_tennis_cs2: the blue court behind the glass, with the sun setting behind the city." width="320" height="180" loading="lazy">
@@ -19,7 +30,7 @@ Mods and maps I make for video games. The code is private, so each mod has its o
 <h2>he_tennis_cs2 — the 1.6 classic, on a rooftop at sunset</h2>
 <p>The exact measurements of he_tennis inside a glass padel court high above the city, with palm trees, a sun from the side that blinds neither team and reflections drawn by code. A test fails if anything you can touch moves a single unit.</p>
 <ul class="projectChips"><li>Counter-Strike 2</li><li>Source 2</li><li>Python</li><li>Private</li></ul>
-<p class="projectLinks"><a href="/en/blog/2026/12/30/he-tennis-cs2/?lang=en">Blog</a><a href="https://propovcs2.com/" target="_blank" rel="noopener noreferrer">propovcs2.com</a><span>Not on the Workshop yet</span></p>
+<p class="projectLinks"><a href="/en/blog/2026/12/30/he-tennis-cs2/?lang=en">Blog</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866268084" target="_blank" rel="noopener noreferrer">Steam Workshop</a><a href="https://propovcs2.com/" target="_blank" rel="noopener noreferrer">propovcs2.com</a></p>
 </div>
 </section>
 
@@ -30,7 +41,7 @@ Mods and maps I make for video games. The code is private, so each mod has its o
 <h2>he_tennis — the CS 1.6 classic, rebuilt for CS2</h2>
 <p>Two teams, one glass wall, 68 grenades. The room, the glass, the grenades on the floor and the hidden AWPs come from the original .bsp, read by code and written again in Source 2 at a 1:1 scale, with a radar drawn from the same solids.</p>
 <ul class="projectChips"><li>Counter-Strike 2</li><li>Source 2</li><li>Python</li><li>Private</li></ul>
-<p class="projectLinks"><a href="/en/blog/2026/12/30/he-tennis/?lang=en">Blog</a><a href="https://propovcs2.com/" target="_blank" rel="noopener noreferrer">propovcs2.com</a><span>Not on the Workshop yet</span></p>
+<p class="projectLinks"><a href="/en/blog/2026/12/30/he-tennis/?lang=en">Blog</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866267780" target="_blank" rel="noopener noreferrer">Steam Workshop</a><a href="https://propovcs2.com/" target="_blank" rel="noopener noreferrer">propovcs2.com</a></p>
 </div>
 </section>
 

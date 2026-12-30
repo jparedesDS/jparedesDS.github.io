@@ -1,6 +1,6 @@
 +++
 title = "Mods"
-metaDescription = "Mods y mapas de Jose Paredes para Counter-Strike 2: PROPOVCS2 LAB, un mapa gratuito de puntería en la workshop de Steam, y he_tennis y he_tennis_cs2, el clásico de CS 1.6 reconstruido."
+metaDescription = "Mapas de Jose Paredes para Counter-Strike 2, gratis en la workshop de Steam: PROPOVCS2 LAB, para entrenar la puntería, y los clásicos de CS 1.6 he_tennis y scoutzknivez_gravity_v2."
 translationKey = "mods"
 user = "mods"
 showMetadata = false
@@ -8,9 +8,20 @@ showMetadata = false
 wide = true
 +++
 
-Mods y mapas que hago para videojuegos. El código es privado, así que cada mod tiene su entrada en el blog, con capturas, cómo se juega y cómo está hecho.
+Mods y mapas que hago para videojuegos, gratis en la workshop de Steam. El código es privado, así que cada mod tiene su entrada en el blog, con capturas, cómo se juega y cómo está hecho.
 
 <div class="projectGallery">
+
+<section class="projectRow">
+<img src="/images/scoutzknivez-gravity-v2.jpg" alt="scoutzknivez_gravity_v2 en CS2: la torre de ladrillo sobre la pasarela, con el cañón rojo detrás." width="320" height="180" loading="lazy">
+<div class="projectBody">
+<p class="projectDate">2026-12</p>
+<h2>scoutzknivez_gravity_v2 — scouts, cuchillos y la gravedad de 1.6</h2>
+<p>Una scout, un cuchillo y casi sin gravedad: 450 unidades de salto en tu base. Los muros, las texturas y las sombras salen del .bsp original, y los saltos, el daño y las caídas están medidos en el juego frente a 1.6.</p>
+<ul class="projectChips"><li>Counter-Strike 2</li><li>Source 2</li><li>Python</li><li>Privado</li></ul>
+<p class="projectLinks"><a href="/en/blog/2026/12/30/scoutzknivez-gravity-v2/">Blog</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866585646" target="_blank" rel="noopener noreferrer">Workshop de Steam</a><a href="https://propovcs2.com/" target="_blank" rel="noopener noreferrer">propovcs2.com</a></p>
+</div>
+</section>
 
 <section class="projectRow">
 <img src="/images/he-tennis-cs2.jpg" alt="he_tennis_cs2: la pista azul detrás del cristal, con el sol poniéndose tras la ciudad." width="320" height="180" loading="lazy">
@@ -19,7 +30,7 @@ Mods y mapas que hago para videojuegos. El código es privado, así que cada mod
 <h2>he_tennis_cs2 — el clásico de 1.6, en una azotea al atardecer</h2>
 <p>Las medidas exactas de he_tennis dentro de una pista de pádel de cristal sobre la ciudad, con palmeras, un sol de lado que no ciega a ningún equipo y reflejos dibujados por código. Un test falla si algo que puedes tocar se mueve una sola unidad.</p>
 <ul class="projectChips"><li>Counter-Strike 2</li><li>Source 2</li><li>Python</li><li>Privado</li></ul>
-<p class="projectLinks"><a href="/en/blog/2026/12/30/he-tennis-cs2/">Blog</a><a href="https://propovcs2.com/" target="_blank" rel="noopener noreferrer">propovcs2.com</a><span>Aún no está en la workshop</span></p>
+<p class="projectLinks"><a href="/en/blog/2026/12/30/he-tennis-cs2/">Blog</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866268084" target="_blank" rel="noopener noreferrer">Workshop de Steam</a><a href="https://propovcs2.com/" target="_blank" rel="noopener noreferrer">propovcs2.com</a></p>
 </div>
 </section>
 
@@ -30,7 +41,7 @@ Mods y mapas que hago para videojuegos. El código es privado, así que cada mod
 <h2>he_tennis — el clásico de CS 1.6, reconstruido para CS2</h2>
 <p>Dos equipos, un cristal y 68 granadas. La sala, el cristal, las granadas del suelo y las AWP escondidas salen del .bsp original, leído por código y escrito de nuevo en Source 2 a escala 1:1, con un radar dibujado con los mismos sólidos.</p>
 <ul class="projectChips"><li>Counter-Strike 2</li><li>Source 2</li><li>Python</li><li>Privado</li></ul>
-<p class="projectLinks"><a href="/en/blog/2026/12/30/he-tennis/">Blog</a><a href="https://propovcs2.com/" target="_blank" rel="noopener noreferrer">propovcs2.com</a><span>Aún no está en la workshop</span></p>
+<p class="projectLinks"><a href="/en/blog/2026/12/30/he-tennis/">Blog</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866267780" target="_blank" rel="noopener noreferrer">Workshop de Steam</a><a href="https://propovcs2.com/" target="_blank" rel="noopener noreferrer">propovcs2.com</a></p>
 </div>
 </section>
 

@@ -58,6 +58,8 @@ BLOG_POSTS = {
         "he_tennis en CS2: un clásico de Counter-Strike 1.6, reconstruido a partir de su .bsp",
     "/en/blog/2026/12/30/he-tennis-cs2/":
         "he_tennis_cs2: el clásico de 1.6, en una azotea al atardecer",
+    "/en/blog/2026/12/30/scoutzknivez-gravity-v2/":
+        "scoutzknivez_gravity_v2 en CS2: los saltos, los tiros y la luz de 1.6",
 }
 
 
@@ -515,37 +517,38 @@ def check_hiring():
 
 # Mods section (2026-12-30): one gallery card per mod, with the same
 # card markup as Projects, newest repository first. The mod repositories
-# are private, so each card links its blog post and, once it is
-# published, its Steam Workshop page; no page may link a private mod
-# repository.
+# are private, so each card links its blog post and its Steam Workshop
+# page; no page may link a private mod repository.
 MOD_ROUTES = {"/mods/": "es", "/en/mods/": "en"}
+WORKSHOP = "https://steamcommunity.com/sharedfiles/filedetails/?id="
 MODS = (
+    {"image": "scoutzknivez-gravity-v2.jpg", "date": "2026-12",
+     "links": ("/en/blog/2026/12/30/scoutzknivez-gravity-v2/",
+               WORKSHOP + "3866585646", "https://propovcs2.com/")},
     {"image": "he-tennis-cs2.jpg", "date": "2026-12",
      "links": ("/en/blog/2026/12/30/he-tennis-cs2/",
-               "https://propovcs2.com/")},
+               WORKSHOP + "3866268084", "https://propovcs2.com/")},
     {"image": "he-tennis.jpg", "date": "2026-12",
      "links": ("/en/blog/2026/12/30/he-tennis/",
-               "https://propovcs2.com/")},
+               WORKSHOP + "3866267780", "https://propovcs2.com/")},
     {"image": "propovcs2-lab-night.png", "date": "2026-12",
      "links": ("/en/blog/2026/12/30/propovcs2-lab/",
-               "https://steamcommunity.com/sharedfiles/filedetails/"
-               "?id=3866184653",
-               "https://propovcs2.com/")},
+               WORKSHOP + "3866184653", "https://propovcs2.com/")},
 )
 PRIVATE_MOD_REPOS = ("github.com/jparedesDS/propovcs2-lab",
                      "github.com/jparedesDS/he_tennis",
-                     "github.com/jparedesDS/he_tennis_cs2")
+                     "github.com/jparedesDS/he_tennis_cs2",
+                     "github.com/jparedesDS/scoutzknivez_gravity_v2")
 # Home page (2026-12-30): a "Mods" chip row under the active projects,
-# with the same markup, one chip per mod linked to its blog post.
-HOME_MODS = {
-    "/": ("Mods", ""),
-    "/en/": ("Mods", "?lang=en"),
-}
-HOME_MOD_LINKS = (
-    ("PROPOVCS2 LAB", "/en/blog/2026/12/30/propovcs2-lab/"),
-    ("he_tennis", "/en/blog/2026/12/30/he-tennis/"),
-    ("he_tennis_cs2", "/en/blog/2026/12/30/he-tennis-cs2/"),
-)
+# with the same markup, one chip per mod linked to its Steam Workshop
+# page in a new tab.
+HOME_MODS = {"/": "Mods", "/en/": "Mods"}
+HOME_MOD_LINKS = [
+    ("PROPOVCS2 LAB", WORKSHOP + "3866184653"),
+    ("he_tennis", WORKSHOP + "3866267780"),
+    ("he_tennis_cs2", WORKSHOP + "3866268084"),
+    ("scoutzknivez_gravity_v2", WORKSHOP + "3866585646"),
+]
 
 
 def check_mods():
@@ -617,7 +620,7 @@ def check_mods():
             failures.append("%s: ~/mods does not link %s" % (route, want))
     checks.append(("mods menu entry", failures))
 
-    for route, (label, suffix) in HOME_MODS.items():
+    for route, label in HOME_MODS.items():
         failures = []
         text, _ = _parse(route)
         if text is None:
@@ -638,11 +641,13 @@ def check_mods():
                                  row)
             got = [(name.strip(), href.strip('"').replace("&amp;", "&"))
                    for href, name in anchors]
-            want = [(name, url + suffix) for name, url in HOME_MOD_LINKS]
-            if got != want:
-                failures.append("mod chips %r, want %r" % (got, want))
-            if "target=" in row:
-                failures.append("mod chips open a new tab")
+            if got != HOME_MOD_LINKS:
+                failures.append("mod chips %r, want %r" % (got, HOME_MOD_LINKS))
+            safe = re.findall(r'<a\b[^>]*\btarget="?_blank"?[^>]*'
+                              r'\brel="noopener noreferrer"', row)
+            if len(safe) != len(HOME_MOD_LINKS):
+                failures.append("mod chips must open a new tab with "
+                                "rel=noopener noreferrer")
         checks.append(("home mods row " + route, failures))
 
     failures = []
@@ -1037,10 +1042,10 @@ PAGE_DESCRIPTIONS = {
                    "inspección de soldadura y penetrantes, Aprova Mossos, "
                    "subany.site, "
                    "CleanYourMail, CleanYourPhone, Pro POV CS2 y DocFlow."),
-    "/mods/": ("Mods y mapas de Jose Paredes para Counter-Strike 2: "
-               "PROPOVCS2 LAB, un mapa gratuito de puntería en la workshop "
-               "de Steam, y he_tennis y he_tennis_cs2, el clásico de CS 1.6 "
-               "reconstruido."),
+    "/mods/": ("Mapas de Jose Paredes para Counter-Strike 2, gratis en la "
+               "workshop de Steam: PROPOVCS2 LAB, para entrenar la "
+               "puntería, y los clásicos de CS 1.6 he_tennis y "
+               "scoutzknivez_gravity_v2."),
     "/repositories/": ("Todos los repositorios públicos de GitHub y los "
                        "modelos de visión artificial en Hugging Face de "
                        "Jose Paredes, en un solo lugar."),
@@ -1062,10 +1067,10 @@ PAGE_DESCRIPTIONS = {
                       "penetrant inspection, Aprova Mossos, subany.site, "
                       "CleanYourMail, "
                       "CleanYourPhone, Pro POV CS2 and DocFlow."),
-    "/en/mods/": ("Mods and maps for Counter-Strike 2 by Jose Paredes: "
-                  "PROPOVCS2 LAB, a free aim map on the Steam Workshop, and "
-                  "he_tennis and he_tennis_cs2, the CS 1.6 classic "
-                  "rebuilt."),
+    "/en/mods/": ("Maps for Counter-Strike 2 by Jose Paredes, free on the "
+                  "Steam Workshop: PROPOVCS2 LAB, to train your aim, and "
+                  "the CS 1.6 classics he_tennis and "
+                  "scoutzknivez_gravity_v2."),
     "/en/repositories/": ("Every public GitHub repository and computer "
                           "vision model on Hugging Face by Jose Paredes, in "
                           "one place."),
@@ -1694,6 +1699,8 @@ ARTICLE_IMAGES = {
     "/en/blog/2026/12/30/propovcs2-lab/": "/images/propovcs2-lab-night.png",
     "/en/blog/2026/12/30/he-tennis/": "/images/he-tennis.jpg",
     "/en/blog/2026/12/30/he-tennis-cs2/": "/images/he-tennis-cs2.jpg",
+    "/en/blog/2026/12/30/scoutzknivez-gravity-v2/":
+        "/images/scoutzknivez-gravity-v2.jpg",
 }
 
 

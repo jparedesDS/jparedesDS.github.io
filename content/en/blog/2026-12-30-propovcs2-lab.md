@@ -350,7 +350,7 @@ Límites conocidos: la detección de impactos se ha medido en una partida local,
 ## Jugarlo
 
 1. Abre [PROPOVCS2 LAB en la workshop de Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3866184653) y pulsa **Suscribirse**.
-2. En CS2, ve a **Jugar → Mapas de la Workshop** y elige **PROPOVCS2 LAB**.
+2. En CS2, ve a **Jugar → Mapas del Workshop** y elige **PROPOVCS2 LAB**.
 3. Dispara a **WARM UP** o a **LADDER MODE** y después a la bola del centro.
 
 Es gratis, no hay que instalar nada más y Steam lo mantiene al día. Es un mapa normal, hecho con las herramientas oficiales de Valve: no modifica el juego ni se ejecuta a su lado, y no toca tu mira, tu sensibilidad ni tu resolución. Si un modo o un nivel se hace raro, dilo en los comentarios de la workshop: eso es lo que afina la siguiente versión.

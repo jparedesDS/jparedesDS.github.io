@@ -22,7 +22,7 @@ Idiomas: español nativo · inglés B2
 - [CleanYourPhone](https://www.cleanyourphone.org/) — la misma idea para Android: desactiva las apps preinstaladas que sobran, sin root y pudiendo deshacerlo todo.
 - [DocFlow](https://github.com/jparedesDS/docflow) — automatización documental para equipos industriales.
 - [Pro POV CS2](https://propovcs2.com/) — un canal automático de Counter-Strike 2 que graba el POV de los profesionales y lo publica en redes.
-- [Mods](/mods/) — mapas para Counter-Strike 2: PROPOVCS2 LAB, he_tennis y he_tennis_cs2.
+- [Mods](/mods/) — mapas para Counter-Strike 2: PROPOVCS2 LAB, he_tennis, he_tennis_cs2 y scoutzknivez_gravity_v2.
 - [GitHub](https://github.com/jparedesDS) — el resto del código, incluidos los modelos publicados en Hugging Face.
 
 ## Código abierto
