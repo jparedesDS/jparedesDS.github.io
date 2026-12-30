@@ -26,7 +26,7 @@ The code is private, so this post is the tour: how it plays, what each mode trai
 
 Everything is a button you shoot. There is no cursor and nowhere to walk.
 
-- **WARM UP** jumps through the eight modes in rounds of 20 seconds, three times, and goes up one level each time, up to level 5. Eight modes, three rounds of 20 seconds: eight minutes.
+- **WARM UP** jumps through the eight modes in rounds of 20 seconds, three times, and goes up one level each time, from your level up to level 5. Eight modes, three rounds of 20 seconds: eight minutes.
 - **PICK MODE** plays one mode for 90 seconds.
 - **The clock starts when you shoot the ball in the middle**, so you begin when you are ready. Then there are only the balls, the name of the mode and a time bar.
 - **To leave**, turn around and shoot the big **EXIT** behind you. The first shot stops the mode and shows how you were doing; the second one takes you to the menu. A mode you cut short never counts for a record.
@@ -50,7 +50,7 @@ Recoil is real and there is no reloading. TRACKING is the exception: the gun fir
 
 ## Five levels
 
-Every level puts the balls further away and makes them faster, with wider angles and less time. You start on level 3.
+Every level puts the balls further away and makes them faster, with wider angles and less time. You start on level 3, with BALL 4, and the map remembers your choice.
 
 | Level | Distance | REFLEX window | MOTION speed | TRACKING speed | SPRAY |
 |---|---|---|---|---|---|
@@ -60,7 +60,7 @@ Every level puts the balls further away and makes them faster, with wider angles
 | **4** | 12.6 m | 0.8 s | 250 u/s | 310 u/s | 5 bullets, faster |
 | **5** | 14.4 m | 0.6 s | 300 u/s | 380 u/s | 6 bullets, fastest |
 
-For reference, a player with an AK-47 runs at 215 u/s.
+TRACKING moves a little closer and further around that distance. For reference, a player with an AK-47 runs at 215 u/s.
 
 ## Targets measured, not guessed
 
@@ -72,7 +72,7 @@ The size of the balls is a setting of its own, BALL 1 to 8, and it does not chan
 
 The distance is real too. The balls are really that far away, with no trick on the size. In GRID, SIX and MICRO they are always still, so a higher level makes them look smaller only because they are further away.
 
-Real guns also have spread. A standing AK misses about half of its perfect shots at 30 m, and a record should not depend on that luck. So in GRID, SIX, MICRO, MOTION and STRAFE a record needs 85% of good shots, and a shot is good if your crosshair *or* the bullet was on the ball. For pure aim, **SPREAD OFF** removes the spread.
+Real guns also have spread. A standing AK misses about half of its perfect shots at 30 m, and a record should not depend on that luck. So in GRID, SIX, MICRO, MOTION and STRAFE a record needs 85% of good shots, and a shot is good if your crosshair *or* the bullet was on the ball. ACCURACY only counts bullets, so a record can show less than 85%. For pure aim, **SPREAD OFF** removes the spread.
 
 ## Hitting a ball that moves
 
@@ -104,17 +104,19 @@ The label is small and plain, and it stands out only when you go up. Each ball y
 
 After a single mode you get two figures, your record and a few details: time per ball to the left and to the right, how many misses overshoot or land behind a moving ball, and balls hit with the first shot. TRACKING gives the average error in degrees and the time it takes you to get back on the ball when it turns.
 
-![Result screen of MOTION: accuracy, time per ball, a new record and four details](/images/propovcs2-lab-results.png)
+![A mode cut short: the figures above the big EXIT behind you](/images/propovcs2-lab-exit.png)
 
-After WARM UP you get a score, the points of each mode, your weakest one and your top 5. Before the streak, a very fast and accurate round scores about 1000. It is the map's own scale, not a comparison with other players: CS2 maps cannot go online, so the top 5 is yours, on your PC.
+After WARM UP you get a score, the points of each mode, your weakest one and your top 5. Before the streak, a very fast and accurate round scores about 1000. It is the map's own scale, not a comparison with other players: CS2 maps cannot go online, so the top 5 is only yours.
 
 ![End of WARM UP: the score, the points of each mode, the weakest one and the top 5](/images/propovcs2-lab-warmup.png)
+
+The figures in these screenshots come from automated runs: nobody reacts that fast in REFLEX.
 
 ## Settings that stay out of the way
 
 Four small buttons sit under the two big ones, and the map remembers them:
 
-- **LEVEL 1 to 5** and **BALL 1 to 8**, with a dot that changes the colour of the balls.
+- **LEVEL 1 to 5** and **BALL 1 to 8**, with a dot that changes the colour of the balls: there are five.
 - **SPREAD ON / OFF**: real weapon spread, or none.
 - **GUN**: twelve guns from both teams. You start with the USP-S.
 
@@ -131,7 +133,7 @@ That is what made the tuning possible. A change to a level, a size or a rule is 
 ## What it does not do
 
 - **No bots, no ranking, no multiplayer.** It is a warm-up for one person.
-- **No telemetry.** Your records and settings are saved by CS2 on your own PC.
+- **No telemetry.** Nobody sees your scores. CS2 saves your records and settings on your PC and in your Steam Cloud, so they are still there if you reinstall.
 - **No pop-ups.** The brand is on the wall and it stays out of the area where the balls appear.
 
 Known limits: the hit detection has been measured on a local game, not on a remote server with latency; the levels are tuned with numbers and automated runs, and feedback from real warm-ups is what will adjust them; and shotguns are not supported, because only the first pellet of each shot counts.
@@ -140,8 +142,9 @@ Known limits: the hit detection has been measured on a local game, not on a remo
 
 1. Open [PROPOVCS2 LAB on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866184653) and press **Subscribe**.
 2. In CS2, go to **Play → Workshop Maps** and choose **PROPOVCS2 LAB**.
+3. Shoot **WARM UP**, then the ball in the middle.
 
-It is a normal map made with Valve's official tools: it does not modify the game or run alongside it, and it does not touch your crosshair, sensitivity or resolution. If a mode or a level feels wrong, say so in the Workshop comments: that feedback is what tunes the next version.
+It is free, there is nothing else to install and Steam keeps it up to date. It is a normal map made with Valve's official tools: it does not modify the game or run alongside it, and it does not touch your crosshair, sensitivity or resolution. If a mode or a level feels wrong, say so in the Workshop comments: that feedback is what tunes the next version.
 
 The map is inspired by the classic aim maps of CS:GO, Yprac above all, and no code, materials or exercise names come from them. More mods are on the way, and they will all be listed in [Mods](/en/mods/). Counter-Strike and Steam are trademarks of Valve Corporation, and this project is not affiliated with Valve.
 
@@ -158,7 +161,7 @@ El código es privado, así que esta entrada es la visita guiada: cómo se juega
 
 Todo son botones a los que se dispara. No hay cursor ni hay que caminar a ningún sitio.
 
-- **WARM UP** salta por los ocho modos en rondas de 20 segundos, tres veces, y sube un nivel en cada vuelta, hasta el 5. Ocho modos, tres vueltas de 20 segundos: ocho minutos.
+- **WARM UP** salta por los ocho modos en rondas de 20 segundos, tres veces, y sube un nivel en cada vuelta, desde tu nivel hasta el 5. Ocho modos, tres vueltas de 20 segundos: ocho minutos.
 - **PICK MODE** juega un solo modo durante 90 segundos.
 - **El tiempo empieza al disparar a la bola del centro**, así que arrancas cuando quieras. Después, solo las pelotas, el nombre del modo y la barra de tiempo.
 - **Para salir,** gira y dispara al **EXIT** grande que tienes a la espalda. El primer disparo corta el modo y te enseña cómo ibas; el segundo te lleva al menú. Un modo cortado nunca cuenta para el récord.
@@ -182,7 +185,7 @@ El retroceso es real y no hay recargas. TRACKING es la excepción: ahí el arma 
 
 ## Cinco niveles
 
-Cada nivel aleja las pelotas y las hace más rápidas, con más ángulo y menos tiempo. Se empieza en el 3.
+Cada nivel aleja las pelotas y las hace más rápidas, con más ángulo y menos tiempo. Se empieza en el 3, con BALL 4, y el mapa recuerda lo que elijas.
 
 | Nivel | Distancia | Tiempo en REFLEX | Velocidad en MOTION | Velocidad en TRACKING | SPRAY |
 |---|---|---|---|---|---|
@@ -192,7 +195,7 @@ Cada nivel aleja las pelotas y las hace más rápidas, con más ángulo y menos 
 | **4** | 12,6 m | 0,8 s | 250 u/s | 310 u/s | 5 balas, más rápidas |
 | **5** | 14,4 m | 0,6 s | 300 u/s | 380 u/s | 6 balas, las más rápidas |
 
-Como referencia, un jugador con la AK-47 corre a 215 u/s.
+En TRACKING la pelota se acerca y se aleja un poco de esa distancia. Como referencia, un jugador con la AK-47 corre a 215 u/s.
 
 ## Objetivos medidos, no a ojo
 
@@ -204,7 +207,7 @@ El tamaño de las pelotas tiene su propio ajuste, de BALL 1 a BALL 8, y no cambi
 
 La distancia también es real: las pelotas están de verdad así de lejos, sin ningún truco con el tamaño. En GRID, SIX y MICRO están siempre quietas, así que un nivel más alto solo las hace parecer más pequeñas porque están más lejos.
 
-Las armas de verdad también tienen dispersión. Una AK parada falla más o menos la mitad de sus tiros perfectos a 30 m, y un récord no debería depender de esa suerte. Por eso, en GRID, SIX, MICRO, MOTION y STRAFE el récord pide un 85 % de tiros buenos, y un tiro es bueno si tu mira *o* la bala estaban sobre la pelota. Para puntería pura, **SPREAD OFF** quita la dispersión.
+Las armas de verdad también tienen dispersión. Una AK parada falla más o menos la mitad de sus tiros perfectos a 30 m, y un récord no debería depender de esa suerte. Por eso, en GRID, SIX, MICRO, MOTION y STRAFE el récord pide un 85 % de tiros buenos, y un tiro es bueno si tu mira *o* la bala estaban sobre la pelota. ACCURACY solo cuenta balas, así que un récord puede mostrar menos de un 85 %. Para puntería pura, **SPREAD OFF** quita la dispersión.
 
 ## Acertar a una pelota que se mueve
 
@@ -236,17 +239,19 @@ El rótulo es pequeño y discreto, y solo se remarca al subir. Cada bola que rom
 
 Tras un modo suelto ves dos cifras, tu récord y algunos detalles: el tiempo por pelota hacia la izquierda y hacia la derecha, cuántos fallos se pasan de largo o van por detrás de una pelota en movimiento y cuántas pelotas aciertas al primer tiro. TRACKING da el error medio en grados y lo que tardas en volver a la pelota cuando gira.
 
-![Pantalla de resultado de MOTION: precisión, tiempo por pelota, un récord nuevo y cuatro detalles](/images/propovcs2-lab-results.png)
+![Un modo cortado: los datos encima del EXIT grande de la espalda](/images/propovcs2-lab-exit.png)
 
-Tras WARM UP ves la puntuación, los puntos de cada modo, el más flojo y tus cinco mejores. Sin contar la racha, una ronda muy rápida y precisa da unos 1000 puntos. Es una escala propia del mapa, no una comparación con otros jugadores: los mapas de CS2 no pueden conectarse a internet, así que el top 5 es tuyo, en tu PC.
+Tras WARM UP ves la puntuación, los puntos de cada modo, el más flojo y tus cinco mejores. Sin contar la racha, una ronda muy rápida y precisa da unos 1000 puntos. Es una escala propia del mapa, no una comparación con otros jugadores: los mapas de CS2 no pueden conectarse a internet, así que el top 5 es solo tuyo.
 
 ![Final de WARM UP: la puntuación, los puntos de cada modo, el más flojo y los cinco mejores](/images/propovcs2-lab-warmup.png)
+
+Las cifras de estas capturas son de partidas automáticas: nadie reacciona tan rápido en REFLEX.
 
 ## Ajustes que no estorban
 
 Hay cuatro botones pequeños debajo de los dos grandes, y el mapa los recuerda:
 
-- **LEVEL 1 a 5** y **BALL 1 a 8**, con un punto que cambia el color de las pelotas.
+- **LEVEL 1 a 5** y **BALL 1 a 8**, con un punto que cambia el color de las pelotas: hay cinco.
 - **SPREAD ON / OFF**: la dispersión real del arma, o ninguna.
 - **GUN**: doce armas de los dos equipos. Se empieza con la USP-S.
 
@@ -263,7 +268,7 @@ Eso es lo que permitió afinarlo. Cambiar un nivel, un tamaño o una regla es to
 ## Lo que no hace
 
 - **Ni bots, ni ranking, ni multijugador.** Es un calentamiento para una persona.
-- **Sin telemetría.** Tus récords y ajustes los guarda CS2 en tu propio PC.
+- **Sin telemetría.** Nadie ve tus puntuaciones. CS2 guarda tus récords y ajustes en tu PC y en tu Steam Cloud, así que siguen ahí si reinstalas.
 - **Sin ventanas emergentes.** La marca está en la pared, fuera de la zona donde salen las pelotas.
 
 Límites conocidos: la detección de impactos se ha medido en una partida local, no en un servidor remoto con latencia; los niveles están ajustados con números y partidas automáticas, y se afinarán con lo que cuente la gente que caliente con él; y las escopetas no están contempladas, porque solo cuenta el primer perdigón de cada tiro.
@@ -272,8 +277,9 @@ Límites conocidos: la detección de impactos se ha medido en una partida local,
 
 1. Abre [PROPOVCS2 LAB en la workshop de Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3866184653) y pulsa **Suscribirse**.
 2. En CS2, ve a **Jugar → Mapas de la Workshop** y elige **PROPOVCS2 LAB**.
+3. Dispara a **WARM UP** y después a la bola del centro.
 
-Es un mapa normal, hecho con las herramientas oficiales de Valve: no modifica el juego ni se ejecuta a su lado, y no toca tu mira, tu sensibilidad ni tu resolución. Si un modo o un nivel se hace raro, dilo en los comentarios de la workshop: eso es lo que afina la siguiente versión.
+Es gratis, no hay que instalar nada más y Steam lo mantiene al día. Es un mapa normal, hecho con las herramientas oficiales de Valve: no modifica el juego ni se ejecuta a su lado, y no toca tu mira, tu sensibilidad ni tu resolución. Si un modo o un nivel se hace raro, dilo en los comentarios de la workshop: eso es lo que afina la siguiente versión.
 
 El mapa está inspirado en los mapas de puntería clásicos de CS:GO, sobre todo en Yprac, y no usa código, materiales ni nombres de ejercicios suyos. Hay más mods en camino, y todos estarán en [Mods](/mods/). Counter-Strike y Steam son marcas de Valve Corporation, y este proyecto no está afiliado a Valve.
 
