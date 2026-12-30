@@ -54,6 +54,8 @@ BLOG_POSTS = {
         "Seguimiento de campeones de League of Legends en el minimapa con YOLO11m",
     "/en/blog/2026/12/30/propovcs2-lab/":
         "PROPOVCS2 LAB: un mapa de calentamiento para CS2, sobre los hitbox reales",
+    "/en/blog/2026/12/30/he-tennis-cs2/":
+        "he_tennis en CS2: un clásico de Counter-Strike 1.6, reconstruido a partir de su .bsp",
 }
 
 
@@ -510,18 +512,23 @@ def check_hiring():
 
 
 # Mods section (2026-12-30): one gallery card per mod, with the same
-# card markup as Projects. The mod repositories are private, so each
-# card links its blog post and its public page (Steam Workshop), and no
-# page may link a private mod repository.
+# card markup as Projects, newest repository first. The mod repositories
+# are private, so each card links its blog post and, once it is
+# published, its Steam Workshop page; no page may link a private mod
+# repository.
 MOD_ROUTES = {"/mods/": "es", "/en/mods/": "en"}
 MODS = (
+    {"image": "he-tennis-cs2.jpg", "date": "2026-12",
+     "links": ("/en/blog/2026/12/30/he-tennis-cs2/",
+               "https://propovcs2.com/")},
     {"image": "propovcs2-lab-night.png", "date": "2026-12",
      "links": ("/en/blog/2026/12/30/propovcs2-lab/",
                "https://steamcommunity.com/sharedfiles/filedetails/"
                "?id=3866184653",
                "https://propovcs2.com/")},
 )
-PRIVATE_MOD_REPOS = ("github.com/jparedesDS/propovcs2-lab",)
+PRIVATE_MOD_REPOS = ("github.com/jparedesDS/propovcs2-lab",
+                     "github.com/jparedesDS/he_tennis")
 
 
 def check_mods():
@@ -983,9 +990,10 @@ PAGE_DESCRIPTIONS = {
                    "inspección de soldadura y penetrantes, Aprova Mossos, "
                    "subany.site, "
                    "CleanYourMail, CleanYourPhone, Pro POV CS2 y DocFlow."),
-    "/mods/": ("Mods y mapas de Jose Paredes para videojuegos: PROPOVCS2 "
-               "LAB, un mapa gratuito de calentamiento de puntería para "
-               "Counter-Strike 2 en la workshop de Steam."),
+    "/mods/": ("Mods y mapas de Jose Paredes para videojuegos: he_tennis, "
+               "el clásico de CS 1.6 reconstruido para CS2, y PROPOVCS2 "
+               "LAB, un mapa gratuito de calentamiento de puntería en la "
+               "workshop de Steam."),
     "/repositories/": ("Todos los repositorios públicos de GitHub y los "
                        "modelos de visión artificial en Hugging Face de "
                        "Jose Paredes, en un solo lugar."),
@@ -1006,8 +1014,9 @@ PAGE_DESCRIPTIONS = {
                       "CleanYourMail, "
                       "CleanYourPhone, Pro POV CS2 and DocFlow."),
     "/en/mods/": ("Mods and maps for video games by Jose Paredes: "
-                  "PROPOVCS2 LAB, a free aim warm-up map for "
-                  "Counter-Strike 2 on the Steam Workshop."),
+                  "he_tennis, the CS 1.6 classic rebuilt for CS2, and "
+                  "PROPOVCS2 LAB, a free aim warm-up map on the Steam "
+                  "Workshop."),
     "/en/repositories/": ("Every public GitHub repository and computer "
                           "vision model on Hugging Face by Jose Paredes, in "
                           "one place."),
@@ -1634,6 +1643,7 @@ ARTICLE_IMAGES = {
         "/images/cleanyourphone-app-review.png",
     "/en/blog/2026/12/27/lol-minimap-tracking/": "/images/lol-minimap-pred.jpg",
     "/en/blog/2026/12/30/propovcs2-lab/": "/images/propovcs2-lab-night.png",
+    "/en/blog/2026/12/30/he-tennis-cs2/": "/images/he-tennis-cs2.jpg",
 }
 
 

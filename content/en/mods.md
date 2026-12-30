@@ -1,6 +1,6 @@
 +++
 title = "Mods"
-metaDescription = "Mods and maps for video games by Jose Paredes: PROPOVCS2 LAB, a free aim warm-up map for Counter-Strike 2 on the Steam Workshop."
+metaDescription = "Mods and maps for video games by Jose Paredes: he_tennis, the CS 1.6 classic rebuilt for CS2, and PROPOVCS2 LAB, a free aim warm-up map on the Steam Workshop."
 translationKey = "mods"
 user = "mods"
 showMetadata = false
@@ -11,6 +11,17 @@ wide = true
 Mods and maps I make for video games. The code is private, so each mod has its own blog post, with screenshots, how it plays and how it is made.
 
 <div class="projectGallery">
+
+<section class="projectRow">
+<img src="/images/he-tennis-cs2.jpg" alt="he_tennis in CS2: the grey room with the glass wall between the two courts and, at the back, the small propovcs2.com logo." width="320" height="180" loading="lazy">
+<div class="projectBody">
+<p class="projectDate">2026-12</p>
+<h2>he_tennis — the CS 1.6 classic, rebuilt for CS2</h2>
+<p>Two teams, one glass wall, 68 grenades. The room, the glass, the grenades on the floor and the hidden AWPs come from the original .bsp, read by code and written again in Source 2 at a 1:1 scale.</p>
+<ul class="projectChips"><li>Counter-Strike 2</li><li>Source 2</li><li>Python</li><li>Private</li></ul>
+<p class="projectLinks"><a href="/en/blog/2026/12/30/he-tennis-cs2/?lang=en">Blog</a><a href="https://propovcs2.com/" target="_blank" rel="noopener noreferrer">propovcs2.com</a><span>Not on the Workshop yet</span></p>
+</div>
+</section>
 
 <section class="projectRow">
 <img src="/images/propovcs2-lab-night.png" alt="The PROPOVCS2 LAB start screen inside CS2: the WARM UP and PICK MODE buttons, with the level, ball, spread and gun settings below." width="320" height="180" loading="lazy">
