@@ -8,7 +8,7 @@ showMetadata = false
 wide = true
 +++
 
-Mods and maps I make for video games, free on the Steam Workshop. The code is private, so each mod has its own blog post, with screenshots, how it plays and how it is made.
+Mods and maps I make for video games, free on the Steam Workshop. You can see them in action on [GitHub](https://github.com/jparedesDS/game-mods), and each one has its own blog post, with screenshots, how it plays and how it is made. The code is private.
 
 <div class="projectGallery">
 
@@ -18,8 +18,8 @@ Mods and maps I make for video games, free on the Steam Workshop. The code is pr
 <p class="projectDate">2026-12</p>
 <h2>scoutzknivez_gravity_v2 — scouts, knives and the gravity of 1.6</h2>
 <p>One scout, one knife and almost no gravity: you jump 450 units high in your base. The walls, the textures and the shadows come from the original .bsp, and the jumps, the damage and the falls were measured in the game against 1.6.</p>
-<ul class="projectChips"><li>Counter-Strike 2</li><li>Source 2</li><li>Python</li><li>Private</li></ul>
-<p class="projectLinks"><a href="/en/blog/2026/12/30/scoutzknivez-gravity-v2/?lang=en">Blog</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866585646" target="_blank" rel="noopener noreferrer">Steam Workshop</a><a href="https://propovcs2.com/" target="_blank" rel="noopener noreferrer">propovcs2.com</a></p>
+<ul class="projectChips"><li>Counter-Strike 2</li><li>Source 2</li><li>Python</li><li>Private code</li></ul>
+<p class="projectLinks"><a href="/en/blog/2026/12/30/scoutzknivez-gravity-v2/?lang=en">Blog</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866585646" target="_blank" rel="noopener noreferrer">Steam Workshop</a><a href="https://github.com/jparedesDS/game-mods/tree/main/counter-strike-2/scoutzknivez_gravity_v2" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://propovcs2.com/" target="_blank" rel="noopener noreferrer">propovcs2.com</a></p>
 </div>
 </section>
 
@@ -29,8 +29,8 @@ Mods and maps I make for video games, free on the Steam Workshop. The code is pr
 <p class="projectDate">2026-12</p>
 <h2>he_tennis_cs2 — the 1.6 classic, on a rooftop at sunset</h2>
 <p>The exact measurements of he_tennis inside a glass padel court high above the city, with palm trees, a sun from the side that blinds neither team and reflections drawn by code. A test fails if anything you can touch moves a single unit.</p>
-<ul class="projectChips"><li>Counter-Strike 2</li><li>Source 2</li><li>Python</li><li>Private</li></ul>
-<p class="projectLinks"><a href="/en/blog/2026/12/30/he-tennis-cs2/?lang=en">Blog</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866268084" target="_blank" rel="noopener noreferrer">Steam Workshop</a><a href="https://propovcs2.com/" target="_blank" rel="noopener noreferrer">propovcs2.com</a></p>
+<ul class="projectChips"><li>Counter-Strike 2</li><li>Source 2</li><li>Python</li><li>Private code</li></ul>
+<p class="projectLinks"><a href="/en/blog/2026/12/30/he-tennis-cs2/?lang=en">Blog</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866268084" target="_blank" rel="noopener noreferrer">Steam Workshop</a><a href="https://github.com/jparedesDS/game-mods/tree/main/counter-strike-2/he_tennis_cs2" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://propovcs2.com/" target="_blank" rel="noopener noreferrer">propovcs2.com</a></p>
 </div>
 </section>
 
@@ -40,8 +40,8 @@ Mods and maps I make for video games, free on the Steam Workshop. The code is pr
 <p class="projectDate">2026-12</p>
 <h2>he_tennis — the CS 1.6 classic, rebuilt for CS2</h2>
 <p>Two teams, one glass wall, 68 grenades. The room, the glass, the grenades on the floor and the hidden AWPs come from the original .bsp, read by code and written again in Source 2 at a 1:1 scale, with a radar drawn from the same solids.</p>
-<ul class="projectChips"><li>Counter-Strike 2</li><li>Source 2</li><li>Python</li><li>Private</li></ul>
-<p class="projectLinks"><a href="/en/blog/2026/12/30/he-tennis/?lang=en">Blog</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866267780" target="_blank" rel="noopener noreferrer">Steam Workshop</a><a href="https://propovcs2.com/" target="_blank" rel="noopener noreferrer">propovcs2.com</a></p>
+<ul class="projectChips"><li>Counter-Strike 2</li><li>Source 2</li><li>Python</li><li>Private code</li></ul>
+<p class="projectLinks"><a href="/en/blog/2026/12/30/he-tennis/?lang=en">Blog</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866267780" target="_blank" rel="noopener noreferrer">Steam Workshop</a><a href="https://github.com/jparedesDS/game-mods/tree/main/counter-strike-2/he_tennis" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://propovcs2.com/" target="_blank" rel="noopener noreferrer">propovcs2.com</a></p>
 </div>
 </section>
 
@@ -51,8 +51,8 @@ Mods and maps I make for video games, free on the Steam Workshop. The code is pr
 <p class="projectDate">2026-12</p>
 <h2>PROPOVCS2 LAB — aim map for CS2</h2>
 <p>Eight ball modes, five levels and targets measured on the game's real hitboxes: an eight-minute WARM UP and a LADDER MODE that gets harder until you fall, with a code to get on the propovcs2.com table. The room, the models, the sounds and the HUD are all generated by code.</p>
-<ul class="projectChips"><li>Counter-Strike 2</li><li>Steam Workshop</li><li>JavaScript</li><li>Private</li></ul>
-<p class="projectLinks"><a href="/en/blog/2026/12/30/propovcs2-lab/?lang=en">Blog</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866184653" target="_blank" rel="noopener noreferrer">Steam Workshop</a><a href="https://propovcs2.com/" target="_blank" rel="noopener noreferrer">propovcs2.com</a></p>
+<ul class="projectChips"><li>Counter-Strike 2</li><li>Steam Workshop</li><li>JavaScript</li><li>Private code</li></ul>
+<p class="projectLinks"><a href="/en/blog/2026/12/30/propovcs2-lab/?lang=en">Blog</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866184653" target="_blank" rel="noopener noreferrer">Steam Workshop</a><a href="https://github.com/jparedesDS/game-mods/tree/main/counter-strike-2/propovcs2-lab" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://propovcs2.com/" target="_blank" rel="noopener noreferrer">propovcs2.com</a></p>
 </div>
 </section>
 

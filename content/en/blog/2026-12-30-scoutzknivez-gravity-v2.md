@@ -18,7 +18,7 @@ images: ["/images/scoutzknivez-gravity-v2.jpg"]
 {{< lang-panel en >}}
 **One scout, one knife, almost no gravity.** `scoutzknivez_gravity_v2` is a community classic of Counter-Strike 1.6. This is a 1:1 copy for Counter-Strike 2, made from the original `.bsp`: the same walls, textures and shadows, and the same jumps, shots and falls. It is part of [propovcs2.com](https://propovcs2.com/), like [PROPOVCS2 LAB](/en/blog/2026/12/30/propovcs2-lab/) and [he_tennis](/en/blog/2026/12/30/he-tennis/).
 
-The map is free on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866585646). The code is private, so this post is the tour: how it plays, what was measured against 1.6 and what CS2 does not do by itself.
+The map is free on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866585646), and you can see it in action on [GitHub](https://github.com/jparedesDS/game-mods/tree/main/counter-strike-2/scoutzknivez_gravity_v2). The code is private, so this post is the tour: how it plays, what was measured against 1.6 and what CS2 does not do by itself.
 
 ![The map from above in CS2: the tower, the walkway and the brick buildings, with the desert behind them](/images/scoutzknivez-gravity-v2-map.jpg)
 
@@ -104,7 +104,7 @@ With 9 bots moving, at 1366 × 768, it runs at 155 FPS on the test PC, the same 
 2. In CS2, go to **Play → Workshop Maps**, choose it and press **Go**.
 3. To play with bots, type `bot_quota 9` in the console once the first round has started.
 
-It is a normal map made with Valve's official tools: it collects nothing and does not touch your game. If something is not like in 1.6, say so in the Workshop comments. The other maps are in [Mods](/en/mods/).
+It is a normal map made with Valve's official tools: it collects nothing and does not touch your game. If something is not like in 1.6, say so in the Workshop comments or [on GitHub](https://github.com/jparedesDS/game-mods/issues). The other maps are in [Mods](/en/mods/).
 
 ## Credits
 
@@ -117,7 +117,7 @@ Counter-Strike and Steam are trademarks of Valve Corporation, and this project i
 {{< lang-panel es >}}
 **Una scout, un cuchillo y casi sin gravedad.** `scoutzknivez_gravity_v2` es un clásico de la comunidad de Counter-Strike 1.6. Esta es una copia a escala 1:1 para Counter-Strike 2, hecha a partir del `.bsp` original: los mismos muros, texturas y sombras, y se salta, se dispara y se cae igual. Es parte de [propovcs2.com](https://propovcs2.com/), como [PROPOVCS2 LAB](/en/blog/2026/12/30/propovcs2-lab/) y [he_tennis](/en/blog/2026/12/30/he-tennis/).
 
-El mapa es gratis y está en la [workshop de Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3866585646). El código es privado, así que esta entrada es la visita guiada: cómo se juega, qué se ha medido frente a 1.6 y qué no hace CS2 por sí solo.
+El mapa es gratis y está en la [workshop de Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3866585646), y en [GitHub](https://github.com/jparedesDS/game-mods/tree/main/counter-strike-2/scoutzknivez_gravity_v2) puedes verlo en marcha. El código es privado, así que esta entrada es la visita guiada: cómo se juega, qué se ha medido frente a 1.6 y qué no hace CS2 por sí solo.
 
 ![El mapa desde arriba en CS2: la torre, la pasarela y los edificios de ladrillo, con el desierto detrás](/images/scoutzknivez-gravity-v2-map.jpg)
 
@@ -203,7 +203,7 @@ Ahora 103 tests comprueban que el mapa se parece a las capturas de 1.6, que nadi
 2. En CS2, entra en **Jugar → Mapas del Workshop**, elígelo y pulsa **Iniciar**.
 3. Para jugar con bots, escribe `bot_quota 9` en la consola cuando haya empezado la primera ronda.
 
-Es un mapa normal, hecho con las herramientas oficiales de Valve: no recoge nada y no toca tu juego. Si algo no es como en 1.6, dilo en los comentarios de la workshop. Los otros mapas están en [Mods](/mods/).
+Es un mapa normal, hecho con las herramientas oficiales de Valve: no recoge nada y no toca tu juego. Si algo no es como en 1.6, dilo en los comentarios de la workshop o [en GitHub](https://github.com/jparedesDS/game-mods/issues). Los otros mapas están en [Mods](/mods/).
 
 ## Créditos
 

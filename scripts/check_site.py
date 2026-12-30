@@ -516,24 +516,35 @@ def check_hiring():
 
 
 # Mods section (2026-12-30): one gallery card per mod, with the same
-# card markup as Projects, newest repository first. The mod repositories
-# are private, so each card links its blog post and its Steam Workshop
-# page; no page may link a private mod repository.
+# card markup as Projects, newest repository first. Each card links its
+# blog post, its Steam Workshop page and its folder in the public
+# showcase, jparedesDS/game-mods. The source repositories are private:
+# no page may link them.
 MOD_ROUTES = {"/mods/": "es", "/en/mods/": "en"}
 WORKSHOP = "https://steamcommunity.com/sharedfiles/filedetails/?id="
+MODS_REPO = "https://github.com/jparedesDS/game-mods"
+MODS_FOLDER = MODS_REPO + "/tree/main/counter-strike-2/"
 MODS = (
     {"image": "scoutzknivez-gravity-v2.jpg", "date": "2026-12",
      "links": ("/en/blog/2026/12/30/scoutzknivez-gravity-v2/",
-               WORKSHOP + "3866585646", "https://propovcs2.com/")},
+               WORKSHOP + "3866585646",
+               MODS_FOLDER + "scoutzknivez_gravity_v2",
+               "https://propovcs2.com/")},
     {"image": "he-tennis-cs2.jpg", "date": "2026-12",
      "links": ("/en/blog/2026/12/30/he-tennis-cs2/",
-               WORKSHOP + "3866268084", "https://propovcs2.com/")},
+               WORKSHOP + "3866268084",
+               MODS_FOLDER + "he_tennis_cs2",
+               "https://propovcs2.com/")},
     {"image": "he-tennis.jpg", "date": "2026-12",
      "links": ("/en/blog/2026/12/30/he-tennis/",
-               WORKSHOP + "3866267780", "https://propovcs2.com/")},
+               WORKSHOP + "3866267780",
+               MODS_FOLDER + "he_tennis",
+               "https://propovcs2.com/")},
     {"image": "propovcs2-lab-night.png", "date": "2026-12",
      "links": ("/en/blog/2026/12/30/propovcs2-lab/",
-               WORKSHOP + "3866184653", "https://propovcs2.com/")},
+               WORKSHOP + "3866184653",
+               MODS_FOLDER + "propovcs2-lab",
+               "https://propovcs2.com/")},
 )
 PRIVATE_MOD_REPOS = ("github.com/jparedesDS/propovcs2-lab",
                      "github.com/jparedesDS/he_tennis",
@@ -567,6 +578,8 @@ def check_mods():
         rows = re.findall(
             r'<section\b[^>]*\bclass=(?:"projectRow[^"]*"|projectRow(?=[\s>]))'
             r'[\s\S]*?</section>', text)
+        if not _href_present(text, MODS_REPO):
+            failures.append("intro does not link " + MODS_REPO)
         if len(rows) != len(MODS):
             failures.append("expected %d mod rows, found %d"
                             % (len(MODS), len(rows)))
@@ -596,7 +609,7 @@ def check_mods():
                     url += "?lang=en"
                 if not _href_present(row, url):
                     failures.append("row %d misses link %s" % (index + 1, url))
-            private = "Privado" if lang == "es" else "Private"
+            private = "Código privado" if lang == "es" else "Private code"
             if "<li>%s</li>" % private not in row:
                 failures.append("row %d is not labelled %s"
                                 % (index + 1, private))

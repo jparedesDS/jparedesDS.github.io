@@ -18,7 +18,7 @@ images: ["/images/propovcs2-lab-night.png"]
 {{< lang-panel en >}}
 **Eight modes. No end. How far can you climb?** [PROPOVCS2 LAB](https://steamcommunity.com/sharedfiles/filedetails/?id=3866184653) is a free aim map for Counter-Strike 2, on the Steam Workshop. One round room, eight ball modes, five levels and targets based on the real hitboxes, with an eight-minute WARM UP and a LADDER MODE that gets harder until you fall. You shoot one button and you are already training. It is part of [propovcs2.com](https://propovcs2.com/), the site with the settings, crosshairs and POVs of the pros.
 
-The code is private, so this post is the tour: how it plays, what each mode trains and the measurements behind the numbers. Every picture is from the game.
+You can see it in action on [GitHub](https://github.com/jparedesDS/game-mods/tree/main/counter-strike-2/propovcs2-lab). The code is private, so this post is the tour: how it plays, what each mode trains and the measurements behind the numbers. Every picture is from the game.
 
 ![The start screen inside CS2: WARM UP and PICK MODE, the level, ball, spread and gun settings under them and LADDER MODE below](/images/propovcs2-lab-night.png)
 
@@ -181,7 +181,7 @@ Known limits: the hit detection has been measured on a local game, not on a remo
 2. In CS2, go to **Play → Workshop Maps** and choose **PROPOVCS2 LAB**.
 3. Shoot **WARM UP** or **LADDER MODE**, then the ball in the middle.
 
-It is free, there is nothing else to install and Steam keeps it up to date. It is a normal map made with Valve's official tools: it does not modify the game or run alongside it, and it does not touch your crosshair, sensitivity or resolution. If a mode or a level feels wrong, say so in the Workshop comments: that feedback is what tunes the next version.
+It is free, there is nothing else to install and Steam keeps it up to date. It is a normal map made with Valve's official tools: it does not modify the game or run alongside it, and it does not touch your crosshair, sensitivity or resolution. If a mode or a level feels wrong, say so in the Workshop comments or [on GitHub](https://github.com/jparedesDS/game-mods/issues): that feedback is what tunes the next version.
 
 The map is inspired by the classic aim maps of CS:GO, Yprac above all, and no code, materials or exercise names come from them. The other maps are in [Mods](/en/mods/). Counter-Strike and Steam are trademarks of Valve Corporation, and this project is not affiliated with Valve.
 
@@ -190,7 +190,7 @@ The map is inspired by the classic aim maps of CS:GO, Yprac above all, and no co
 {{< lang-panel es >}}
 **Ocho modos. Sin final. ¿Hasta dónde subes?** [PROPOVCS2 LAB](https://steamcommunity.com/sharedfiles/filedetails/?id=3866184653) es un mapa gratuito de puntería para Counter-Strike 2, en la workshop de Steam. Una sala redonda, ocho modos con pelotas, cinco niveles y objetivos medidos sobre los hitbox reales, con un WARM UP de ocho minutos y un LADDER MODE que se complica hasta que caes. Disparas a un botón y ya estás entrenando. Es parte de [propovcs2.com](https://propovcs2.com/), la web con los ajustes, las miras y los POV de los pros.
 
-El código es privado, así que esta entrada es la visita guiada: cómo se juega, qué entrena cada modo y las medidas que hay detrás de los números. Todas las imágenes son del juego.
+En [GitHub](https://github.com/jparedesDS/game-mods/tree/main/counter-strike-2/propovcs2-lab) puedes verlo en marcha. El código es privado, así que esta entrada es la visita guiada: cómo se juega, qué entrena cada modo y las medidas que hay detrás de los números. Todas las imágenes son del juego.
 
 ![La pantalla de inicio dentro de CS2: WARM UP y PICK MODE, los ajustes de nivel, pelota, dispersión y arma debajo y LADDER MODE al final](/images/propovcs2-lab-night.png)
 
@@ -353,7 +353,7 @@ Límites conocidos: la detección de impactos se ha medido en una partida local,
 2. En CS2, ve a **Jugar → Mapas del Workshop** y elige **PROPOVCS2 LAB**.
 3. Dispara a **WARM UP** o a **LADDER MODE** y después a la bola del centro.
 
-Es gratis, no hay que instalar nada más y Steam lo mantiene al día. Es un mapa normal, hecho con las herramientas oficiales de Valve: no modifica el juego ni se ejecuta a su lado, y no toca tu mira, tu sensibilidad ni tu resolución. Si un modo o un nivel se hace raro, dilo en los comentarios de la workshop: eso es lo que afina la siguiente versión.
+Es gratis, no hay que instalar nada más y Steam lo mantiene al día. Es un mapa normal, hecho con las herramientas oficiales de Valve: no modifica el juego ni se ejecuta a su lado, y no toca tu mira, tu sensibilidad ni tu resolución. Si un modo o un nivel se hace raro, dilo en los comentarios de la workshop o [en GitHub](https://github.com/jparedesDS/game-mods/issues): eso es lo que afina la siguiente versión.
 
 El mapa está inspirado en los mapas de puntería clásicos de CS:GO, sobre todo en Yprac, y no usa código, materiales ni nombres de ejercicios suyos. Los otros mapas están en [Mods](/mods/). Counter-Strike y Steam son marcas de Valve Corporation, y este proyecto no está afiliado a Valve.
 

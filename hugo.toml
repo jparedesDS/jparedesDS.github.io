@@ -208,8 +208,8 @@ name = "cleanyourmail.org"
 url = "https://www.cleanyourmail.org/"
 
 # Home page, under the active projects: one chip per mod, linked to its
-# Steam Workshop page (the repositories are private; the blog posts are
-# linked from Mods).
+# Steam Workshop page. The blog posts and the public showcase on GitHub
+# (jparedesDS/game-mods) are linked from Mods.
 [[params.activeMods]]
 name = "PROPOVCS2 LAB"
 url = "https://steamcommunity.com/sharedfiles/filedetails/?id=3866184653"

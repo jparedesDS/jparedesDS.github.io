@@ -18,7 +18,7 @@ images: ["/images/he-tennis-cs2.jpg"]
 {{< lang-panel en >}}
 **The 1.6 classic, on a rooftop at sunset.** Two teams, one glass wall and 68 grenades: the measurements of the original `he_tennis`, inside a glass padel court high above the city. It is the sibling of [he_tennis](/en/blog/2026/12/30/he-tennis/), the exact copy, and part of [propovcs2.com](https://propovcs2.com/).
 
-The map is free on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866268084). The code is private, so this post is the tour: how it plays, what is new and what does not change. Every picture is from the game.
+The map is free on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866268084), and you can see it in action on [GitHub](https://github.com/jparedesDS/game-mods/tree/main/counter-strike-2/he_tennis_cs2). The code is private, so this post is the tour: how it plays, what is new and what does not change. Every picture is from the game.
 
 ![The blue court behind the glass, with the sun setting behind the city](/images/he-tennis-cs2-court.jpg)
 
@@ -113,7 +113,7 @@ Counter-Strike and Steam are trademarks of Valve Corporation, and this project i
 {{< lang-panel es >}}
 **El clásico de 1.6, en una azotea al atardecer.** Dos equipos, un cristal y 68 granadas: las medidas del `he_tennis` original, dentro de una pista de pádel de cristal sobre la ciudad. Es el hermano de [he_tennis](/en/blog/2026/12/30/he-tennis/), la copia exacta, y es parte de [propovcs2.com](https://propovcs2.com/).
 
-El mapa es gratis y está en la [workshop de Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3866268084). El código es privado, así que esta entrada es la visita guiada: cómo se juega, qué hay nuevo y qué no cambia. Todas las imágenes son del juego.
+El mapa es gratis y está en la [workshop de Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3866268084), y en [GitHub](https://github.com/jparedesDS/game-mods/tree/main/counter-strike-2/he_tennis_cs2) puedes verlo en marcha. El código es privado, así que esta entrada es la visita guiada: cómo se juega, qué hay nuevo y qué no cambia. Todas las imágenes son del juego.
 
 ![La pista azul detrás del cristal, con el sol poniéndose tras la ciudad](/images/he-tennis-cs2-court.jpg)
 
