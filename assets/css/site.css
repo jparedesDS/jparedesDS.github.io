@@ -488,13 +488,16 @@ body {
   margin-top: 2.2rem;
 }
 
-/* Sentence case like every other label on the site (no tracked-out
-   capitals). */
+/* Section titles in the lettering of the name at the top, in sentence case
+   like every other label on the site. */
 .activeProjectsLabel {
-  margin: 0 0 0.9rem;
+  margin: 0 0 1.1rem;
   font-family: var(--font-ui);
-  font-size: .92rem;
-  color: var(--text-2);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text);
 }
 
 /* Small marks with the name under them and no frame, like the social
@@ -503,7 +506,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1rem 1.6rem;
+  gap: 1rem 1.5rem;
 }
 
 .activeProjectsLinks a {
@@ -511,9 +514,10 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
-  color: var(--text-2);
-  font-family: var(--font-ui);
-  font-size: 0.76rem;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 500;
   line-height: 1.35;
   text-decoration: none;
   transition: color 0.18s ease;
@@ -538,7 +542,7 @@ body {
 /* Mods: the game's logo, small, under the name. */
 .activeProjectsLinks .modGame {
   width: auto;
-  height: 0.46rem;
+  height: 0.52rem;
   margin-top: -0.1rem;
   opacity: 0.75;
 }
@@ -2091,20 +2095,22 @@ body {
   }
 
   .activeProjectsLabel {
-    font-size: 0.85rem;
+    margin-bottom: 0.9rem;
+    font-size: 1.15rem;
   }
 
   .activeProjectsLinks {
-    gap: 1rem 1.25rem;
+    gap: 1rem clamp(0.7rem, 4vw, 1.25rem);
   }
 
   .activeProjectsLinks a {
-    font-size: 0.72rem;
+    font-size: 0.86rem;
   }
 
   /* Four mods: two and two, not three and one. */
   .activeProjects + .activeProjects .activeProjectsLinks {
-    max-width: 17rem;
+    max-width: 15.5rem;
+    gap: 1rem 1.25rem;
   }
 
   .postWrapper {

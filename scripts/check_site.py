@@ -371,7 +371,7 @@ HIRE_COPY = {
         "cv": "Ver CV",
         "cv_url": "/cv/",
         "email": "Escríbeme",
-        "projects": "Proyectos activos",
+        "projects": "Proyectos",
         "banned": ("cuatro años", "4 años"),
     },
     "/en/": {
@@ -386,7 +386,7 @@ HIRE_COPY = {
         "cv": "View CV",
         "cv_url": "/en/cv/",
         "email": "Email me",
-        "projects": "Active projects",
+        "projects": "Projects",
         "banned": ("four years", "4 years"),
     },
 }
@@ -2980,8 +2980,8 @@ def check_ui():
 
     failures = []
     match = re.search(r"\.activeProjectsLabel\{([^}]*)\}", css)
-    if match is None or "font-size:.92rem" not in match.group(1):
-        failures.append("Active projects label was not enlarged")
+    if match is None or "font-size:1.3rem" not in match.group(1):
+        failures.append("Projects title is not in its large size")
     checks.append(("ui active projects label", failures))
 
     for route, expected in ABOUT_SECTIONS.items():
