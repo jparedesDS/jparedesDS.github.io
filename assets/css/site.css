@@ -366,6 +366,7 @@ body {
 
 .profileRole {
   margin: 0.6rem 0 0;
+  text-wrap: balance;
   font-family: var(--font-ui);
   font-size: 1.05rem;
   /* The role is an h2 for the heading outline (final review); keep
@@ -429,7 +430,10 @@ body {
   color: var(--text-2);
 }
 
+/* One line where it fits, so it does not end in a loose separator. */
 .hireProof {
+  width: max-content;
+  max-width: min(50rem, 100vw - 2 * var(--gutter));
   margin: 0.55rem 0 0;
   font-family: var(--font-ui);
   font-size: 0.8rem;
@@ -501,22 +505,30 @@ body {
 }
 
 /* Small marks with the name under them and no frame, like the social
-   icons above; each row fits the reading column. */
+   icons above. Every column has the same width, whatever the name, so the
+   marks are evenly spaced and mirror each other around the page's centre
+   line: the third project sits right under its title. */
+.activeProjects {
+  --col: 9.85rem;
+}
+
 .activeProjectsLinks {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1rem 1.5rem;
+  row-gap: 1.1rem;
+  width: calc(5 * var(--col));
 }
 
 .activeProjectsLinks a {
+  width: var(--col);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 500;
   line-height: 1.35;
   text-decoration: none;
@@ -547,16 +559,21 @@ body {
   opacity: 0.75;
 }
 
-/* Where the five projects no longer fit: three and two, not four and one.
-   The four mods still fit in one row until the phone rules below. */
-@media (max-width: 680px) {
+/* Three projects and two under them; the four mods stay in one row until
+   they no longer fit either, then two and two. */
+@media (max-width: 800px) {
   .activeProjectsLinks {
-    max-width: 27rem;
-    margin: 0 auto;
+    width: calc(3 * var(--col));
   }
 
   .activeProjects + .activeProjects .activeProjectsLinks {
-    max-width: none;
+    width: calc(4 * var(--col));
+  }
+}
+
+@media (max-width: 680px) {
+  .activeProjects + .activeProjects .activeProjectsLinks {
+    width: calc(2 * var(--col));
   }
 }
 
@@ -2099,18 +2116,24 @@ body {
     font-size: 1.15rem;
   }
 
-  .activeProjectsLinks {
-    gap: 1rem clamp(0.7rem, 4vw, 1.25rem);
+  /* The first three projects share the width of the phone; the two under
+     them and the mods keep the wider column, on the same two axes. */
+  .activeProjects {
+    --col: 9.5rem;
+    width: 100%;
+  }
+
+  .activeProjects .activeProjectsLinks {
+    max-width: 100%;
+    margin: 0 auto;
   }
 
   .activeProjectsLinks a {
     font-size: 0.86rem;
   }
 
-  /* Four mods: two and two, not three and one. */
-  .activeProjects + .activeProjects .activeProjectsLinks {
-    max-width: 15.5rem;
-    gap: 1rem 1.25rem;
+  .activeProjects:not(.activeProjects + .activeProjects) a:nth-child(-n + 3) {
+    width: min(var(--col), 33.33%);
   }
 
   .postWrapper {
@@ -2180,5 +2203,12 @@ body {
   .post-entry:active,
   .terms-tags a:active {
     transform: none;
+  }
+}
+
+/* The narrowest phones: three names side by side need a smaller size. */
+@media (max-width: 350px) {
+  .activeProjectsLinks a {
+    font-size: 0.76rem;
   }
 }
