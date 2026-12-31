@@ -35,7 +35,7 @@
                         <p class="activeProjectsLabel">{{ i18n "active_projects" }}</p>
                         <div class="activeProjectsLinks">
                             {{ range . }}
-                            <a href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .name }} <span aria-hidden="true">↗</span></a>
+                            <a href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener noreferrer"{{ end }}><img src="{{ .image }}" alt="" width="36" height="36"><span>{{ .name }}</span></a>
                             {{ end }}
                         </div>
                     </div>
@@ -45,7 +45,7 @@
                         <p class="activeProjectsLabel">{{ i18n "active_mods" }}</p>
                         <div class="activeProjectsLinks">
                             {{ range . }}
-                            <a href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .name }} <span aria-hidden="true">↗</span></a>
+                            <a href="{{ .url }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener noreferrer"{{ end }}><img src="{{ .image }}" alt="" width="36" height="36"><span>{{ .name }}</span><img class="modGame" src="{{ .gameLogo }}" alt="{{ .game }}" width="42" height="10"></a>
                             {{ end }}
                         </div>
                     </div>

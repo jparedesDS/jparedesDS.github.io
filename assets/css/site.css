@@ -491,34 +491,69 @@ body {
 /* Sentence case like every other label on the site (no tracked-out
    capitals). */
 .activeProjectsLabel {
-  margin: 0 0 0.8rem;
+  margin: 0 0 0.9rem;
   font-family: var(--font-ui);
   font-size: .92rem;
   color: var(--text-2);
 }
 
+/* Small marks with the name under them and no frame, like the social
+   icons above; each row fits the reading column. */
 .activeProjectsLinks {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.55rem;
+  gap: 1rem 1.6rem;
 }
 
 .activeProjectsLinks a {
-  padding: 0.4rem 0.8rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-2);
   font-family: var(--font-ui);
-  font-size: 0.84rem;
+  font-size: 0.76rem;
+  line-height: 1.35;
   text-decoration: none;
-  transition: color 0.18s ease, border-color 0.18s ease;
+  transition: color 0.18s ease;
 }
 
 .activeProjectsLinks a:hover {
   color: var(--accent);
-  border-color: var(--accent);
   text-decoration: none;
+}
+
+.activeProjectsLinks img {
+  display: block;
+  width: 1.9rem;
+  height: 1.9rem;
+  transition: transform 0.18s ease;
+}
+
+.activeProjectsLinks a:hover img {
+  transform: translateY(-2px);
+}
+
+/* Mods: the game's logo, small, under the name. */
+.activeProjectsLinks .modGame {
+  width: auto;
+  height: 0.46rem;
+  margin-top: -0.1rem;
+  opacity: 0.75;
+}
+
+/* Where the five projects no longer fit: three and two, not four and one.
+   The four mods still fit in one row until the phone rules below. */
+@media (max-width: 680px) {
+  .activeProjectsLinks {
+    max-width: 27rem;
+    margin: 0 auto;
+  }
+
+  .activeProjects + .activeProjects .activeProjectsLinks {
+    max-width: none;
+  }
 }
 
 /* ---------------------------------------------------------------- about */
@@ -2059,9 +2094,17 @@ body {
     font-size: 0.85rem;
   }
 
+  .activeProjectsLinks {
+    gap: 1rem 1.25rem;
+  }
+
   .activeProjectsLinks a {
-    padding: 0.3rem 0.65rem;
-    font-size: 0.76rem;
+    font-size: 0.72rem;
+  }
+
+  /* Four mods: two and two, not three and one. */
+  .activeProjects + .activeProjects .activeProjectsLinks {
+    max-width: 17rem;
   }
 
   .postWrapper {

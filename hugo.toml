@@ -187,42 +187,65 @@ name = "rss"
 url = "/en/blog/index.xml"
 aria = "Blog RSS"
 
+# Home page: one small mark per project, the one its own site uses,
+# without the square behind it.
 [[params.activeProjects]]
 name = "subany.site"
 url = "https://subany.site/"
+image = "/images/home/subany.svg"
 
 [[params.activeProjects]]
 name = "aprovamossos.cat"
 url = "https://aprovamossos.cat/"
+image = "/images/home/aprovamossos.svg"
 
 [[params.activeProjects]]
 name = "Pro POV CS2"
 url = "https://propovcs2.com/"
+image = "/images/home/propovcs2.webp"
 
 [[params.activeProjects]]
 name = "cleanyourphone.org"
 url = "https://www.cleanyourphone.org/"
+image = "/images/home/cleanyourphone.svg"
 
 [[params.activeProjects]]
 name = "cleanyourmail.org"
 url = "https://www.cleanyourmail.org/"
+image = "/images/home/cleanyourmail.svg"
 
-# Home page, under the active projects: one chip per mod, linked to its
-# Steam Workshop page. The blog posts and the public showcase on GitHub
-# (jparedesDS/game-mods) are linked from Mods.
+# Home page, under the active projects: one mark per mod, linked to its
+# Steam Workshop page. The mods share the PRO POV logo, so each mark draws
+# what is on its Workshop cover. The blog posts and the public showcase on
+# GitHub (jparedesDS/game-mods) are linked from Mods.
+# game and gameLogo say which game the mod is for; cs2.svg is set in the
+# letters of the game's own logo. scoutzknivez_1.6 is the short name used
+# here for scoutzknivez_gravity_v2, its name on Steam and GitHub.
 [[params.activeMods]]
-name = "PROPOVCS2 LAB"
+name = "ProPOVCS2 LAB"
 url = "https://steamcommunity.com/sharedfiles/filedetails/?id=3866184653"
+image = "/images/home/propovcs2-lab.svg"
+game = "Counter-Strike 2"
+gameLogo = "/images/home/cs2.svg"
 
 [[params.activeMods]]
 name = "he_tennis"
 url = "https://steamcommunity.com/sharedfiles/filedetails/?id=3866267780"
+image = "/images/home/he-tennis.svg"
+game = "Counter-Strike 2"
+gameLogo = "/images/home/cs2.svg"
 
 [[params.activeMods]]
 name = "he_tennis_cs2"
 url = "https://steamcommunity.com/sharedfiles/filedetails/?id=3866268084"
+image = "/images/home/he-tennis-cs2.svg"
+game = "Counter-Strike 2"
+gameLogo = "/images/home/cs2.svg"
 
 [[params.activeMods]]
-name = "scoutzknivez_gravity_v2"
+name = "scoutzknivez_1.6"
 url = "https://steamcommunity.com/sharedfiles/filedetails/?id=3866585646"
+image = "/images/home/scoutzknivez-gravity-v2.svg"
+game = "Counter-Strike 2"
+gameLogo = "/images/home/cs2.svg"
 

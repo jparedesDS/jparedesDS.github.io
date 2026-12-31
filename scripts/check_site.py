@@ -555,10 +555,10 @@ PRIVATE_MOD_REPOS = ("github.com/jparedesDS/propovcs2-lab",
 # page in a new tab.
 HOME_MODS = {"/": "Mods", "/en/": "Mods"}
 HOME_MOD_LINKS = [
-    ("PROPOVCS2 LAB", WORKSHOP + "3866184653"),
+    ("ProPOVCS2 LAB", WORKSHOP + "3866184653"),
     ("he_tennis", WORKSHOP + "3866267780"),
     ("he_tennis_cs2", WORKSHOP + "3866268084"),
-    ("scoutzknivez_gravity_v2", WORKSHOP + "3866585646"),
+    ("scoutzknivez_1.6", WORKSHOP + "3866585646"),
 ]
 
 
@@ -650,9 +650,10 @@ def check_mods():
                               r'[^>]*>([^<]*)<', row)
             if found is None or found.group(1).strip() != label:
                 failures.append("second row label is not %r" % label)
-            anchors = re.findall(r'<a\b[^>]*\bhref=("[^"]*"|[^\s>]+)[^>]*>([^<]*)<',
-                                 row)
-            got = [(name.strip(), href.strip('"').replace("&amp;", "&"))
+            anchors = re.findall(
+                r'<a\b[^>]*\bhref=("[^"]*"|[^\s>]+)[^>]*>([\s\S]*?)</a>', row)
+            got = [(re.sub(r"<[^>]+>", "", name).strip(),
+                    href.strip('"').replace("&amp;", "&"))
                    for href, name in anchors]
             if got != HOME_MOD_LINKS:
                 failures.append("mod chips %r, want %r" % (got, HOME_MOD_LINKS))
@@ -661,6 +662,20 @@ def check_mods():
             if len(safe) != len(HOME_MOD_LINKS):
                 failures.append("mod chips must open a new tab with "
                                 "rel=noopener noreferrer")
+        # Every project shows its logo, every mod its mark and its game's
+        # logo, and all of them ship with the site.
+        for row, count in zip(blocks, (5, 8)):
+            logos = re.findall(r'<img\b[^>]*\bsrc="?([^"\s>]+)', row)
+            if len(logos) != count:
+                failures.append("expected %d logos, found %d"
+                                % (count, len(logos)))
+            for src in logos:
+                if not (ROOT / "dist" / src.lstrip("/")).is_file():
+                    failures.append("logo %s missing" % src)
+        games = re.findall(r'alt="Counter-Strike 2"', "".join(blocks))
+        if len(games) != len(HOME_MOD_LINKS):
+            failures.append("%d mods name their game, want %d"
+                            % (len(games), len(HOME_MOD_LINKS)))
         checks.append(("home mods row " + route, failures))
 
     failures = []
