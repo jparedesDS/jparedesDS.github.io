@@ -249,3 +249,10 @@ image = "/images/home/scoutzknivez-gravity-v2.svg"
 game = "Counter-Strike 2"
 gameLogo = "/images/home/cs2.svg"
 
+[[params.activeMods]]
+name = "PRO POV SOCCER"
+url = "https://steamcommunity.com/sharedfiles/filedetails/?id=3867986753"
+image = "/images/home/propov-soccer.svg"
+game = "Counter-Strike 2"
+gameLogo = "/images/home/cs2.svg"
+

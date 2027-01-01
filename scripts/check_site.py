@@ -60,6 +60,8 @@ BLOG_POSTS = {
         "he_tennis_cs2: el clásico de 1.6, en una azotea al atardecer",
     "/en/blog/2026/12/30/scoutzknivez-gravity-v2/":
         "scoutzknivez_gravity_v2 en CS2: los saltos, los tiros y la luz de 1.6",
+    "/en/blog/2027/01/01/propov-soccer/":
+        "PRO POV SOCCER: el mod de fútbol de CS 1.6, reconstruido para CS2",
 }
 
 
@@ -517,14 +519,18 @@ def check_hiring():
 
 # Mods section (2026-12-30): one gallery card per mod, with the same
 # card markup as Projects, newest repository first. Each card links its
-# blog post, its Steam Workshop page and its folder in the public
-# showcase, jparedesDS/game-mods. The source repositories are private:
+# blog post, its Steam Workshop page and, if it has one, its folder in the
+# public showcase, jparedesDS/game-mods. The source repositories are private:
 # no page may link them.
 MOD_ROUTES = {"/mods/": "es", "/en/mods/": "en"}
 WORKSHOP = "https://steamcommunity.com/sharedfiles/filedetails/?id="
 MODS_REPO = "https://github.com/jparedesDS/game-mods"
 MODS_FOLDER = MODS_REPO + "/tree/main/counter-strike-2/"
 MODS = (
+    {"image": "propov-soccer.jpg", "date": "2027-01",
+     "links": ("/en/blog/2027/01/01/propov-soccer/",
+               WORKSHOP + "3867986753",
+               "https://propovcs2.com/")},
     {"image": "scoutzknivez-gravity-v2.jpg", "date": "2026-12",
      "links": ("/en/blog/2026/12/30/scoutzknivez-gravity-v2/",
                WORKSHOP + "3866585646",
@@ -549,7 +555,8 @@ MODS = (
 PRIVATE_MOD_REPOS = ("github.com/jparedesDS/propovcs2-lab",
                      "github.com/jparedesDS/he_tennis",
                      "github.com/jparedesDS/he_tennis_cs2",
-                     "github.com/jparedesDS/scoutzknivez_gravity_v2")
+                     "github.com/jparedesDS/scoutzknivez_gravity_v2",
+                     "github.com/jparedesDS/propov_soccer")
 # Home page (2026-12-30): a "Mods" chip row under the active projects,
 # with the same markup, one chip per mod linked to its Steam Workshop
 # page in a new tab.
@@ -559,6 +566,7 @@ HOME_MOD_LINKS = [
     ("he_tennis", WORKSHOP + "3866267780"),
     ("he_tennis_cs2", WORKSHOP + "3866268084"),
     ("scoutzknivez_1.6", WORKSHOP + "3866585646"),
+    ("PRO POV SOCCER", WORKSHOP + "3867986753"),
 ]
 
 
@@ -664,7 +672,7 @@ def check_mods():
                                 "rel=noopener noreferrer")
         # Every project shows its logo, every mod its mark and its game's
         # logo, and all of them ship with the site.
-        for row, count in zip(blocks, (5, 8)):
+        for row, count in zip(blocks, (5, 10)):
             logos = re.findall(r'<img\b[^>]*\bsrc="?([^"\s>]+)', row)
             if len(logos) != count:
                 failures.append("expected %d logos, found %d"
@@ -1072,8 +1080,8 @@ PAGE_DESCRIPTIONS = {
                    "CleanYourMail, CleanYourPhone, Pro POV CS2 y DocFlow."),
     "/mods/": ("Mapas de Jose Paredes para Counter-Strike 2, gratis en la "
                "workshop de Steam: PROPOVCS2 LAB, para entrenar la "
-               "puntería, y los clásicos de CS 1.6 he_tennis y "
-               "scoutzknivez_gravity_v2."),
+               "puntería, y los clásicos de CS 1.6 he_tennis, "
+               "scoutzknivez_gravity_v2 y Soccer Jam."),
     "/repositories/": ("Todos los repositorios públicos de GitHub y los "
                        "modelos de visión artificial en Hugging Face de "
                        "Jose Paredes, en un solo lugar."),
@@ -1097,8 +1105,8 @@ PAGE_DESCRIPTIONS = {
                       "CleanYourPhone, Pro POV CS2 and DocFlow."),
     "/en/mods/": ("Maps for Counter-Strike 2 by Jose Paredes, free on the "
                   "Steam Workshop: PROPOVCS2 LAB, to train your aim, and "
-                  "the CS 1.6 classics he_tennis and "
-                  "scoutzknivez_gravity_v2."),
+                  "the CS 1.6 classics he_tennis, "
+                  "scoutzknivez_gravity_v2 and Soccer Jam."),
     "/en/repositories/": ("Every public GitHub repository and computer "
                           "vision model on Hugging Face by Jose Paredes, in "
                           "one place."),
@@ -1729,6 +1737,7 @@ ARTICLE_IMAGES = {
     "/en/blog/2026/12/30/he-tennis-cs2/": "/images/he-tennis-cs2.jpg",
     "/en/blog/2026/12/30/scoutzknivez-gravity-v2/":
         "/images/scoutzknivez-gravity-v2.jpg",
+    "/en/blog/2027/01/01/propov-soccer/": "/images/propov-soccer.jpg",
 }
 
 
@@ -2553,7 +2562,7 @@ def check_privacy():
         want = "/en/privacy/" if is_en else "/privacy/"
         label = PRIVACY_LABELS["en" if is_en else "es"]
         built = "Built with" if is_en else "Hecho con"
-        for needle in ("2026 Jose Paredes", built):
+        for needle in ("%d Jose Paredes" % date.today().year, built):
             if needle not in footer:
                 failures.append("existing footer line lost: %r" % needle)
         for href in ("https://gohugo.io",

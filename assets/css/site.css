@@ -559,21 +559,10 @@ body {
   opacity: 0.75;
 }
 
-/* Three projects and two under them; the four mods stay in one row until
-   they no longer fit either, then two and two. */
+/* Five projects and five mods: three and two under them, on the same axes. */
 @media (max-width: 800px) {
   .activeProjectsLinks {
     width: calc(3 * var(--col));
-  }
-
-  .activeProjects + .activeProjects .activeProjectsLinks {
-    width: calc(4 * var(--col));
-  }
-}
-
-@media (max-width: 680px) {
-  .activeProjects + .activeProjects .activeProjectsLinks {
-    width: calc(2 * var(--col));
   }
 }
 
@@ -2116,8 +2105,8 @@ body {
     font-size: 1.15rem;
   }
 
-  /* The first three projects share the width of the phone; the two under
-     them and the mods keep the wider column, on the same two axes. */
+  /* The first three of each row share the width of the phone; the two
+     under them keep the wider column. */
   .activeProjects {
     --col: 9.5rem;
     width: 100%;
@@ -2132,7 +2121,7 @@ body {
     font-size: 0.86rem;
   }
 
-  .activeProjects:not(.activeProjects + .activeProjects) a:nth-child(-n + 3) {
+  .activeProjectsLinks a:nth-child(-n + 3) {
     width: min(var(--col), 33.33%);
   }
 

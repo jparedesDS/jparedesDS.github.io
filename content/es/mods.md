@@ -1,6 +1,6 @@
 +++
 title = "Mods"
-metaDescription = "Mapas de Jose Paredes para Counter-Strike 2, gratis en la workshop de Steam: PROPOVCS2 LAB, para entrenar la puntería, y los clásicos de CS 1.6 he_tennis y scoutzknivez_gravity_v2."
+metaDescription = "Mapas de Jose Paredes para Counter-Strike 2, gratis en la workshop de Steam: PROPOVCS2 LAB, para entrenar la puntería, y los clásicos de CS 1.6 he_tennis, scoutzknivez_gravity_v2 y Soccer Jam."
 translationKey = "mods"
 user = "mods"
 showMetadata = false
@@ -8,9 +8,20 @@ showMetadata = false
 wide = true
 +++
 
-Mods y mapas que hago para videojuegos, gratis en la workshop de Steam. En [GitHub](https://github.com/jparedesDS/game-mods) puedes verlos en marcha, y cada uno tiene su entrada en el blog, con capturas, cómo se juega y cómo está hecho. El código es privado.
+Mods y mapas que hago para videojuegos, gratis en la workshop de Steam. En [GitHub](https://github.com/jparedesDS/game-mods) puedes ver los cuatro primeros en marcha, y cada uno tiene su entrada en el blog, con capturas, cómo se juega y cómo está hecho. El código es privado.
 
 <div class="projectGallery">
+
+<section class="projectRow">
+<img src="/images/propov-soccer.jpg" alt="PRO POV SOCCER en CS2: el balón sobre la línea del centro, con la portería y la grada naranja detrás." width="320" height="180" loading="lazy">
+<div class="projectBody">
+<p class="projectDate">2027-01</p>
+<h2>PRO POV SOCCER — el fútbol de CS 1.6, en un estadio lleno</h2>
+<p>Cinco contra cinco con cuchillo y un balón que se te pega, se chuta y coge curva. El campo, el balón y las reglas son los de Soccer Jam, medidos en el juego frente a 1.6; el estadio, el público y casi todos los sonidos salen de código.</p>
+<ul class="projectChips"><li>Counter-Strike 2</li><li>JavaScript</li><li>Python</li><li>Código privado</li></ul>
+<p class="projectLinks"><a href="/en/blog/2027/01/01/propov-soccer/">Blog</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3867986753" target="_blank" rel="noopener noreferrer">Workshop de Steam</a><a href="https://propovcs2.com/" target="_blank" rel="noopener noreferrer">propovcs2.com</a></p>
+</div>
+</section>
 
 <section class="projectRow">
 <img src="/images/scoutzknivez-gravity-v2.jpg" alt="scoutzknivez_gravity_v2 en CS2: la torre de ladrillo sobre la pasarela, con el cañón rojo detrás." width="320" height="180" loading="lazy">
