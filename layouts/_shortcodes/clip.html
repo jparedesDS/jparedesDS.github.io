@@ -1,0 +1,7 @@
+{{- /* Short gameplay video of a post: static/videos/<src>.mp4, 800x450 and
+       without sound. It plays on demand and downloads nothing before that
+       but its poster, a picture of static/images served as WebP. It is one
+       <div> line because lang-panel runs it through markdownify. */ -}}
+{{- $src := printf "/videos/%s.mp4" (.Get "src") -}}
+{{- $poster := (resources.Get (printf "images/%s" (.Get "poster"))).Resize "1200x webp q80 photo" -}}
+<div><video src="{{ $src }}" poster="{{ $poster.RelPermalink }}" width="800" height="450" controls loop muted playsinline preload="none" aria-label="{{ .Get "label" }}"></video></div>

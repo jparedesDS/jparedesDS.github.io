@@ -18,9 +18,9 @@ images: ["/images/propov-soccer.jpg"]
 {{< lang-panel en >}}
 **Five against five, knives and one ball.** PRO POV SOCCER brings the soccer mod of Counter-Strike 1.6 to Counter-Strike 2. The field, the ball and the rules are those of Soccer Jam 2.07a, by OneEyed, in a new stadium. It is part of [propovcs2.com](https://propovcs2.com/), like [PROPOVCS2 LAB](/en/blog/2026/12/30/propovcs2-lab/) and [scoutzknivez_gravity_v2](/en/blog/2026/12/30/scoutzknivez-gravity-v2/).
 
-The map is free on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3867986753). The code is private, so this post is the tour: how it plays, what was measured against 1.6 and what had to be done another way.
+The map is free on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3867986753), and there is more on [GitHub](https://github.com/jparedesDS/game-mods/tree/main/counter-strike-2/propov_soccer). The code is private, so this post is the tour: how it plays, what was measured against 1.6 and what had to be done another way. It is up to date with version 1.1.0, of January 2, 2027.
 
-![The stadium at night from the field: the center circle, the ball and two full stands under the floodlights](/images/propov-soccer-stadium.jpg)
+{{< clip src="propov-soccer" poster="propov-soccer-stadium.jpg" label="A free kick that bends past the wall, the goal, and a giant chicken on top of the net with fireworks and confetti. 10 seconds, no sound" >}}
 
 ## How to play
 
@@ -30,17 +30,21 @@ The map is free on the [Steam Workshop](https://steamcommunity.com/sharedfiles/f
 4. **Steal it.** Take the ball while it is loose, or use the knife: whoever has the ball cannot use theirs.
 5. **Get better.** Goals, assists, saves and steals give you experience. Press **Q** and a number from 1 to 5 to spend it on stamina, strength, agility, dexterity or disarm.
 
-**Shift** is the turbo, and **A** or **D** plus jump is a dive when you do not have the ball. You do not have to remember any of it: the keys show up when you choose a team.
+**Shift** is the turbo, and **A** or **D** plus jump is a dive when you do not have the ball. You do not have to remember any of it: the keys show up when you choose a team, and the upgrades menu tells you how much experience you have to spend.
 
 ![The window you see when you choose a team, with the controls and the five upgrades](/images/propov-soccer-controls.jpg)
 
 The first team to score 15 goals wins. Then come the awards, the teams are shuffled and a new match starts.
 
-## Mind the chicken
+## The goals defend themselves
 
-Each team has one on top of its goal. It strikes rivals who come close, and one strike is enough for whoever has the ball: shoot from outside. If your own pet chicken is on the field when you score, it is the one that celebrates.
+As in 1.6, a bolt strikes rivals who come close, and one is enough for whoever has the ball: shoot from outside.
 
-![The chicken of the T team on top of its goal, with the orange stand behind it](/images/propov-soccer-chicken.jpg)
+![The bolt of the goal strikes a player who came too close with the ball](/images/propov-soccer-lightning.jpg)
+
+Score, and a giant chicken comes out on top of the net. If your own pet chicken is on the field, it is the one that celebrates.
+
+![A goal: fireworks, confetti in the color of the team and a chicken on top of the net](/images/propov-soccer-goal.jpg)
 
 ## The same numbers as in 1.6
 
@@ -78,15 +82,15 @@ The walls, the goals, the lines and the spawns are where they were. Everything a
 
 Most of the sounds are calculated too: the crowd, the drums, the horn and the whistle. The kicks and the bounces are real recordings that come with CS2.
 
-![A goal: fireworks, confetti in the color of the team and a chicken on top of the net](/images/propov-soccer-goal.jpg)
+Version 1.1.0 brought new grass. It is modeled blade by blade, with mowing stripes, worn patches in front of the goals and painted lines, and the ball rolls the same. The boards around the field now say what you have always heard: GG EZ, RUSH B, FIRE IN THE HOLE!
+
+![The whole field from above, with the mowing stripes and the scoreboard over the center](/images/propov-soccer-field.jpg)
 
 ## What is different
 
 - **The turbo lasts while you hold Shift.** In 1.6, one press spent the whole bar. It still lasts 6 seconds and takes 12 to fill. **G**, the key of 1.6, works too.
 - **There is no walking,** because Shift is the turbo.
 - **The camera is higher:** 64 units from the ground instead of 53. The ball is the same size, but at your feet it looks a little smaller.
-
-![The whole field from above, with the scoreboard over the center](/images/propov-soccer-field.jpg)
 
 ## Known limits
 
@@ -101,7 +105,7 @@ Most of the sounds are calculated too: the crowd, the drums, the horn and the wh
 2. In CS2, go to **Play → Workshop Maps**, choose it and press **Go**.
 3. Choose a team, read the window and play. There are no bots, so bring friends.
 
-There is nothing to type or to bind: the map brings its rules with it. It is a normal map made with Valve's official tools, and it collects nothing. If something gets in your way, say so in the Workshop comments. The other maps are in [Mods](/en/mods/).
+There is nothing to type or to bind: the map brings its rules with it. It is a normal map made with Valve's official tools, and it collects nothing. If something gets in your way, say so in the Workshop comments or [on GitHub](https://github.com/jparedesDS/game-mods/issues). The other maps are in [Mods](/en/mods/).
 
 ## Credits
 
@@ -114,9 +118,9 @@ Counter-Strike and Steam are trademarks of Valve Corporation, and this project i
 {{< lang-panel es >}}
 **Cinco contra cinco, cuchillos y un balón.** PRO POV SOCCER trae a Counter-Strike 2 el mod de fútbol de Counter-Strike 1.6. El campo, el balón y las reglas son los de Soccer Jam 2.07a, de OneEyed, en un estadio nuevo. Es parte de [propovcs2.com](https://propovcs2.com/), como [PROPOVCS2 LAB](/en/blog/2026/12/30/propovcs2-lab/) y [scoutzknivez_gravity_v2](/en/blog/2026/12/30/scoutzknivez-gravity-v2/).
 
-El mapa es gratis y está en la [workshop de Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3867986753). El código es privado, así que esta entrada es la visita guiada: cómo se juega, qué se ha medido frente a 1.6 y qué hubo que hacer de otra manera.
+El mapa es gratis y está en la [workshop de Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3867986753), y hay más en [GitHub](https://github.com/jparedesDS/game-mods/tree/main/counter-strike-2/propov_soccer). El código es privado, así que esta entrada es la visita guiada: cómo se juega, qué se ha medido frente a 1.6 y qué hubo que hacer de otra manera. Está al día con la versión 1.1.0, del 2 de enero de 2027.
 
-![El estadio de noche desde el césped: el círculo central, el balón y las dos gradas llenas bajo los focos](/images/propov-soccer-stadium.jpg)
+{{< clip src="propov-soccer" poster="propov-soccer-stadium.jpg" label="Una falta con curva que pasa la barrera, el gol y una gallina gigante sobre la red, con fuegos artificiales y confeti. 10 segundos, sin sonido" >}}
 
 ## Cómo se juega
 
@@ -126,17 +130,21 @@ El mapa es gratis y está en la [workshop de Steam](https://steamcommunity.com/s
 4. **Róbalo.** Cógelo cuando esté suelto o usa el cuchillo: quien lleva el balón no puede usar el suyo.
 5. **Mejora.** Los goles, las asistencias, las paradas y los robos dan experiencia. Pulsa **Q** y un número del 1 al 5 para gastarla en aguante, fuerza, agilidad, destreza o desarme.
 
-Con **Shift** tienes el turbo, y con **A** o **D** más salto haces una estirada si no llevas el balón. No hace falta que te aprendas nada: las teclas salen al elegir equipo. Lo que se ve dentro del juego está en inglés.
+Con **Shift** tienes el turbo, y con **A** o **D** más salto haces una estirada si no llevas el balón. No hace falta que te aprendas nada: las teclas salen al elegir equipo, y el menú de mejoras te dice cuánta experiencia tienes para gastar. Lo que se ve dentro del juego está en inglés.
 
 ![La ventana que sale al elegir equipo, con los controles y las cinco mejoras](/images/propov-soccer-controls.jpg)
 
 Gana el primer equipo que llega a 15 goles. Después salen los premios, se mezclan los equipos y empieza otro partido.
 
-## Cuidado con la gallina
+## Las porterías se defienden solas
 
-Cada equipo tiene una encima de su portería. Ataca a los rivales que se acercan, y a quien lleva el balón le basta con una vez: chuta desde fuera. Si tu mascota está en el campo cuando marcas, es ella la que lo celebra.
+Como en 1.6, un rayo ataca a los rivales que se acercan, y a quien lleva el balón le basta con uno: chuta desde fuera.
 
-![La gallina del equipo T encima de su portería, con la grada naranja detrás](/images/propov-soccer-chicken.jpg)
+![El rayo de la portería alcanza a un jugador que se ha acercado demasiado con el balón](/images/propov-soccer-lightning.jpg)
+
+Si marcas, sale una gallina gigante encima de la portería. Si tu mascota está en el campo, es ella la que lo celebra.
+
+![Un gol: fuegos artificiales, confeti del color del equipo y una gallina encima de la portería](/images/propov-soccer-goal.jpg)
 
 ## Los mismos números que en 1.6
 
@@ -174,15 +182,15 @@ Las paredes, las porterías, las líneas y las apariciones están donde estaban.
 
 Casi todos los sonidos también están calculados: la afición, los tambores, la bocina y el silbato. Los chutes y los botes son grabaciones reales que vienen con CS2.
 
-![Un gol: fuegos artificiales, confeti del color del equipo y una gallina encima de la portería](/images/propov-soccer-goal.jpg)
+La versión 1.1.0 trajo césped nuevo. Está modelado brizna a brizna, con franjas de siega, zonas gastadas delante de las porterías y líneas pintadas, y el balón rueda igual. Los paneles que rodean el campo llevan ahora las frases de siempre: GG EZ, RUSH B, FIRE IN THE HOLE!
+
+![El campo entero desde arriba, con las franjas de siega y el marcador sobre el centro](/images/propov-soccer-field.jpg)
 
 ## Qué cambia
 
 - **El turbo dura mientras mantienes Shift.** En 1.6, una pulsación gastaba la barra entera. Sigue dando para 6 segundos y tarda 12 en llenarse. También vale la **G**, la tecla de 1.6.
 - **No se puede andar despacio,** porque Shift es el turbo.
 - **La cámara está más alta:** a 64 unidades del suelo en lugar de 53. El balón mide lo mismo, pero en tus pies se ve algo más pequeño.
-
-![El campo entero desde arriba, con el marcador sobre el centro](/images/propov-soccer-field.jpg)
 
 ## Límites conocidos
 
@@ -197,7 +205,7 @@ Casi todos los sonidos también están calculados: la afición, los tambores, la
 2. En CS2, entra en **Jugar → Mapas del Workshop**, elígelo y pulsa **Iniciar**.
 3. Elige equipo, lee la ventana y juega. No hay bots, así que ve con amigos.
 
-No hay que escribir ni asignar nada: el mapa trae sus reglas. Es un mapa normal, hecho con las herramientas oficiales de Valve, y no recoge nada. Si algo te estorba, dilo en los comentarios de la workshop. Los otros mapas están en [Mods](/mods/).
+No hay que escribir ni asignar nada: el mapa trae sus reglas. Es un mapa normal, hecho con las herramientas oficiales de Valve, y no recoge nada. Si algo te estorba, dilo en los comentarios de la workshop o [en GitHub](https://github.com/jparedesDS/game-mods/issues). Los otros mapas están en [Mods](/mods/).
 
 ## Créditos
 

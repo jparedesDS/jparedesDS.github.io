@@ -530,6 +530,7 @@ MODS = (
     {"image": "propov-soccer.jpg", "date": "2027-01",
      "links": ("/en/blog/2027/01/01/propov-soccer/",
                WORKSHOP + "3867986753",
+               MODS_FOLDER + "propov_soccer",
                "https://propovcs2.com/")},
     {"image": "scoutzknivez-gravity-v2.jpg", "date": "2026-12",
      "links": ("/en/blog/2026/12/30/scoutzknivez-gravity-v2/",
@@ -546,7 +547,7 @@ MODS = (
                WORKSHOP + "3866267780",
                MODS_FOLDER + "he_tennis",
                "https://propovcs2.com/")},
-    {"image": "propovcs2-lab-night.png", "date": "2026-12",
+    {"image": "propovcs2-lab-menu.jpg", "date": "2026-12",
      "links": ("/en/blog/2026/12/30/propovcs2-lab/",
                WORKSHOP + "3866184653",
                MODS_FOLDER + "propovcs2-lab",
@@ -694,6 +695,27 @@ def check_mods():
                 failures.append("%s links the private repo %s"
                                 % (path.relative_to(ROOT), repo))
     checks.append(("mods private repos not linked", failures))
+
+    # Each mod post shows its gameplay video once per language. It only
+    # downloads when played, and names itself for screen readers.
+    failures = []
+    for mod in MODS:
+        route = mod["links"][0]
+        text, _ = _parse(route)
+        videos = re.findall(r"<video\b[^>]*>", text or "")
+        if len(videos) != 2:
+            failures.append("%s: %d videos, want 2" % (route, len(videos)))
+        for tag in videos:
+            for name in ("src", "poster"):
+                path = (_attr(tag, name) or "?").lstrip("/")
+                if not (ROOT / "dist" / path).is_file():
+                    failures.append("%s: %s %s missing" % (route, name, path))
+            if not re.search(r"\scontrols\b", tag) or "autoplay" in tag:
+                failures.append("%s: video must play on demand" % route)
+            if _attr(tag, "preload") != "none" or not _attr(tag, "aria-label"):
+                failures.append("%s: video needs preload=none and a label"
+                                % route)
+    checks.append(("mods videos", failures))
     return checks
 
 
@@ -1732,7 +1754,7 @@ ARTICLE_IMAGES = {
     "/en/blog/2026/12/04/cleanyourphone-reversible-debloat/":
         "/images/cleanyourphone-app-review.png",
     "/en/blog/2026/12/27/lol-minimap-tracking/": "/images/lol-minimap-pred.jpg",
-    "/en/blog/2026/12/30/propovcs2-lab/": "/images/propovcs2-lab-night.png",
+    "/en/blog/2026/12/30/propovcs2-lab/": "/images/propovcs2-lab-menu.jpg",
     "/en/blog/2026/12/30/he-tennis/": "/images/he-tennis.jpg",
     "/en/blog/2026/12/30/he-tennis-cs2/": "/images/he-tennis-cs2.jpg",
     "/en/blog/2026/12/30/scoutzknivez-gravity-v2/":

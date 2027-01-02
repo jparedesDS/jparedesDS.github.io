@@ -20,7 +20,7 @@ images: ["/images/he-tennis-cs2.jpg"]
 
 The map is free on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866268084), and you can see it in action on [GitHub](https://github.com/jparedesDS/game-mods/tree/main/counter-strike-2/he_tennis_cs2). The code is private, so this post is the tour: how it plays, what is new and what does not change. Every picture is from the game.
 
-![The blue court behind the glass, with the sun setting behind the city](/images/he-tennis-cs2-court.jpg)
+{{< clip src="he-tennis-cs2" poster="he-tennis-cs2-court.jpg" label="The glass court on the rooftop, with palm trees, the city and the sunset. 9 seconds, no sound" >}}
 
 ## How to play
 
@@ -67,7 +67,7 @@ Everything you can touch is where it was in 1.6. A test compares the map with `h
 | **Grenades** | 60 on the floor and 8 on the ledges |
 | **AWP** | 2, one on each ledge |
 | **Ledges** | T side at 446 units, CT side at 448, like the original |
-| **Ladders** | 3 on each side, invisible |
+| **Ladders** | 3 on each side, invisible and flush with the wall |
 | **Players** | 5 spawns for each team, in their original positions |
 
 The frame, the lamps, the lines and the city are only there to look at: grenades and players go through them, or never reach them. The glass on the sides works like the old concrete walls, so grenades bounce off it in the same places, and a throw from `he_tennis` lands in the same place here.
@@ -85,7 +85,7 @@ It comes from the same generator as `he_tennis`, and Hammer was not needed here 
 - **The reflections of the room are drawn by code too,** without a graphics card with ray tracing.
 - **The radar comes from the same solids** as the map.
 
-102 tests, 98 in Python and 4 in Node, check that nothing you can touch has moved from the original, the rules of the match, that both teams get the same light, that the sun comes in from the side, that no light needs baking and that every texture the map uses is written.
+104 tests, 100 in Python and 4 in Node, check that nothing you can touch has moved from the original, the rules of the match, that both teams get the same light, that the sun comes in from the side, that no light needs baking and that every texture the map uses is written.
 
 ## Known limits
 
@@ -93,7 +93,6 @@ It comes from the same generator as `he_tennis`, and Hammer was not needed here 
 - In 1.6 a round went on after the clock reached zero. CS2 calls it a draw.
 - If a rival joins once the round has started, that round goes to whoever was waiting.
 - All the lights are dynamic, because baking them needs a graphics card with ray tracing. It asks more of your graphics card than the dark version.
-- Ladders are solid in CS2. Right against the wall you cannot grab them with a jump: take a short run.
 
 ## Play it
 
@@ -115,7 +114,7 @@ Counter-Strike and Steam are trademarks of Valve Corporation, and this project i
 
 El mapa es gratis y está en la [workshop de Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3866268084), y en [GitHub](https://github.com/jparedesDS/game-mods/tree/main/counter-strike-2/he_tennis_cs2) puedes verlo en marcha. El código es privado, así que esta entrada es la visita guiada: cómo se juega, qué hay nuevo y qué no cambia. Todas las imágenes son del juego.
 
-![La pista azul detrás del cristal, con el sol poniéndose tras la ciudad](/images/he-tennis-cs2-court.jpg)
+{{< clip src="he-tennis-cs2" poster="he-tennis-cs2-court.jpg" label="La pista de cristal en la azotea, con palmeras, la ciudad y el atardecer. 9 segundos, sin sonido" >}}
 
 ## Cómo se juega
 
@@ -162,7 +161,7 @@ Todo lo que puedes tocar está donde estaba en 1.6. Un test compara el mapa con 
 | **Granadas** | 60 en el suelo y 8 en las repisas |
 | **AWP** | 2, una en cada repisa |
 | **Repisas** | La de T a 446 unidades y la de CT a 448, como en el original |
-| **Escaleras** | 3 en cada lado, invisibles |
+| **Escaleras** | 3 en cada lado, invisibles y a ras de la pared |
 | **Jugadores** | 5 apariciones por equipo, en sus posiciones originales |
 
 La estructura, los focos, las líneas y la ciudad son solo para mirar: las granadas y los jugadores los atraviesan, o nunca llegan a ellos. El cristal de los lados hace lo mismo que las antiguas paredes de hormigón, así que las granadas rebotan en los mismos sitios, y un tiro de `he_tennis` cae aquí en el mismo sitio.
@@ -180,7 +179,7 @@ Sale del mismo generador que `he_tennis`, y aquí tampoco hizo falta Hammer. Las
 - **Los reflejos de la sala también se dibujan por código,** sin una gráfica con trazado de rayos.
 - **El radar sale de los mismos sólidos** que el mapa.
 
-102 tests, 98 de Python y 4 de Node, comprueban que nada de lo que puedes tocar se ha movido respecto al original, las reglas de la partida, que los dos equipos reciben la misma luz, que el sol entra de lado, que ninguna luz necesita hornearse y que se escriben todas las texturas que usa el mapa.
+104 tests, 100 de Python y 4 de Node, comprueban que nada de lo que puedes tocar se ha movido respecto al original, las reglas de la partida, que los dos equipos reciben la misma luz, que el sol entra de lado, que ninguna luz necesita hornearse y que se escriben todas las texturas que usa el mapa.
 
 ## Límites conocidos
 
@@ -188,7 +187,6 @@ Sale del mismo generador que `he_tennis`, y aquí tampoco hizo falta Hammer. Las
 - En 1.6, la ronda seguía con el reloj a cero. CS2 la da por empatada.
 - Si un rival entra con la ronda empezada, esa ronda se la lleva quien estaba esperando.
 - Todas las luces son dinámicas, porque hornearlas exige una gráfica con trazado de rayos. Pide más a tu gráfica que la versión oscura.
-- Las escaleras son sólidas en CS2. Pegado a la pared no te agarras saltando: coge algo de carrerilla.
 
 ## Jugarlo
 

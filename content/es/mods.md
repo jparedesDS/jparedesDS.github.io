@@ -8,7 +8,7 @@ showMetadata = false
 wide = true
 +++
 
-Mods y mapas que hago para videojuegos, gratis en la workshop de Steam. En [GitHub](https://github.com/jparedesDS/game-mods) puedes ver los cuatro primeros en marcha, y cada uno tiene su entrada en el blog, con capturas, cómo se juega y cómo está hecho. El código es privado.
+Mods y mapas que hago para videojuegos, gratis en la workshop de Steam. En [GitHub](https://github.com/jparedesDS/game-mods) puedes verlos en marcha, y cada uno tiene su entrada en el blog, con capturas, cómo se juega y cómo está hecho. El código es privado.
 
 <div class="projectGallery">
 
@@ -19,7 +19,7 @@ Mods y mapas que hago para videojuegos, gratis en la workshop de Steam. En [GitH
 <h2>PRO POV SOCCER — el fútbol de CS 1.6, en un estadio lleno</h2>
 <p>Cinco contra cinco con cuchillo y un balón que se te pega, se chuta y coge curva. El campo, el balón y las reglas son los de Soccer Jam, medidos en el juego frente a 1.6; el estadio, el público y casi todos los sonidos salen de código.</p>
 <ul class="projectChips"><li>Counter-Strike 2</li><li>JavaScript</li><li>Python</li><li>Código privado</li></ul>
-<p class="projectLinks"><a href="/en/blog/2027/01/01/propov-soccer/">Blog</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3867986753" target="_blank" rel="noopener noreferrer">Workshop de Steam</a><a href="https://propovcs2.com/" target="_blank" rel="noopener noreferrer">propovcs2.com</a></p>
+<p class="projectLinks"><a href="/en/blog/2027/01/01/propov-soccer/">Blog</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3867986753" target="_blank" rel="noopener noreferrer">Workshop de Steam</a><a href="https://github.com/jparedesDS/game-mods/tree/main/counter-strike-2/propov_soccer" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://propovcs2.com/" target="_blank" rel="noopener noreferrer">propovcs2.com</a></p>
 </div>
 </section>
 
@@ -57,11 +57,11 @@ Mods y mapas que hago para videojuegos, gratis en la workshop de Steam. En [GitH
 </section>
 
 <section class="projectRow">
-<img src="/images/propovcs2-lab-night.png" alt="La pantalla de inicio de PROPOVCS2 LAB dentro de CS2: WARM UP y PICK MODE, los ajustes de nivel, pelota, dispersión y arma debajo y LADDER MODE al final." width="320" height="180" loading="lazy">
+<img src="/images/propovcs2-lab-menu.jpg" alt="La pantalla de inicio de PROPOVCS2 LAB dentro de CS2: WARM UP y PICK MODE y, debajo, el nivel, la pelota, el arma y las estadísticas." width="320" height="180" loading="lazy">
 <div class="projectBody">
 <p class="projectDate">2026-12</p>
 <h2>PROPOVCS2 LAB — mapa de puntería para CS2</h2>
-<p>Ocho modos con pelotas, cinco niveles y objetivos medidos sobre los hitbox reales del juego: un WARM UP de ocho minutos y un LADDER MODE que se complica hasta que caes, con un código para salir en la tabla de propovcs2.com. La sala, los modelos, los sonidos y el HUD salen de código.</p>
+<p>Doce modos, de los tiros rápidos a la AWP, y cinco niveles: un WARM UP de menos de tres minutos que estima a qué nivel de FACEIT corresponde tu puntería, y estadísticas para ver si mejoras. La sala, los modelos, los sonidos y el HUD salen de código.</p>
 <ul class="projectChips"><li>Counter-Strike 2</li><li>Steam Workshop</li><li>JavaScript</li><li>Código privado</li></ul>
 <p class="projectLinks"><a href="/en/blog/2026/12/30/propovcs2-lab/">Blog</a><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866184653" target="_blank" rel="noopener noreferrer">Workshop de Steam</a><a href="https://github.com/jparedesDS/game-mods/tree/main/counter-strike-2/propovcs2-lab" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://propovcs2.com/" target="_blank" rel="noopener noreferrer">propovcs2.com</a></p>
 </div>

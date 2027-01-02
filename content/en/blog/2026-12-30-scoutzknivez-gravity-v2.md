@@ -20,7 +20,7 @@ images: ["/images/scoutzknivez-gravity-v2.jpg"]
 
 The map is free on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866585646), and you can see it in action on [GitHub](https://github.com/jparedesDS/game-mods/tree/main/counter-strike-2/scoutzknivez_gravity_v2). The code is private, so this post is the tour: how it plays, what was measured against 1.6 and what CS2 does not do by itself.
 
-![The map from above in CS2: the tower, the walkway and the brick buildings, with the desert behind them](/images/scoutzknivez-gravity-v2-map.jpg)
+{{< clip src="scoutzknivez-gravity-v2" poster="scoutzknivez-gravity-v2-map.jpg" label="The map in 1.6, and then long jumps with the scout in CS2. 8 seconds, no sound" >}}
 
 ## How to play
 
@@ -69,9 +69,11 @@ The same script gives out the weapons, does the damage of the scout, the knife a
 
 The original map stores the light of every wall, shadow by shadow. Instead of lighting the copy again, the generator multiplies each texture by its own light, and CS2 shows the result as it is. Compared with the 1.6 screenshots, the colors are 1 or 2 points apart out of 255.
 
+The sky is the one from 1.6 too. The map asks for one that never came with it, and then the game shows its own, `desert`. Until version 1.3.0, of January 2, 2027, only the part that appears in the 1.6 screenshots was real, and a program filled in the rest. Now it is the original, pixel by pixel.
+
 Players and weapons do need light of their own, and Valve's tool for baking it only works with a graphics card with ray tracing. Here the processor does it: [Mesa](https://www.mesa3d.org/) includes a graphics card made of software that can trace rays, and it takes about three minutes.
 
-![The street under the walkway, with four players and the shadows of 1.6 on the floor](/images/scoutzknivez-gravity-v2-street.jpg)
+![The street under the walkway, with the shadows of 1.6 on the floor](/images/scoutzknivez-gravity-v2-street.jpg)
 
 With 9 bots moving, at 1366 × 768, it runs at 155 FPS on the test PC, the same as Dust II with the same settings.
 
@@ -82,7 +84,7 @@ With 9 bots moving, at 1366 × 768, it runs at 155 FPS on the test PC, the same 
 - **Bots did not join.** The compiler did not know where to start the navigation mesh.
 - **Falls took less health than in 1.6,** and the scout came with 20 extra bullets.
 
-103 tests now check that the map looks like the 1.6 screenshots, that nobody can get out or spawn stuck, and that the script jumps, pushes and hurts like 1.6.
+107 tests now check that the map looks like the 1.6 screenshots, that nobody can get out or spawn stuck, and that the script jumps, pushes and hurts like 1.6.
 
 ## What is different
 
@@ -119,7 +121,7 @@ Counter-Strike and Steam are trademarks of Valve Corporation, and this project i
 
 El mapa es gratis y está en la [workshop de Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3866585646), y en [GitHub](https://github.com/jparedesDS/game-mods/tree/main/counter-strike-2/scoutzknivez_gravity_v2) puedes verlo en marcha. El código es privado, así que esta entrada es la visita guiada: cómo se juega, qué se ha medido frente a 1.6 y qué no hace CS2 por sí solo.
 
-![El mapa desde arriba en CS2: la torre, la pasarela y los edificios de ladrillo, con el desierto detrás](/images/scoutzknivez-gravity-v2-map.jpg)
+{{< clip src="scoutzknivez-gravity-v2" poster="scoutzknivez-gravity-v2-map.jpg" label="El mapa en 1.6 y, después, saltos largos con la scout en CS2. 8 segundos, sin sonido" >}}
 
 ## Cómo se juega
 
@@ -168,9 +170,11 @@ El mismo script reparte las armas, aplica el daño de la scout, del cuchillo y d
 
 El mapa original guarda la luz de cada muro, sombra a sombra. En lugar de volver a iluminar la copia, el generador multiplica cada textura por su propia luz, y CS2 enseña el resultado tal cual. Frente a las capturas de 1.6, los colores se separan 1 o 2 puntos sobre 255.
 
+El cielo también es el de 1.6. El mapa pide uno que nunca vino con él, y entonces el juego enseña el suyo, `desert`. Hasta la versión 1.3.0, del 2 de enero de 2027, solo era real la parte que sale en las capturas de 1.6, y un programa rellenaba el resto. Ahora es el original, píxel a píxel.
+
 Los jugadores y las armas sí necesitan su propia luz, y la herramienta de Valve que la hornea solo funciona con una gráfica con trazado de rayos. Aquí lo hace el procesador: [Mesa](https://www.mesa3d.org/) incluye una gráfica hecha por software que sabe trazar rayos, y tarda unos tres minutos.
 
-![La calle bajo la pasarela, con cuatro jugadores y las sombras de 1.6 en el suelo](/images/scoutzknivez-gravity-v2-street.jpg)
+![La calle bajo la pasarela, con las sombras de 1.6 en el suelo](/images/scoutzknivez-gravity-v2-street.jpg)
 
 Con 9 bots moviéndose, a 1366 × 768, va a 155 FPS en el PC de pruebas, lo mismo que Dust II con la misma configuración.
 
@@ -181,7 +185,7 @@ Con 9 bots moviéndose, a 1366 × 768, va a 155 FPS en el PC de pruebas, lo mism
 - **No entraban bots.** El compilador no sabía por dónde empezar la malla de navegación.
 - **Las caídas quitaban menos vida que en 1.6,** y la scout traía 20 balas de más.
 
-Ahora 103 tests comprueban que el mapa se parece a las capturas de 1.6, que nadie puede salirse ni aparecer clavado y que el script salta, empuja y hace daño como 1.6.
+Ahora 107 tests comprueban que el mapa se parece a las capturas de 1.6, que nadie puede salirse ni aparecer clavado y que el script salta, empuja y hace daño como 1.6.
 
 ## Qué cambia
 
